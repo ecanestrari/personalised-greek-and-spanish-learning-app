@@ -1,0 +1,754 @@
+import * as store from './store.js';
+import * as audio from './audio.js';
+import { indexCourse, buildSession, recordAnswer, unitProgress, currentUnit, weakTags, skipReading, skillsFor, rng } from './course.js';
+import { checkTyped, clean, stripAccents } from './text.js';
+import { strength, isDue } from './srs.js';
+
+// ---------- tiny helpers ----------
+const $app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = name => `<svg class="i" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+const COURSES = { el: { file: 'content/el.json', label: 'Greek', note: 'Standard Modern Greek, with Cypriot notes' } };
+let course = null;
+const ui = { screen: 'home', tab: 'home', modal: null, libQuery: '', libUnit: 'all' };
+let S = null;   // active session state
+
+const P = () => store.profile();
+
+// ---------- boot ----------
+async function boot() {
+  store.load();
+  store.requestPersistence();
+  await audio.init('.');
+  const p = P();
+  if (!p) { ui.screen = 'onboard'; render(); return; }
+  await loadCourse(p.course);
+  render();
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+async function loadCourse(id) {
+  if (course?.id === id) return;
+  const r = await fetch(COURSES[id].file);
+  course = indexCourse(await r.json());
+}
+
+// ---------- rendering ----------
+function render() {
+  audio.stop();
+  const p = P();
+  let html = '';
+  switch (ui.screen) {
+    case 'onboard': html = viewOnboard(); break;
+    case 'session': html = viewSession(); break;
+    case 'lesson': html = viewLessonPage(ui.lesson); break;
+    default: html = shell(p);
+  }
+  $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
+  // New screen or new session step: start at the top. Taps within a step keep their place.
+  const where = ui.screen === 'session' ? 'session:' + S?.i : ui.screen + ':' + ui.tab;
+  if (where !== lastWhere) { window.scrollTo(0, 0); lastWhere = where; }
+  afterRender();
+}
+let lastWhere = '';
+
+function afterRender() {
+  const auto = $app.querySelector('[data-autoplay]');
+  if (auto && S?.mode === 'audio' && ui.screen === 'session' && S.autoplayed !== S.i) {
+    S.autoplayed = S.i;
+    audio.play(auto.dataset.autoplay, { rate: P()?.settings.rate || 1 });
+  }
+  const f = $app.querySelector('[data-focus]');
+  if (f) setTimeout(() => f.focus({ preventScroll: true }), 50);
+}
+
+function shell(p) {
+  const body = { home: viewHome, course: viewCourse, library: viewLibrary, grammar: viewGrammar, me: viewMe }[ui.tab](p);
+  const tabs = [['home', 'Today', 'sun'], ['course', 'Course', 'path'], ['library', 'Phrases', 'book'], ['grammar', 'Grammar', 'grammar'], ['me', 'Me', 'me']];
+  return `<main class="screen">${body}</main>
+  <nav class="tabbar">${tabs.map(([id, l, ic]) =>
+    `<button data-act="tab" data-tab="${id}" class="${ui.tab === id ? 'on' : ''}" aria-label="${l}">${icon(ic)}<span>${l}</span></button>`).join('')}</nav>`;
+}
+
+// ---------- onboarding ----------
+function viewOnboard() {
+  const st = store.load();
+  return `<main class="screen onboard">
+    <div class="hero">${heroArt()}<h1>Κουβέντα</h1><p>Conversation-first language practice. Everything stays on this phone.</p></div>
+    <form class="card" data-form="newprofile">
+      <label for="pname">Learner's name</label>
+      <input id="pname" name="name" autocomplete="given-name" required maxlength="30" placeholder="Name">
+      <fieldset class="choice"><legend>Learning</legend>
+        <label><input type="radio" name="course" value="el" checked> <b>Greek</b> <small>${COURSES.el.note}</small></label>
+        <label class="off"><input type="radio" name="course" value="es-AR" disabled> <b>Argentinian Spanish</b> <small>Coming once the Greek course has proved itself</small></label>
+      </fieldset>
+      <button class="primary" type="submit">Start</button>
+    </form>
+    ${st.profiles.length ? `<button class="link" data-act="cancel-onboard">Back to ${esc(P()?.name || 'app')}</button>` : ''}
+    ${!store.storageWorks() ? `<p class="warn">This browser is not letting the app save progress. Add it to your home screen to keep your progress.</p>` : ''}
+  </main>`;
+}
+
+// ---------- home ----------
+function greeting() { const h = new Date().getHours(); return h < 12 ? 'Καλημέρα' : h < 18 ? 'Γεια σου' : 'Καλησπέρα'; }
+
+function viewHome(p) {
+  const now = Date.now();
+  const due = Object.entries(p.cards).filter(([k, c]) => !k.startsWith('drill:') && isDue(c, now)).length;
+  const unit = currentUnit(course, p);
+  const up = unitProgress(course, p, unit.id);
+  const last7 = lastDays(p, 7);
+  const mins = Math.round(last7.reduce((a, d) => a + d.ms, 0) / 60000);
+  const pendingMission = Object.entries(p.missions).find(([, m]) => m.status === 'planned');
+  const firstRun = !Object.keys(p.seen).length;
+  const len = ui.len || 15, mode = ui.mode || 'audio';
+  return `
+  <header class="band">
+    ${heroArt()}
+    <h1>${greeting()}, ${esc(p.name)}</h1>
+    <p>${due ? `${due} phrase${due === 1 ? '' : 's'} ready for review` : firstRun ? 'Your first session takes about 10 minutes' : 'Nothing due. Time for new material'}</p>
+  </header>
+  <section class="card start">
+    <div class="seg" role="group" aria-label="Session length">
+      ${[5, 15, 30].map(m => `<button data-act="len" data-len="${m}" class="${len === m ? 'on' : ''}">${m} min</button>`).join('')}
+    </div>
+    <div class="seg" role="group" aria-label="Mode">
+      <button data-act="mode" data-mode="audio" class="${mode === 'audio' ? 'on' : ''}">${icon('headphones')} Listening and speaking</button>
+      <button data-act="mode" data-mode="silent" class="${mode === 'silent' ? 'on' : ''}">${icon('mute')} Silent</button>
+    </div>
+    ${firstRun && unit.id === 'u0'
+      ? `<button class="primary" data-act="placement">Check my reading first (1 min)</button>
+         <button class="secondary" data-act="start">Start from the sounds</button>`
+      : `<button class="primary" data-act="start">Start session</button>`}
+  </section>
+  ${pendingMission ? missionDebrief(pendingMission[0]) : ''}
+  <section class="card unit-now">
+    <p class="eyebrow">Now learning</p>
+    <h2>${esc(unit.title)}</h2>
+    <p class="muted">${esc(unit.subtitle)}</p>
+    ${bar(up.seen / up.total)}
+    <p class="small">${up.seen} of ${up.total} phrases met · ${Math.round(up.mastery * 100)}% solid</p>
+    <ul class="goals">${unit.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+  </section>
+  <section class="card week">
+    <h3>This week</h3>
+    <div class="days">${last7.map(d => `<div class="day"><div class="col" style="--h:${Math.min(100, d.ms / 600000 * 100)}%"></div><span>${d.label}</span></div>`).join('')}</div>
+    <p class="small">${mins} minutes practised. Aim for 15 most days. Missing a day costs nothing.</p>
+  </section>`;
+}
+
+function missionDebrief(unitId) {
+  const u = course.units.find(x => x.id === unitId);
+  return `<section class="card mission">
+    <p class="eyebrow">Family mission</p>
+    <p>${esc(u.mission)}</p>
+    <p class="small">How did it go?</p>
+    <div class="row">
+      <button class="secondary" data-act="mission-done" data-unit="${unitId}" data-r="done">Did it</button>
+      <button class="secondary" data-act="mission-done" data-unit="${unitId}" data-r="hard">Tried, struggled</button>
+      <button class="secondary" data-act="mission-done" data-unit="${unitId}" data-r="later">Not yet</button>
+    </div></section>`;
+}
+
+function lastDays(p, n) {
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = store.todayKey(d);
+    const e = p.log.find(x => x.day === k);
+    out.push({ label: 'SMTWTFS'[d.getDay()], ms: e?.ms || 0 });
+  }
+  return out;
+}
+
+const bar = f => `<div class="bar"><i style="width:${Math.round(Math.max(0, Math.min(1, f)) * 100)}%"></i></div>`;
+
+// ---------- course ----------
+function viewCourse(p) {
+  const cur = currentUnit(course, p);
+  return `<header class="top"><h1>Course</h1><p class="muted">${esc(course.title)}</p></header>
+  ${course.units.map((u, i) => {
+    const up = unitProgress(course, p, u.id);
+    const idx = course.units.indexOf(cur);
+    const state = i < idx ? 'done' : i === idx ? 'now' : 'later';
+    const m = p.missions[u.id];
+    return `<section class="card unit ${state}">
+      <div class="unit-h"><span class="num">${i}</span><div><h2>${esc(u.title)}</h2><p class="muted">${esc(u.subtitle)}</p></div></div>
+      ${bar(up.mastery)}
+      <p class="small">${up.seen}/${up.total} met · ${Math.round(up.mastery * 100)}% solid${m ? ` · mission: ${{ planned: 'planned', done: 'done', hard: 'tried', later: 'not yet' }[m.status]}` : ''}</p>
+      <ul class="goals">${u.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+      <div class="chips">${u.grammar.map(g => `<button class="chip" data-act="lesson" data-id="${g}">${esc(course.grammarById[g].title)}</button>`).join('')}</div>
+    </section>`;
+  }).join('')}
+  <p class="small center muted">More units follow: past tense, asking about family, plans, Cyprus travel.</p>`;
+}
+
+// ---------- library ----------
+function viewLibrary(p) {
+  const q = stripAccents(clean(ui.libQuery));
+  const items = course.items.filter(i => p.seen[i.id])
+    .filter(i => ui.libUnit === 'all' || i.unit === ui.libUnit)
+    .filter(i => !q || stripAccents(clean(i.el + ' ' + i.en + ' ' + (i.es || ''))).includes(q));
+  const total = course.items.filter(i => p.seen[i.id]).length;
+  return `<header class="top"><h1>Phrases</h1><p class="muted">${total} phrase${total === 1 ? '' : 's'} met so far</p></header>
+  <div class="filters">
+    <input type="search" id="libq" placeholder="Search Greek, English or Spanish" value="${esc(ui.libQuery)}" data-input="libq" autocomplete="off">
+    <div class="seg small">${[['all', 'All'], ...course.units.map((u, i) => [u.id, 'Unit ' + i])].map(([id, l]) =>
+      `<button data-act="libunit" data-u="${id}" class="${ui.libUnit === id ? 'on' : ''}">${l}</button>`).join('')}</div>
+  </div>
+  ${items.length ? `<ul class="lib">${items.map(i => {
+    const c = skillsFor(i).map(s => p.cards[`${i.id}:${s}`]).filter(Boolean);
+    const st = c.length ? strength(c.reduce((a, b) => (a.s < b.s ? a : b))) : 'new';
+    return `<li><button class="play-s" data-act="play" data-text="${esc(i.el)}" aria-label="Play">${icon('play')}</button>
+      <div><p class="el" lang="el">${esc(i.el)}</p><p class="muted">${esc(i.kind === 'read' ? i.tr + ' · ' + i.en : i.en)}</p>
+      ${i.cy && p.settings.cypriot ? `<p class="cy" lang="el">Cypriot: ${esc(i.cy.el)}</p>` : ''}</div>
+      <span class="dot ${st}" title="${st}">${st}</span></li>`;
+  }).join('')}</ul>` : `<p class="empty">${total ? 'No matches.' : 'Phrases appear here as you meet them in sessions.'}</p>`}`;
+}
+
+// ---------- grammar ----------
+function viewGrammar(p) {
+  return `<header class="top"><h1>Grammar</h1><p class="muted">Short explanations, with comparisons to Spanish</p></header>
+  ${course.units.map((u, i) => `<section class="glist"><h3>Unit ${i} · ${esc(u.title)}</h3>
+    ${u.grammar.map(g => { const G = course.grammarById[g]; const t = p.tags[g];
+      const rate = t && t.n >= 3 ? Math.round((1 - t.wrong / t.n) * 100) : null;
+      return `<button class="gitem" data-act="lesson" data-id="${g}"><div><b>${esc(G.title)}</b><p class="muted">${esc(G.summary)}</p></div>
+        ${rate !== null ? `<span class="pct ${rate < 70 ? 'low' : ''}">${rate}%</span>` : p.seen[g] ? '' : '<span class="tag">not yet</span>'}</button>`; }).join('')}
+  </section>`).join('')}`;
+}
+
+function lessonBody(g, p) {
+  const blocks = g.body.map(b => b.p ? `<p>${esc(b.p)}</p>` :
+    b.table ? `<div class="scroll"><table><thead><tr>${b.table[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+      <tbody>${b.table.slice(1).map(r => `<tr>${r.map(c => `<td lang="el">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '').join('');
+  const es = p.settings.spanish && g.spanish?.length ? `<aside class="es"><h4>Como en castellano</h4><ul>${g.spanish.map(s => `<li>${esc(s)}</li>`).join('')}</ul></aside>` : '';
+  return `<p class="lead">${esc(g.summary)}</p>${blocks}${es}`;
+}
+
+function viewLessonPage(id) {
+  const g = course.grammarById[id];
+  return `<main class="screen"><header class="top row"><button class="icon" data-act="back" aria-label="Back">${icon('back')}</button><h1>${esc(g.title)}</h1></header>
+    <article class="card lesson">${lessonBody(g, P())}</article>
+    <button class="secondary wide" data-act="practise-tag" data-tag="${id}">Practise this now</button></main>`;
+}
+
+// ---------- me ----------
+function viewMe(p) {
+  const st = store.load();
+  const cards = Object.entries(p.cards).filter(([k]) => !k.startsWith('drill:'));
+  const solid = cards.filter(([, c]) => c.s >= 4).length;
+  const allLog = p.log.reduce((a, d) => ({ ms: a.ms + d.ms, n: a.n + d.n, r: a.r + d.right }), { ms: 0, n: 0, r: 0 });
+  const weak = weakTags(p);
+  return `<header class="top"><h1>${esc(p.name)}</h1><p class="muted">${esc(COURSES[p.course].label)} · started ${new Date(p.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</p></header>
+  <section class="card stats">
+    <div><b>${Math.round(allLog.ms / 60000)}</b><span>minutes</span></div>
+    <div><b>${Object.keys(p.seen).filter(k => course.byId[k]).length}</b><span>phrases met</span></div>
+    <div><b>${solid}</b><span>solid skills</span></div>
+    <div><b>${allLog.n ? Math.round(allLog.r / allLog.n * 100) : 0}%</b><span>accuracy</span></div>
+  </section>
+  ${weak.length ? `<section class="card"><h3>Focus areas</h3><p class="small muted">Where your mistakes cluster. Sessions add extra practice here automatically.</p>
+    <div class="chips">${weak.map(t => `<button class="chip warn" data-act="lesson" data-id="${t}">${esc(course.grammarById[t]?.title || t)}</button>`).join('')}</div></section>` : ''}
+  <section class="card settings">
+    <h3>Settings</h3>
+    <label class="toggle"><input type="checkbox" data-set="spanish" ${p.settings.spanish ? 'checked' : ''}> Show comparisons with Spanish</label>
+    <label class="toggle"><input type="checkbox" data-set="cypriot" ${p.settings.cypriot ? 'checked' : ''}> Show Cypriot variants (“you'll hear”)</label>
+    <label for="rate">Voice speed</label>
+    <div class="seg small" id="rate">${[[0.75, 'Slow'], [1, 'Normal']].map(([r, l]) => `<button data-act="rate" data-r="${r}" class="${p.settings.rate === r ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <p class="small muted" id="voice">Checking voice…</p>
+    <details><summary>Get a better Greek voice on iPhone</summary>
+      <p class="small">Settings → Accessibility → Spoken Content → Voices → Greek → download <b>Melina (Enhanced)</b> or <b>Nikos (Enhanced)</b>. The app picks the best installed voice automatically. Natural recorded audio will replace this voice in a later version.</p></details>
+  </section>
+  <section class="card">
+    <h3>Learners on this device</h3>
+    ${st.profiles.map(x => `<div class="prow"><span>${esc(x.name)} · ${esc(COURSES[x.course]?.label || x.course)}</span>
+      ${x.id === p.id ? '<span class="tag">active</span>' : `<button class="link" data-act="switch" data-id="${x.id}">Switch</button>`}</div>`).join('')}
+    <button class="secondary" data-act="add-profile">Add a learner</button>
+  </section>
+  <section class="card">
+    <h3>Backup and privacy</h3>
+    <p class="small">Your progress is stored only on this device. No account, no tracking, nothing is sent anywhere. iPhone can clear website data if storage runs very low, so copy a backup now and then.</p>
+    <div class="row"><button class="secondary" data-act="export">Copy backup</button><button class="secondary" data-act="import">Restore</button></div>
+    <button class="link danger" data-act="reset">Delete this learner's progress</button>
+  </section>
+  <p class="small center muted">Kouventa 0.1</p>`;
+}
+
+// ---------- session ----------
+function startSession(opts = {}) {
+  const p = P();
+  const mode = ui.mode || 'audio';
+  let steps = opts.steps || buildSession(course, p, { minutes: ui.len || 15, mode });
+  if (!steps.length) steps = [{ kind: 'empty' }];
+  S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, retried: new Set(), state: {}, placement: !!opts.placement };
+  ui.screen = 'session';
+  render();
+}
+
+function viewSession() {
+  const step = S.steps[S.i];
+  const prog = S.i / S.steps.length;
+  const head = `<header class="shead"><button class="icon" data-act="${step ? 'quit' : 'finish'}" aria-label="End session">${icon('close')}</button>
+    ${bar(step ? prog : 1)}<span class="small">${step ? `${S.i + 1}/${S.steps.length}` : ''}</span></header>`;
+  if (!step) return head + viewSummary();
+  let body = '', foot = '';
+  switch (step.kind) {
+    case 'lesson': ({ body, foot } = stepLesson(step)); break;
+    case 'intro': ({ body, foot } = stepIntro(step)); break;
+    case 'exercise': ({ body, foot } = stepExercise(step)); break;
+    case 'shadow': ({ body, foot } = stepShadow(step)); break;
+    case 'dialogue': ({ body, foot } = stepDialogue(step)); break;
+    case 'mission': ({ body, foot } = stepMission(step)); break;
+    default: body = `<div class="ex"><h2>All caught up</h2><p>Nothing to review and no new material in this unit. Come back tomorrow.</p></div>`;
+      foot = `<button class="primary" data-act="next">Finish</button>`;
+  }
+  const enter = S.drawn !== S.i ? 'enter' : '';   // animate only when the step changes
+  S.drawn = S.i;
+  return `<main class="session ${S.mode} ${enter}">${head}<section class="sbody">${body}</section><footer class="sfoot">${foot}</footer></main>`;
+}
+
+const playBtn = (text, big = false, label = 'Play') =>
+  `<button class="play ${big ? 'big' : ''}" data-act="play" data-text="${esc(text)}" aria-label="${label}">${icon('play')}${big ? '' : ''}</button>`;
+
+function stepLesson(step) {
+  const g = course.grammarById[step.lesson];
+  return { body: `<div class="ex"><p class="eyebrow">Grammar</p><h2>${esc(g.title)}</h2>${lessonBody(g, P())}</div>`,
+    foot: `<button class="primary" data-act="seen-next" data-id="${step.lesson}">Got it</button>` };
+}
+
+function stepIntro(step) {
+  const it = course.byId[step.item];
+  const p = P();
+  const audioOn = S.mode === 'audio';
+  return { body: `<div class="ex intro">
+      <p class="eyebrow">New ${it.kind === 'read' ? 'word' : 'phrase'}</p>
+      <div class="phrase" ${audioOn ? `data-autoplay="${esc(it.el)}"` : ''}>
+        <p class="el big" lang="el">${esc(it.el)}</p>${audioOn ? playBtn(it.el) : ''}</div>
+      ${it.tr ? `<p class="tr">${esc(it.tr)}</p>` : ''}
+      <p class="en">${esc(it.en)}</p>
+      ${it.lit ? `<p class="lit"><span>Word for word</span> ${esc(it.lit)}</p>` : ''}
+      ${it.es && p.settings.spanish ? `<p class="es-line"><span>En castellano</span> ${esc(it.es)}</p>` : ''}
+      ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}
+      ${it.cy && p.settings.cypriot ? `<div class="cy-box"><p><span>You'll also hear</span> <b lang="el">${esc(it.cy.el)}</b></p><p class="small">${esc(it.cy.note)} <i>Ask Dina to confirm.</i></p></div>` : ''}
+    </div>`, foot: `<button class="primary" data-act="seen-next" data-id="${it.id}">Continue</button>` };
+}
+
+function stepExercise(step) {
+  const ex = step.ex, st = S.state;
+  const audioOn = S.mode === 'audio';
+  let body = '', foot = '';
+  const opts = (list, val = o => o, lang = '') => `<div class="opts">${list.map((o, k) => {
+    const v = val(o);
+    let cls = '';
+    if (st.done) { if (k === st.correctIdx) cls = 'right'; else if (k === st.chosen) cls = 'wrong'; else cls = 'dim'; }
+    return `<button class="opt ${cls}" data-act="choose" data-k="${k}" ${st.done ? 'disabled' : ''} ${lang ? `lang="${lang}"` : ''}>${esc(v)}</button>`;
+  }).join('')}</div>`;
+
+  switch (ex.type) {
+    case 'meaning':
+      body = `<p class="eyebrow">What does this mean?</p>
+        <div class="phrase">${`<p class="el big" lang="el">${esc(ex.prompt)}</p>`}${audioOn ? playBtn(ex.prompt) : ''}</div>
+        ${opts(ex.options)}`; break;
+    case 'listen':
+      body = `<p class="eyebrow">Listen. What does it mean?</p>
+        <div class="phrase listen" data-autoplay="${esc(ex.prompt)}">${playBtn(ex.prompt, true)}
+        <button class="link" data-act="play-slow" data-text="${esc(ex.prompt)}">Slower</button></div>
+        ${st.done || st.reveal ? `<p class="el center" lang="el">${esc(ex.prompt)}</p>` : `<button class="link center" data-act="reveal">Can't listen now? Show the text</button>`}
+        ${opts(ex.options)}`; break;
+    case 'read':
+      body = `<p class="eyebrow">How is this pronounced?</p>
+        <div class="phrase"><p class="el big" lang="el">${esc(ex.prompt)}</p></div>
+        ${opts(ex.options)}`; break;
+    case 'drill': {
+      const [a, b] = ex.prompt.split('___');
+      const fill = st.done ? `<u class="${st.ok ? 'right' : 'wrong'}">${esc(ex.options[st.chosen].t)}</u>` : '<u class="gap">   </u>';
+      body = `<p class="eyebrow">Fill the gap</p><p class="hint">${esc(ex.hint)}</p>
+        <p class="el big" lang="el">${esc(a)}${fill}${esc(b ?? '')}</p>
+        ${opts(ex.options, o => o.t, 'el')}`; break;
+    }
+    case 'build': {
+      const chosen = st.chosen || [];
+      body = `<p class="eyebrow">Say it in Greek</p><p class="prompt">${esc(ex.prompt)}</p>
+        <div class="answer-line" lang="el">${chosen.length ? chosen.map((t, k) => `<button class="tile" data-act="untile" data-k="${k}" ${st.done ? 'disabled' : ''}>${esc(ex.tiles[t])}</button>`).join('') : '<span class="muted">Tap the words in order</span>'}</div>
+        <div class="bank" lang="el">${ex.tiles.map((t, k) => `<button class="tile ${chosen.includes(k) ? 'used' : ''}" data-act="tile" data-k="${k}" ${chosen.includes(k) || st.done ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
+      if (!st.done) foot = `<button class="primary" data-act="check-build" ${chosen.length ? '' : 'disabled'}>Check</button>`;
+      break;
+    }
+    case 'type':
+      body = `<p class="eyebrow">Write it in Greek</p><p class="prompt">${esc(ex.prompt)}</p>
+        <form data-form="typed"><input id="typed" lang="el" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          value="${esc(st.input || '')}" ${st.done ? 'disabled' : 'data-focus'} placeholder="Greek keyboard or Latin letters"></form>
+        <p class="small muted">No Greek keyboard? Latin letters are accepted, e.g. “me lene”.</p>`;
+      if (!st.done) foot = `<button class="primary" data-act="check-typed">Check</button>`;
+      break;
+  }
+  if (st.done) foot = feedback(ex, st);
+  return { body: `<div class="ex">${body}</div>`, foot };
+}
+
+function feedback(ex, st) {
+  const p = P();
+  const it = ex.item ? course.byId[ex.item] : null;
+  let title = st.ok ? (st.partial ? 'Accepted' : 'Correct') : 'Not quite';
+  let lines = [];
+  if (ex.type === 'drill') {
+    const chosen = ex.options[st.chosen], right = ex.options[st.correctIdx];
+    if (!st.ok) lines.push(`<p><b lang="el">${esc(chosen.t)}</b>: ${esc(chosen.why)}</p>`);
+    lines.push(`<p><b lang="el">${esc(right.t)}</b>: ${esc(right.why)}</p>`);
+    lines.push(`<button class="link" data-act="lesson-modal" data-id="${ex.tags[0]}">Read: ${esc(course.grammarById[ex.tags[0]]?.title)}</button>`);
+  } else if (it) {
+    if (!st.ok || st.partial) {
+      if (ex.type === 'meaning' || ex.type === 'listen') {
+        const wrongItem = course.items.find(i => i.en === ex.options[st.chosen]);
+        lines.push(`<p><b lang="el">${esc(it.el)}</b> means “${esc(it.en)}”.</p>`);
+        if (wrongItem && !st.ok) lines.push(`<p class="small">“${esc(wrongItem.en)}” would be <b lang="el">${esc(wrongItem.el)}</b>.</p>`);
+      } else if (ex.type === 'read') {
+        lines.push(`<p><b lang="el">${esc(it.el)}</b> is pronounced <b>${esc(it.tr)}</b>.</p>`);
+        lines.push(`<button class="link" data-act="lesson-modal" data-id="g-sounds">Review the sounds table</button>`);
+      } else {
+        lines.push(`<p class="el" lang="el">${esc(it.el)}</p>`);
+        if (st.detail) lines.push(`<p class="small">${esc(st.detail)}</p>`);
+      }
+      if (it.lit) lines.push(`<p class="small"><span class="muted">Word for word:</span> ${esc(it.lit)}</p>`);
+      if (it.note && !st.ok) lines.push(`<p class="small">${esc(it.note)}</p>`);
+      const tag = (it.tags || [])[0];
+      if (!st.ok && tag && course.grammarById[tag]) lines.push(`<button class="link" data-act="lesson-modal" data-id="${tag}">Read: ${esc(course.grammarById[tag].title)}</button>`);
+    } else {
+      lines.push(`<p><b lang="el">${esc(it.el)}</b> · ${esc(it.kind === 'read' ? it.tr + ' · ' + it.en : it.en)}</p>`);
+    }
+    if (S.mode === 'audio') lines.unshift(`<div class="row">${playBtn(it.el)}</div>`);
+  }
+  const override = ex.type === 'type' && !st.ok ? `<button class="link" data-act="override">I was right</button>` : '';
+  return `<div class="fb ${st.ok ? 'ok' : 'no'}" role="status"><h3>${title}</h3>${lines.join('')}${override}</div>
+    <button class="primary" data-act="next" data-focus>Continue</button>`;
+}
+
+function stepShadow(step) {
+  const it = course.byId[step.item], st = S.state;
+  const rec = audio.canRecord();
+  return { body: `<div class="ex"><p class="eyebrow">Say it aloud</p>
+    <p class="prompt">Listen, then say it out loud${rec ? ' and compare yourself' : ''}. Copy the rhythm and the stressed syllable.</p>
+    <div class="phrase" data-autoplay="${esc(it.el)}"><p class="el big" lang="el">${esc(it.el)}</p>${playBtn(it.el)}</div>
+    <p class="en">${esc(it.en)}</p>
+    ${rec ? `<div class="recrow">
+      ${st.recording ? `<button class="rec on" data-act="rec-stop">${icon('stop')} Stop</button>`
+        : `<button class="rec" data-act="rec-start">${icon('mic')} ${st.mine ? 'Record again' : 'Record yourself'}</button>`}
+      ${st.mine ? `<button class="secondary" data-act="play-mine">${icon('play')} Play yours</button>` : ''}
+    </div><p class="small muted center">The microphone is on only while you record. Nothing leaves your phone.</p>` : ''}
+  </div>`, foot: `<button class="primary" data-act="next">Done</button>` };
+}
+
+function stepDialogue(step) {
+  const d = course.dialogues.find(x => x.id === step.dialogue);
+  const st = S.state;
+  st.shown ??= 1;
+  const qi = st.q ?? -1;
+  if (qi < 0) {
+    const lines = d.lines.slice(0, st.shown);
+    return { body: `<div class="ex dialogue"><p class="eyebrow">Conversation</p><h2>${esc(d.title)}</h2>
+      <ol class="chat">${lines.map((l, k) => `<li class="${l.who === 'Εζεκιέλ' ? 'me' : ''}">
+        <span class="who" lang="el">${esc(l.who)}</span>
+        <p lang="el">${esc(l.el)} ${S.mode === 'audio' ? playBtn(l.el) : ''}</p>
+        ${st.en?.[k] ? `<p class="small muted">${esc(l.en)}</p>` : `<button class="link small" data-act="line-en" data-k="${k}">Translate</button>`}
+      </li>`).join('')}</ol></div>`,
+      foot: st.shown < d.lines.length
+        ? `<button class="primary" data-act="line-next" ${S.mode === 'audio' ? `data-text="${esc(d.lines[st.shown].el)}"` : ''}>Next line</button>`
+        : `<button class="primary" data-act="dl-questions">Questions</button>` };
+  }
+  const q = d.questions[qi];
+  return { body: `<div class="ex"><p class="eyebrow">About the conversation · ${qi + 1}/${d.questions.length}</p><p class="prompt">${esc(q.q)}</p>
+    <div class="opts">${q.options.map((o, k) => {
+      let cls = st.done ? (k === q.answer ? 'right' : k === st.chosen ? 'wrong' : 'dim') : '';
+      return `<button class="opt ${cls}" data-act="dl-choose" data-k="${k}" ${st.done ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div></div>`,
+    foot: st.done ? `<div class="fb ${st.chosen === q.answer ? 'ok' : 'no'}"><h3>${st.chosen === q.answer ? 'Correct' : 'Not quite'}</h3><p>${esc(q.why)}</p></div>
+      <button class="primary" data-act="dl-next">Continue</button>` : '' };
+}
+
+function stepMission(step) {
+  const u = course.units.find(x => x.id === step.unit);
+  return { body: `<div class="ex mission-step"><p class="eyebrow">Family mission</p><h2>Try it for real</h2>
+    <p class="lead">${esc(u.mission)}</p>
+    <p class="small muted">A two-minute real exchange teaches more than a week of exercises. The app will ask how it went.</p></div>`,
+    foot: `<button class="primary" data-act="mission-plan" data-unit="${u.id}">I'll try it</button>` };
+}
+
+function viewSummary() {
+  const mins = Math.max(1, Math.round((Date.now() - S.started) / 60000));
+  const missed = Object.entries(S.missed).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return `<section class="sbody"><div class="ex summary">${heroArt()}
+    <h2>Μπράβο!</h2>
+    <div class="stats inline"><div><b>${mins}</b><span>min</span></div><div><b>${S.n}</b><span>answers</span></div><div><b>${S.n ? Math.round(S.right / S.n * 100) : 100}%</b><span>right first time</span></div></div>
+    ${missed.length ? `<h3>Worth another look</h3><div class="chips">${missed.map(([t]) => course.grammarById[t] ? `<button class="chip warn" data-act="lesson-modal" data-id="${t}">${esc(course.grammarById[t].title)}</button>` : '').join('')}</div>` : ''}
+  </div></section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
+}
+
+// ---------- modal ----------
+function modal(m) {
+  let inner = '';
+  if (m.kind === 'lesson') {
+    const g = course.grammarById[m.id];
+    inner = `<h2>${esc(g.title)}</h2>${lessonBody(g, P())}<button class="primary" data-act="close-modal">Close</button>`;
+  } else if (m.kind === 'confirm') {
+    inner = `<h2>${esc(m.title)}</h2><p>${esc(m.text)}</p><div class="row"><button class="secondary" data-act="close-modal">Cancel</button><button class="primary ${m.danger ? 'danger' : ''}" data-act="confirm-yes">${esc(m.yes)}</button></div>`;
+  } else if (m.kind === 'import') {
+    inner = `<h2>Restore a backup</h2><p class="small">Paste the backup text you copied earlier.</p><textarea id="imp" rows="6"></textarea>
+      <p class="warn small" id="imperr"></p><div class="row"><button class="secondary" data-act="close-modal">Cancel</button><button class="primary" data-act="import-go">Restore</button></div>`;
+  } else if (m.kind === 'info') {
+    inner = `<h2>${esc(m.title)}</h2><p>${esc(m.text)}</p>${m.copy ? `<textarea readonly rows="5">${esc(m.copy)}</textarea>` : ''}<button class="primary" data-act="close-modal">OK</button>`;
+  }
+  return `<div class="modal-bg" data-act="close-modal-bg"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
+}
+
+// ---------- answer handling ----------
+function grade(ex, g) {
+  const p = P();
+  recordAnswer(p, ex, g);
+  S.n++;
+  if (g >= 2 && !S.retried.has(ex.id)) S.right++;
+  if (g === 1) {
+    for (const t of ex.tags || []) S.missed[t] = (S.missed[t] || 0) + 1;
+    // Re-ask once, a few steps later, in a fresh form.
+    if (!S.retried.has(ex.id)) {
+      S.retried.add(ex.id);
+      const at = Math.min(S.steps.length, S.i + 4);
+      const retry = ex.type === 'drill' ? { ...ex, options: [...ex.options].reverse() }
+        : ex.type === 'build' ? { ...ex, tiles: [...ex.tiles].reverse() } : { ...ex, options: ex.options && [...ex.options].reverse() };
+      S.steps.splice(at, 0, { kind: 'exercise', ex: retry });
+    }
+  }
+  store.save();
+}
+
+function next() {
+  audio.stop();
+  S.i++; S.state = {};
+  if (S.i >= S.steps.length && !S.logged) {
+    S.logged = true;
+    store.logSession(P(), Date.now() - S.started, S.n, S.right);
+    if (S.placement) finishPlacement();
+  }
+  render();
+}
+
+function finishPlacement() {
+  const p = P();
+  if (S.n >= 8 && S.right >= 7) {
+    skipReading(course, p);
+    store.save();
+    ui.modal = { kind: 'info', title: 'You can read Greek', text: 'Reading check passed. Starting at Unit 1: Meeting yiayia.' };
+  } else {
+    ui.modal = { kind: 'info', title: "Let's refresh the sounds", text: 'A few letters need a refresher. Your first sessions will start with the reading unit. It goes quickly.' };
+  }
+}
+
+function placementSteps() {
+  const r = rng(Date.now());
+  const items = course.items.filter(i => i.unit === 'u0').sort(() => r() - 0.5).slice(0, 8);
+  const pool = course.items.filter(i => i.unit === 'u0');
+  return items.map(it => {
+    const others = pool.filter(x => x.id !== it.id).sort(() => r() - 0.5).slice(0, 3).map(x => x.tr);
+    return { kind: 'exercise', ex: { id: `${it.id}:read`, item: it.id, skill: 'read', type: 'read', tags: it.tags, prompt: it.el, answer: it.tr,
+      options: [it.tr, ...others].sort(() => r() - 0.5) } };
+  });
+}
+
+// ---------- events (one delegated listener; no per-render listeners, so no duplicates) ----------
+let busy = false;
+$app.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act]');
+  if (!t || busy) return;
+  const act = t.dataset.act;
+  if (act === 'close-modal-bg' && e.target !== t) return;
+  busy = true;
+  try { await handle(act, t); } finally { busy = false; }
+});
+
+$app.addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.dataset.form === 'newprofile') {
+    const fd = new FormData(f);
+    const name = String(fd.get('name') || '').trim();
+    if (!name) return;
+    store.addProfile(name, fd.get('course'));
+    await loadCourse(P().course);
+    ui.screen = 'home'; ui.tab = 'home'; render();
+  } else if (f.dataset.form === 'typed') {
+    handle('check-typed');
+  }
+});
+
+$app.addEventListener('input', e => {
+  if (e.target.dataset.input === 'libq') {
+    ui.libQuery = e.target.value;
+    const pos = e.target.selectionStart;
+    const html = viewLibrary(P());
+    $app.querySelector('main.screen').innerHTML = html;
+    const inp = document.getElementById('libq'); inp.focus(); inp.setSelectionRange(pos, pos);
+  }
+});
+
+$app.addEventListener('change', e => {
+  const k = e.target.dataset.set;
+  if (k) { P().settings[k] = e.target.checked; store.save(); }
+});
+
+async function handle(act, t = {}) {
+  const p = P();
+  const d = t.dataset || {};
+  const ex = S?.steps[S.i]?.ex;
+  switch (act) {
+    case 'tab': ui.tab = d.tab; ui.screen = 'home'; render(); window.scrollTo(0, 0);
+      if (d.tab === 'me') audio.voiceStatus().then(v => { const el = document.getElementById('voice'); if (el) el.textContent = v.label; });
+      break;
+    case 'len': ui.len = +d.len; render(); break;
+    case 'mode': ui.mode = d.mode; render(); break;
+    case 'start': startSession(); break;
+    case 'placement': startSession({ steps: placementSteps(), placement: true }); break;
+    case 'practise-tag': {
+      const drills = course.drills.filter(x => x.tag === d.tag);
+      const items = course.items.filter(i => (i.tags || []).includes(d.tag) && p.seen[i.id]).slice(0, 4);
+      const r = rng();
+      const steps = [...drills.map(x => ({ kind: 'exercise', ex: { id: `drill:${x.id}`, type: 'drill', drill: x.id, tags: [x.tag], prompt: x.prompt, hint: x.hint, options: [...x.options].sort(() => r() - 0.5) } })),
+        ...buildSession(course, p, { minutes: 5, mode: ui.mode || 'audio' }).filter(s => s.kind === 'exercise' && items.some(i => i.id === s.ex.item))];
+      startSession({ steps: steps.length ? steps : undefined });
+      break;
+    }
+    case 'play': audio.play(d.text, { rate: p.settings.rate }); break;
+    case 'play-slow': audio.play(d.text, { rate: 0.7 }); break;
+    case 'reveal': S.state.reveal = true; render(); break;
+    case 'seen-next': p.seen[d.id] ||= Date.now(); store.save(); next(); break;
+    case 'next': next(); break;
+    case 'choose': {
+      if (S.state.done) break;
+      const k = +d.k;
+      const correctIdx = ex.type === 'drill' ? ex.options.findIndex(o => o.ok) : ex.options.indexOf(ex.answer);
+      const ok = k === correctIdx;
+      S.state = { ...S.state, done: true, chosen: k, correctIdx, ok };
+      grade(ex, ok ? 3 : 1);
+      if (ex.item) p.seen[ex.item] ||= Date.now();
+      render();
+      if (S.mode === 'audio' && ex.item && ex.type !== 'listen') audio.play(course.byId[ex.item].el, { rate: p.settings.rate });
+      break;
+    }
+    case 'tile': (S.state.chosen ||= []).push(+d.k); render(); break;
+    case 'untile': S.state.chosen.splice(+d.k, 1); render(); break;
+    case 'check-build': {
+      const ans = (S.state.chosen || []).map(k => ex.tiles[k]).join(' ');
+      const res = checkTyped(ans, [ex.answer]);
+      const ok = res.verdict !== 'wrong';
+      S.state = { ...S.state, done: true, ok, partial: ok && res.verdict !== 'exact' && res.verdict !== 'accents', detail: res.detail };
+      grade(ex, res.verdict === 'exact' ? 3 : ok ? 2 : 1);
+      render();
+      if (S.mode === 'audio') audio.play(ex.answer, { rate: p.settings.rate });
+      break;
+    }
+    case 'check-typed': {
+      if (S.state.done) break;
+      const input = document.getElementById('typed')?.value || '';
+      const res = checkTyped(input, ex.accepted);
+      const ok = res.verdict !== 'wrong';
+      const g = { exact: 3, accents: 3, greeklish: 2, typo: 2, order: 2, wrong: 1 }[res.verdict];
+      S.state = { done: true, ok, input, partial: ok && res.verdict !== 'exact', detail: res.detail };
+      grade(ex, g);
+      render();
+      if (S.mode === 'audio') audio.play(ex.answer, { rate: p.settings.rate });
+      break;
+    }
+    case 'override': {
+      p.cards[ex.id] && (recordAnswer(p, ex, 2), store.save());
+      S.right++; S.state.ok = true; S.state.partial = true; S.state.detail = 'Marked as right by you.';
+      const at = S.steps.findIndex((s, k) => k > S.i && s.ex?.id === ex.id);
+      if (at > 0) S.steps.splice(at, 1);
+      render(); break;
+    }
+    case 'rec-start':
+      try { S.rec = await audio.record(); S.state.recording = true; render(); }
+      catch { ui.modal = { kind: 'info', title: 'Microphone not available', text: 'Allow microphone access for this app to record yourself, or just say it aloud.' }; render(); }
+      break;
+    case 'rec-stop': if (S.rec) { S.state.mine = await S.rec.stop(); S.rec = null; } S.state.recording = false; render(); audio.playUrl(S.state.mine); break;
+    case 'play-mine': if (S.state.mine) audio.playUrl(S.state.mine); break;
+    case 'line-next': S.state.shown++; render(); if (d.text) audio.play(d.text, { rate: p.settings.rate }); break;
+    case 'line-en': (S.state.en ||= {})[d.k] = true; render(); break;
+    case 'dl-questions': S.state = { q: 0, shown: 99 }; render(); break;
+    case 'dl-choose': {
+      const dl = course.dialogues.find(x => x.id === S.steps[S.i].dialogue);
+      const q = dl.questions[S.state.q];
+      S.state.done = true; S.state.chosen = +d.k; S.n++; if (+d.k === q.answer) S.right++;
+      render(); break;
+    }
+    case 'dl-next': {
+      const dl = course.dialogues.find(x => x.id === S.steps[S.i].dialogue);
+      if (S.state.q + 1 < dl.questions.length) { S.state = { q: S.state.q + 1, shown: 99 }; render(); }
+      else { p.seen[dl.id] = Date.now(); store.save(); next(); }
+      break;
+    }
+    case 'mission-plan': p.missions[d.unit] = { status: 'planned', at: Date.now() }; store.save(); next(); break;
+    case 'mission-done': p.missions[d.unit] = { status: d.r === 'later' ? 'planned' : d.r, at: Date.now() };
+      if (d.r === 'later') { p.missions[d.unit].snoozed = Date.now(); }
+      store.save(); render(); break;
+    case 'quit':
+      ui.modal = { kind: 'confirm', title: 'End this session?', text: 'Everything you have answered so far is saved.', yes: 'End session', then: 'quit' }; render(); break;
+    case 'finish': ui.screen = 'home'; S = null; render(); window.scrollTo(0, 0); break;
+    case 'lesson': ui.screen = 'lesson'; ui.lesson = d.id; render(); window.scrollTo(0, 0); break;
+    case 'lesson-modal': ui.modal = { kind: 'lesson', id: d.id }; renderKeep(); break;
+    case 'back': ui.screen = 'home'; render(); break;
+    case 'close-modal': case 'close-modal-bg': ui.modal = null; renderKeep(); break;
+    case 'confirm-yes': {
+      const then = ui.modal.then; ui.modal = null;
+      if (then === 'quit') { if (S && !S.logged) { S.logged = true; store.logSession(p, Date.now() - S.started, S.n, S.right); } S = null; ui.screen = 'home'; render(); }
+      if (then === 'reset') { store.removeProfile(p.id); course = null; S = null; if (!P()) ui.screen = 'onboard'; else await loadCourse(P().course); render(); }
+      break;
+    }
+    case 'rate': p.settings.rate = +d.r; store.save(); render(); audio.voiceStatus().then(v => { const el = document.getElementById('voice'); if (el) el.textContent = v.label; }); break;
+    case 'switch': store.setActive(d.id); await loadCourse(P().course); render(); break;
+    case 'add-profile': ui.screen = 'onboard'; render(); break;
+    case 'cancel-onboard': ui.screen = 'home'; render(); break;
+    case 'export': {
+      const text = store.exportProfile(p);
+      let copied = false;
+      try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+      ui.modal = { kind: 'info', title: copied ? 'Backup copied' : 'Backup', text: copied ? 'Paste it into a note or a message to yourself to keep it safe.' : 'Copy this text and keep it somewhere safe.', copy: copied ? '' : text };
+      render(); break;
+    }
+    case 'import': ui.modal = { kind: 'import' }; render(); break;
+    case 'import-go':
+      try { store.importProfile(document.getElementById('imp').value); await loadCourse(P().course); ui.modal = null; render(); }
+      catch (err) { document.getElementById('imperr').textContent = err.message || 'Could not read that backup.'; }
+      break;
+    case 'reset': ui.modal = { kind: 'confirm', title: `Delete ${p.name}'s progress?`, text: 'This removes this learner and all their progress from this device. It cannot be undone unless you have a backup.', yes: 'Delete', danger: true, then: 'reset' }; render(); break;
+    case 'libunit': ui.libUnit = d.u; render(); break;
+  }
+}
+
+// Re-render without stopping audio or resetting scroll (used for modals over a session).
+function renderKeep() {
+  const y = window.scrollY;
+  const p = P();
+  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
+  $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
+  window.scrollTo(0, y);
+}
+
+function heroArt() {
+  return `<svg class="art" viewBox="0 0 320 120" aria-hidden="true">
+    <circle cx="250" cy="44" r="26" class="sun"/>
+    <path d="M0 78 Q40 66 80 78 T160 78 T240 78 T320 78 V120 H0Z" class="sea1"/>
+    <path d="M0 92 Q40 82 80 92 T160 92 T240 92 T320 92 V120 H0Z" class="sea2"/>
+    <path d="M30 78 L30 52 L58 40 L86 52 L86 78Z" class="house"/><rect x="50" y="60" width="14" height="18" class="door"/>
+    <path d="M26 54 L58 38 L90 54" class="roof"/>
+  </svg>`;
+}
+
+// Highlight whichever play button is sounding.
+audio.onChange((playing, text) => {
+  document.querySelectorAll('[data-act="play"]').forEach(b => b.classList.toggle('playing', !!playing && b.dataset.text === text)); });
+
+window.addEventListener('pagehide', () => audio.stop());
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio.stop(); });
+
+boot().catch(err => {
+  $app.innerHTML = `<main class="screen"><div class="card"><h2>Something went wrong loading the course</h2><p class="small">${esc(err.message)}</p><button class="primary" onclick="location.reload()">Try again</button></div></main>`;
+});
