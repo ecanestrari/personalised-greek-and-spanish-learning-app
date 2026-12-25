@@ -3,8 +3,7 @@ import { retrievability, review } from './srs.js';
 import { tiles as split } from './text.js';
 
 // Tiles are shown in lower case so the capital letter doesn't give away the first word.
-const NAMES = /^(Εζεκιέλ|Αγοστίνο|Αργεντινή|Λεμεσός|Ντίνα)$/;
-const tiles = s => split(s).map(w => NAMES.test(w) ? w : w.toLocaleLowerCase('el'));
+const tilesFor = (course, s) => split(s).map(w => course.proper?.has(w) ? w : w.toLocaleLowerCase(course.lang));
 
 export function indexCourse(c) {
   const byId = Object.fromEntries(c.items.map(i => [i.id, i]));
@@ -52,22 +51,22 @@ function makeExercise(course, item, skill, mode, p, rnd) {
   const card = p.cards[cardId(item, skill)];
   const base = { id: cardId(item, skill), item: item.id, skill, tags: item.tags || [] };
   if (skill === 'read') {
-    return { ...base, type: 'read', prompt: item.el, answer: item.tr,
+    return { ...base, type: 'read', prompt: item.t, answer: item.tr,
       options: shuffle([item.tr, ...distractors(course, item, 'tr', rnd)], rnd) };
   }
   if (skill === 'rec') {
     const listen = mode === 'audio' && rnd() < 0.5;
-    return { ...base, type: listen ? 'listen' : 'meaning', prompt: item.el, answer: item.en,
+    return { ...base, type: listen ? 'listen' : 'meaning', prompt: item.t, answer: item.en,
       options: shuffle([item.en, ...distractors(course, item, 'en', rnd)], rnd) };
   }
   // production: tiles while fragile, typing once it is growing
   if (!card || card.s < 3 || rnd() < 0.3) {
-    const t = tiles(item.el);
-    const extra = pickN(course.items.filter(i => i.id !== item.id && i.kind !== 'read').flatMap(i => tiles(i.el))
+    const t = tilesFor(course, item.t);
+    const extra = pickN(course.items.filter(i => i.id !== item.id && i.kind !== 'read').flatMap(i => tilesFor(course, i.t))
       .filter(w => !t.includes(w)), Math.min(3, Math.max(2, t.length - 1)), rnd);
-    return { ...base, type: 'build', prompt: item.en, answer: item.el, tiles: shuffle([...t, ...extra], rnd) };
+    return { ...base, type: 'build', prompt: item.en, answer: item.t, tiles: shuffle([...t, ...extra], rnd) };
   }
-  return { ...base, type: 'type', prompt: item.en, answer: item.el, accepted: [item.el, ...(item.alt || [])] };
+  return { ...base, type: 'type', prompt: item.en, answer: item.t, accepted: [item.t, ...(item.alt || [])] };
 }
 
 function drillExercise(d, rnd) {
@@ -128,7 +127,8 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
     used.add(item.id);
   }
   // Unit 0: first visit always opens with the sounds lesson.
-  if (unit.id === 'u0' && !p.seen['g-sounds'] && !lessonsShown.has('g-sounds')) newSteps.unshift({ kind: 'lesson', lesson: 'g-sounds' });
+  const sl = course.soundsLesson;
+  if (sl && unit.id === course.units[0].id && !p.seen[sl] && !lessonsShown.has(sl)) newSteps.unshift({ kind: 'lesson', lesson: sl });
 
   // Later in the session: produce what was just introduced.
   const lateSteps = newItems.filter(i => i.kind !== 'read')
@@ -187,9 +187,9 @@ export function recordAnswer(p, ex, grade, now = Date.now()) {
 
 /** Placement for unit 0: mark the reading items as known. */
 export function skipReading(course, p, now = Date.now()) {
-  for (const i of course.items.filter(i => i.unit === 'u0')) {
+  for (const i of course.items.filter(i => i.unit === course.placement)) {
     p.seen[i.id] ||= now;
     p.cards[`${i.id}:read`] = review(review(undefined, 3, now - 5 * 86400000), 3, now);
   }
-  p.seen['g-sounds'] ||= now;
+  p.seen[course.soundsLesson] ||= now;
 }

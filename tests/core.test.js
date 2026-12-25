@@ -4,12 +4,18 @@ import { readFileSync } from 'node:fs';
 import { checkTyped, tiles } from '../js/text.js';
 import { review, retrievability } from '../js/srs.js';
 import { indexCourse, buildSession, recordAnswer, currentUnit, skipReading } from '../js/course.js';
+import { personalise } from '../js/personalise.js';
 
-const course = indexCourse(JSON.parse(readFileSync(new URL('../content/el.json', import.meta.url))));
+const raw = id => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url)));
+const course = indexCourse(personalise(raw('el'), { name: 'Sam', settings: { nameT: 'Σαμ' } }));
+const spanish = indexCourse(personalise(raw('es-AR'), { name: 'Jo', settings: { child: 'Leo', gender: 'm' } }));
 const blank = () => ({ cards: {}, seen: {}, tags: {}, missions: {}, log: [], settings: {} });
 
-test('content integrity', () => {
+for (const [label, C] of [['el', course], ['es-AR', spanish]]) test('content integrity ' + label, () => { const course = C;
   const ids = new Set();
+  assert.ok(!JSON.stringify(course).match(/\{(me|ME|child|CHILD)\}/), 'unfilled placeholder');
+  for (const k of ['lang', 'speech', 'langName', 'compare', 'variants', 'greetings', 'praise', 'typeHint', 'defaults']) assert.ok(course[k], k);
+  for (const dl of course.dialogues) assert.ok(dl.lines.some(l => l.me), dl.id + ' needs a learner line');
   for (const i of course.items) { assert.ok(!ids.has(i.id), 'dup ' + i.id); ids.add(i.id);
     assert.ok(course.units.some(u => u.id === i.unit), 'unit ' + i.id);
     for (const t of i.tags || []) assert.ok(course.grammarById[t], `tag ${t} on ${i.id}`); }
@@ -92,4 +98,26 @@ test('typo tolerance never forgives grammar', () => {
   assert.equal(checkTyped('Τον λένε Αγοστίνο', ['Την λένε Αγοστίνο.']).verdict, 'wrong');
   assert.equal(checkTyped('Δεν καταλαβένω', ['Δεν καταλαβαίνω.']).verdict, 'typo'); // αι/ε same sound
   assert.equal(checkTyped('Δεν καταλβαίνω', ['Δεν καταλαβαίνω.']).verdict, 'typo');  // one stem slip
+});
+
+test('personalisation fills names and gender, leaves the raw course untouched', () => {
+  assert.ok(course.byId.a05.t.includes('Σαμ'));
+  assert.ok(course.byId.a05.t.startsWith('Με λένε'));
+  assert.equal(spanish.byId.sa04.t, 'Encantado.');
+  assert.equal(spanish.byId.sc02.en, 'His name is Leo.');
+  assert.ok(raw('es-AR').items.find(i => i.id === 'sa03').t.includes('{me}'));
+  // the learner's name keeps its capital in tiles
+  const p = blank(); skipReading(course, p);
+  const s = buildSession(course, p, { minutes: 30, mode: 'silent', seed: 9 });
+  for (const st of s) if (st.ex?.type === 'build' && st.ex.item === 'a05') assert.ok(st.ex.tiles.includes('Σαμ'));
+});
+
+test('Spanish: no placement, sessions start with sounds, typing tolerates missing accents', () => {
+  const p = blank();
+  assert.equal(spanish.placement, null);
+  const s = buildSession(spanish, p, { minutes: 15, mode: 'audio', seed: 2 });
+  assert.equal(s[0].lesson, 's-sounds');
+  assert.equal(checkTyped('queres mas', ['¿Querés más?']).verdict, 'accents');
+  assert.equal(checkTyped('¿Quieres más?', ['¿Querés más?'], { fuzzy: false }).verdict, 'wrong');   // tú form is not vos
+  assert.equal(checkTyped('estoy lleno', ['No, gracias, estoy llena.']).verdict, 'wrong');
 });

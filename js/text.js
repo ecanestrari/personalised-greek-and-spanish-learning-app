@@ -68,7 +68,7 @@ export function levenshtein(a, b) {
  * Compare a typed answer with the accepted answers.
  * Returns { verdict: 'exact'|'accents'|'greeklish'|'typo'|'order'|'wrong', expected, detail }
  */
-export function checkTyped(input, accepted) {
+export function checkTyped(input, accepted, { fuzzy = true } = {}) {
   const inp = clean(input);
   if (!inp) return { verdict: 'wrong', expected: accepted[0], detail: 'No answer given.' };
   for (const a of accepted) if (clean(a) === inp) return { verdict: 'exact', expected: a };
@@ -84,6 +84,7 @@ export function checkTyped(input, accepted) {
       return { verdict: 'order', expected: a, detail: 'Right words, different order. Greek word order is flexible, so this may be fine, but this is the most natural order.' };
     }
   }
+  if (!fuzzy) return { verdict: 'wrong', expected: accepted[0], detail: wordDiff(inp, accepted[0]) };
   const greek = isGreek(inp);
   for (const a of accepted) {
     const sa = skeleton(a), si = skeleton(inp);
@@ -121,5 +122,5 @@ export function wordDiff(input, expected) {
 
 // Split a sentence into tiles, keeping trailing punctuation off.
 export function tiles(sentence) {
-  return sentence.replace(/[.,;!?]/g, '').split(/\s+/).filter(Boolean);
+  return sentence.replace(/[.,;!?¡¿]/g, '').split(/\s+/).filter(Boolean);
 }

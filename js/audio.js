@@ -3,7 +3,7 @@
 //
 // Order of preference:
 //   1. A pre-generated recording listed in audio/index.json (neural voice or family recording)
-//   2. The device's own Greek voice via speechSynthesis, guarded by a watchdog because
+//   2. The device's own voice for the course language via speechSynthesis, guarded by a watchdog because
 //      iOS sometimes never fires `onend`.
 
 let index = {};          // text -> url
@@ -22,6 +22,12 @@ export async function init(base = '.') {
       for (const [text, file] of Object.entries(map)) index[norm(text)] = `${base}/audio/${file}`;
     }
   } catch { /* no recordings yet: device voice only */ }
+}
+
+let lang = 'el-GR';
+export function setLang(l) {
+  if (l === lang && voicesReady) return;
+  lang = l; voice = null; voicesLoaded = false;
   voicesReady = loadVoices();
 }
 
@@ -30,7 +36,8 @@ function loadVoices() {
     const ss = globalThis.speechSynthesis;
     if (!ss) return resolve(null);
     const pick = () => {
-      const vs = ss.getVoices().filter(v => /^el(-|_|$)/i.test(v.lang));
+      const base = lang.split('-')[0].toLowerCase();
+      const vs = ss.getVoices().filter(v => v.lang.replace('_', '-').toLowerCase().split('-')[0] === base);
       // Prefer enhanced/premium voices where the user has downloaded them.
       vs.sort((a, b) => score(b) - score(a));
       voice = vs[0] || null;
@@ -42,7 +49,7 @@ function loadVoices() {
     setTimeout(done, 1500);
   });
 }
-const score = v => (/premium/i.test(v.name) ? 3 : 0) + (/enhanced|βελτιωμ/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
+const score = v => (v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase() ? 5 : 0) + (/premium/i.test(v.name) ? 3 : 0) + (/enhanced|βελτιωμ/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
 
 export const hasRecording = text => !!index[norm(text)];
 const norm = t => t.trim();
@@ -90,7 +97,7 @@ async function speak(text, rate, my) {
   if (!voicesLoaded) { await voicesReady; if (my !== token) return false; }
   return new Promise(resolve => {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'el-GR';
+    u.lang = lang;
     if (voice) u.voice = voice;
     u.rate = 0.92 * rate;   // device voices run fast for learners
     let settled = false;
@@ -107,7 +114,7 @@ export async function voiceStatus() {
   if (Object.keys(index).length) return { kind: 'recordings', label: 'Natural recordings' };
   await voicesReady;
   if (voice) return { kind: 'device', label: `Device voice: ${voice.name}` };
-  if (globalThis.speechSynthesis) return { kind: 'none', label: 'No Greek voice found on this device' };
+  if (globalThis.speechSynthesis) return { kind: 'none', label: 'No voice for this language found on this device' };
   return { kind: 'none', label: 'Audio not available here' };
 }
 

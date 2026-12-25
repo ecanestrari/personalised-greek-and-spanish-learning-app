@@ -13,7 +13,7 @@ const blankProfile = (name, course) => ({
   tags: {},           // grammar tag -> { n, wrong }
   missions: {},       // unitId -> { status, note, at }
   log: [],            // [{ day, ms, n, right }]
-  settings: { spanish: true, rate: 1, cypriot: true }
+  settings: { compare: true, rate: 1, variants: true, gender: 'f' }
 });
 
 function defaults() {
@@ -30,7 +30,17 @@ export function load() {
     mem = defaults();
   }
   if (!mem.profiles) mem = defaults();
+  mem.profiles.forEach(migrate);
   return mem;
+}
+
+// Settings from v0.1 used language-specific names.
+function migrate(p) {
+  const s = p.settings ||= {};
+  if ('spanish' in s) { s.compare ??= s.spanish; delete s.spanish; }
+  if ('cypriot' in s) { s.variants ??= s.cypriot; delete s.cypriot; }
+  s.compare ??= true; s.variants ??= true; s.rate ??= 1; s.gender ??= 'f';
+  return p;
 }
 
 export function save() {
@@ -88,7 +98,7 @@ export function importProfile(text) {
   const data = JSON.parse(text);
   if (!data || data.kouventa !== 1 || !data.profile?.cards) throw new Error('This is not a Kouventa backup.');
   const st = load();
-  const p = data.profile;
+  const p = migrate(data.profile);
   const i = st.profiles.findIndex(x => x.id === p.id);
   if (i >= 0) st.profiles[i] = p; else st.profiles.push(p);
   st.active = p.id;

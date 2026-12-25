@@ -1,422 +1,1612 @@
 {
-  "id": "el",
-  "title": "Greek for the family",
-  "target": "el-GR",
-  "units": [
+ "id": "el",
+ "title": "Greek for the family",
+ "target": "el-GR",
+ "units": [
+  {
+   "id": "u0",
+   "title": "Reading Greek again",
+   "subtitle": "Letters, sounds and the stress mark",
+   "objectives": [
+    "Read a new Greek word aloud with the right stress",
+    "Recognise the five ways of writing the sound i",
+    "Read μπ, ντ, γκ, ου, αι and ευ correctly"
+   ],
+   "grammar": [
+    "g-sounds"
+   ],
+   "mission": "Read three words aloud from a Greek label, menu or sign this week, then check them with your partner."
+  },
+  {
+   "id": "u1",
+   "title": "Meeting yiayia",
+   "subtitle": "Greetings, politeness, introducing yourself",
+   "objectives": [
+    "Greet an older relative politely and ask how she is",
+    "Say your name, where you are from and that you speak a little Greek",
+    "Ask someone to slow down, and ask what something is called"
+   ],
+   "grammar": [
+    "g-formal",
+    "g-present",
+    "g-clitic",
+    "g-negation"
+   ],
+   "mission": "At the next visit, greet yiayia with “Γεια σας, τι κάνετε;”. Then point at one object and ask “Πώς το λένε αυτό στα ελληνικά;”."
+  },
+  {
+   "id": "u2",
+   "title": "Sunday lunch",
+   "subtitle": "Food, compliments, more and enough",
+   "objectives": [
+    "Compliment the food and the cook",
+    "Accept or decline another helping politely",
+    "Say what you like and ask how a dish is made"
+   ],
+   "grammar": [
+    "g-gender",
+    "g-aresei"
+   ],
+   "mission": "At the next family meal: say “Καλή όρεξη”, compliment one dish, decline a third helping with “Όχι, ευχαριστώ, χόρτασα”, and ask yiayia how she makes something. Try to catch two ingredients."
+  },
+  {
+   "id": "u3",
+   "title": "Talking about the baby",
+   "subtitle": "Family, babies, wanting to do things",
+   "objectives": [
+    "Introduce your baby and say how old they are",
+    "Say how he is (sleeping, hungry, tired)",
+    "Offer someone the chance to hold him"
+   ],
+   "grammar": [
+    "g-possessive",
+    "g-na",
+    "g-middle"
+   ],
+   "mission": "Introduce the baby in Greek to a relative and offer them a hold: “Θέλετε να τον κρατήσετε;”."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "g-sounds",
+   "unit": "u0",
+   "title": "Greek sounds for a Spanish speaker",
+   "summary": "Most Greek sounds exist in Spanish. Spelling is the hard part, not pronunciation.",
+   "body": [
     {
-      "id": "u0",
-      "title": "Reading Greek again",
-      "subtitle": "Letters, sounds and the stress mark",
-      "objectives": [
-        "Read a new Greek word aloud with the right stress",
-        "Recognise the five ways of writing the sound i",
-        "Read μπ, ντ, γκ, ου, αι and ευ correctly"
-      ],
-      "grammar": ["g-sounds"],
-      "mission": "Read three words aloud from a Greek label, menu or sign this week, then check them with Dina."
+     "p": "Greek spelling is historical: several letters and pairs now make the same sound. Pronunciation is regular once you know the pairs."
     },
     {
-      "id": "u1",
-      "title": "Meeting yiayia",
-      "subtitle": "Greetings, politeness, introducing yourself",
-      "objectives": [
-        "Greet an older relative politely and ask how she is",
-        "Say your name, where you are from and that you speak a little Greek",
-        "Ask someone to slow down, and ask what something is called"
+     "table": [
+      [
+       "Written",
+       "Sounds like",
+       "Example"
       ],
-      "grammar": ["g-formal", "g-present", "g-clitic", "g-negation"],
-      "mission": "At the next visit, greet yiayia with “Γεια σας, τι κάνετε;”. Then point at one object and ask “Πώς το λένε αυτό στα ελληνικά;”."
+      [
+       "η, ι, υ, ει, οι",
+       "i",
+       "ψωμί (psomí), είναι (íne)"
+      ],
+      [
+       "αι",
+       "e",
+       "και (ke)"
+      ],
+      [
+       "ου",
+       "u",
+       "παππούς (papús)"
+      ],
+      [
+       "αυ, ευ",
+       "av/ev, or af/ef before p, t, k, s, f, θ, χ",
+       "ευχαριστώ (efharistó)"
+      ],
+      [
+       "μπ / ντ / γκ",
+       "b / d / g",
+       "μπαμπάς (babás), ντομάτα (domáta)"
+      ],
+      [
+       "γ before e or i",
+       "y as in yo",
+       "γιαγιά (yayá)"
+      ],
+      [
+       "β",
+       "v (teeth on lip), never b",
+       "βέβαια (vévea)"
+      ]
+     ]
     },
     {
-      "id": "u2",
-      "title": "Sunday lunch",
-      "subtitle": "Food, compliments, more and enough",
-      "objectives": [
-        "Compliment the food and the cook",
-        "Accept or decline another helping politely",
-        "Say what you like and ask how a dish is made"
-      ],
-      "grammar": ["g-gender", "g-aresei"],
-      "mission": "At the next family meal: say “Καλή όρεξη”, compliment one dish, decline a third helping with “Όχι, ευχαριστώ, χόρτασα”, and ask yiayia how she makes something. Try to catch two ingredients."
-    },
-    {
-      "id": "u3",
-      "title": "Talking about Agostino",
-      "subtitle": "Family, babies, wanting to do things",
-      "objectives": [
-        "Introduce Agostino and say how old he is",
-        "Say how he is (sleeping, hungry, tired)",
-        "Offer someone the chance to hold him"
-      ],
-      "grammar": ["g-possessive", "g-na", "g-middle"],
-      "mission": "Introduce Agostino in Greek to a relative and offer them a hold: “Θέλετε να τον κρατήσετε;”."
+     "p": "The accent mark (τόνος) shows the stressed syllable. Every word of two or more syllables has one, so you never have to guess. Moving the stress can change the meaning: πότε (when) vs ποτέ (never)."
     }
-  ],
-
-  "grammar": [
+   ],
+   "spanish": [
+    "δ is the soft d in nada or cada. You already make it.",
+    "γ before a, o, u is the soft g in lago or agua.",
+    "χ is close to the Spanish jota: χαλλούμι ≈ jalúmi.",
+    "θ is the Castilian z in cerveza, which you know even if you don't use it.",
+    "Ναι means yes. It sounds like ‘ne’, which feels like no. Expect to trip on it."
+   ]
+  },
+  {
+   "id": "g-formal",
+   "unit": "u1",
+   "title": "Εσύ or εσείς: talking to yiayia",
+   "summary": "Greek, like Spanish, has a familiar and a polite ‘you’. The polite one is the plural form.",
+   "body": [
     {
-      "id": "g-sounds",
-      "unit": "u0",
-      "title": "Greek sounds for a Spanish speaker",
-      "summary": "Most Greek sounds exist in Spanish. Spelling is the hard part, not pronunciation.",
-      "body": [
-        {"p": "Greek spelling is historical: several letters and pairs now make the same sound. Pronunciation is regular once you know the pairs."},
-        {"table": [["Written", "Sounds like", "Example"],
-                   ["η, ι, υ, ει, οι", "i", "ψωμί (psomí), είναι (íne)"],
-                   ["αι", "e", "και (ke)"],
-                   ["ου", "u", "παππούς (papús)"],
-                   ["αυ, ευ", "av/ev, or af/ef before p, t, k, s, f, θ, χ", "ευχαριστώ (efharistó)"],
-                   ["μπ / ντ / γκ", "b / d / g", "μπαμπάς (babás), ντομάτα (domáta)"],
-                   ["γ before e or i", "y as in yo", "γιαγιά (yayá)"],
-                   ["β", "v (teeth on lip), never b", "βέβαια (vévea)"]]},
-        {"p": "The accent mark (τόνος) shows the stressed syllable. Every word of two or more syllables has one, so you never have to guess. Moving the stress can change the meaning: πότε (when) vs ποτέ (never)."}
+     "p": "εσύ is familiar, for one person: your partner, friends, children. εσείς is the plural ‘you’, and it is also the polite form for one older person or a stranger."
+    },
+    {
+     "table": [
+      [
+       "",
+       "Familiar (εσύ)",
+       "Polite or plural (εσείς)"
       ],
-      "spanish": [
-        "δ is the soft d in nada or cada. You already make it.",
-        "γ before a, o, u is the soft g in lago or agua.",
-        "χ is close to the Spanish jota: χαλλούμι ≈ jalúmi.",
-        "θ is the Castilian z in cerveza, which you know even if you don't use it.",
-        "Ναι means yes. It sounds like ‘ne’, which feels like no. Expect to trip on it."
+      [
+       "Hello",
+       "Γεια σου",
+       "Γεια σας"
+      ],
+      [
+       "How are you?",
+       "Τι κάνεις;",
+       "Τι κάνετε;"
+      ],
+      [
+       "Do you want…?",
+       "Θέλεις…;",
+       "Θέλετε…;"
       ]
+     ]
     },
     {
-      "id": "g-formal",
-      "unit": "u1",
-      "title": "Εσύ or εσείς: talking to yiayia",
-      "summary": "Greek, like Spanish, has a familiar and a polite ‘you’. The polite one is the plural form.",
-      "body": [
-        {"p": "εσύ is familiar, for one person: Dina, friends, children. εσείς is the plural ‘you’, and it is also the polite form for one older person or a stranger."},
-        {"table": [["", "Familiar (εσύ)", "Polite or plural (εσείς)"],
-                   ["Hello", "Γεια σου", "Γεια σας"],
-                   ["How are you?", "Τι κάνεις;", "Τι κάνετε;"],
-                   ["Do you want…?", "Θέλεις…;", "Θέλετε…;"]]},
-        {"p": "Start with εσείς for yiayia and older relatives. If she tells you to use εσύ, switch. Many grandparents will, and they will speak to you with εσύ from the start. That isn't rude; it's affection."}
-      ],
-      "spanish": [
-        "εσείς works like using the ustedes form, but for one person. Imagine addressing your abuela as ‘ustedes’ out of respect.",
-        "Greek has no separate usted form with third-person endings. The polite form is simply the second person plural: -ετε, -άτε."
-      ]
-    },
-    {
-      "id": "g-present",
-      "unit": "u1",
-      "title": "Present tense: the two verb families",
-      "summary": "Most Greek verbs end in -ω (κάνω) or in stressed -άω/-ώ (μιλάω). The endings carry the person, so you can drop the pronoun.",
-      "body": [
-        {"table": [["", "κάνω (do, make)", "μιλάω (speak)"],
-                   ["εγώ", "κάνω", "μιλάω / μιλώ"],
-                   ["εσύ", "κάνεις", "μιλάς"],
-                   ["αυτός / αυτή", "κάνει", "μιλάει / μιλά"],
-                   ["εμείς", "κάνουμε", "μιλάμε"],
-                   ["εσείς", "κάνετε", "μιλάτε"],
-                   ["αυτοί", "κάνουν(ε)", "μιλάνε / μιλούν"]]},
-        {"p": "Both short and long forms (μιλάω / μιλώ) are correct and you'll hear both."},
-        {"p": "‘I am’ is irregular: είμαι, είσαι, είναι, είμαστε, είστε, είναι. Note that είναι is both ‘he/she/it is’ and ‘they are’."}
-      ],
-      "spanish": [
-        "Like Spanish, Greek drops the subject pronoun: Μιλάω λίγα ελληνικά = Hablo un poco de griego. Saying εγώ adds emphasis, as yo does.",
-        "Τι κάνεις; is literally ‘¿qué haces?’, and it works like ‘¿qué tal?’."
-      ]
-    },
-    {
-      "id": "g-clitic",
-      "unit": "u1",
-      "title": "Little pronouns before the verb",
-      "summary": "Greek puts short object pronouns before the verb, exactly as Spanish does: με λένε = me llaman.",
-      "body": [
-        {"table": [["Direct object", "", "Example"],
-                   ["με", "me", "Με λένε Εζεκιέλ. (They call me Ezequiel.)"],
-                   ["σε", "te", "Σε καταλαβαίνω. (I understand you.)"],
-                   ["τον / την / το", "lo / la / lo (neuter)", "Το θέλω. (I want it.)"]]},
-        {"p": "With commands they move after the verb, as in Spanish: Φάε το! (¡Cómetelo!). We'll practise that later."}
-      ],
-      "spanish": [
-        "This is one of your biggest advantages. The position and logic are identical: Το βλέπω = Lo veo.",
-        "Πώς το λένε αυτό; doubles the object (το … αυτό), like Spanish ‘¿cómo se lo dice?’. Greek does this a lot in speech."
-      ]
-    },
-    {
-      "id": "g-negation",
-      "unit": "u1",
-      "title": "Δεν and όχι: two kinds of ‘no’",
-      "summary": "Όχι is the answer ‘no’. Δεν goes before a verb to negate it.",
-      "body": [
-        {"table": [["Use", "Greek", "Spanish"],
-                   ["Answer", "Όχι, ευχαριστώ.", "No, gracias."],
-                   ["Negate a verb", "Δεν καταλαβαίνω.", "No entiendo."]]},
-        {"p": "Spanish uses ‘no’ for both, so ‘Όχι καταλαβαίνω’ is a very common mistake for Spanish speakers. A third negative, μην, comes later with να and commands."}
-      ],
-      "spanish": ["Think of δεν as the ‘no’ glued to verbs and όχι as the ‘no’ that stands alone."]
-    },
-    {
-      "id": "g-gender",
-      "unit": "u2",
-      "title": "Three genders and agreement",
-      "summary": "Greek has masculine, feminine and neuter. Articles and adjectives agree, as in Spanish, but there is one more gender to track.",
-      "body": [
-        {"table": [["", "Masculine", "Feminine", "Neuter"],
-                   ["the", "ο καφές", "η σούπα", "το φαγητό"],
-                   ["tasty", "νόστιμος", "νόστιμη", "νόστιμο"],
-                   ["Typical endings", "-ος, -ας, -ης", "-α, -η", "-ο, -ι, -μα"]]},
-        {"p": "A lot of food is neuter: το ψωμί, το κρασί, το χαλλούμι, το φαγητό. When you talk about ‘it’ in general (the meal, the situation), use the neuter: Είναι πολύ νόστιμο!"}
-      ],
-      "spanish": [
-        "Agreement works just as in Spanish: el café rico, la sopa rica. Greek adds the neuter: το φαγητό νόστιμο.",
-        "Gender often does not match Spanish: η θάλασσα (fem.) = el mar, and το νερό (neut.) = el agua, which is feminine in Spanish despite el."
-      ]
-    },
-    {
-      "id": "g-aresei",
-      "unit": "u2",
-      "title": "Μου αρέσει: identical to me gusta",
-      "summary": "The thing you like is the subject. The person who likes it is the ‘to-me’ pronoun.",
-      "body": [
-        {"table": [["Spanish", "Greek"],
-                   ["Me gusta el café.", "Μου αρέσει ο καφές."],
-                   ["Me gustan las aceitunas.", "Μου αρέσουν οι ελιές."],
-                   ["¿Te gusta?", "Σου αρέσει;"],
-                   ["Le gusta (a ella).", "Της αρέσει."]]},
-        {"p": "The ‘to-me’ pronouns are μου, σου, του, της, μας, σας, τους. These are the same words used for ‘my, your, his…’ after a noun: ο γιος μου (my son)."}
-      ],
-      "spanish": [
-        "Spanish uses ‘me’ for both ‘me’ and ‘to me’. Greek splits them: με (me, direct) and μου (to me, indirect). Με λένε, but Μου αρέσει.",
-        "Μου δίνεις λίγο ψωμί; = ¿Me das un poco de pan? Same structure, and Greek drops the ‘de’."
-      ]
-    },
-    {
-      "id": "g-possessive",
-      "unit": "u3",
-      "title": "My, your, our: after the noun",
-      "summary": "Greek says ‘the son our’: ο γιος μας. The article stays, and the possessive comes after the noun.",
-      "body": [
-        {"table": [["Greek", "Literally", "Spanish"],
-                   ["ο γιος μου", "the son of-me", "mi hijo"],
-                   ["η μαμά του", "the mum of-him", "su mamá (de él)"],
-                   ["ο γιος μας", "the son of-us", "nuestro hijo"]]},
-        {"p": "του (his) and της (her) are distinct, unlike Spanish su. Η μαμά του is his mum; η μαμά της is her mum."}
-      ],
-      "spanish": ["Think of ‘el hijo nuestro’, which is possible in Spanish but marked. In Greek it's the only normal order."]
-    },
-    {
-      "id": "g-na",
-      "unit": "u3",
-      "title": "Να: Greek has no infinitive",
-      "summary": "Where Spanish says ‘quiero comer’, Greek says ‘θέλω να φάω’: literally ‘I want that I eat’.",
-      "body": [
-        {"p": "After θέλω, μπορώ, πρέπει and many other verbs, Greek uses να plus a fully conjugated verb. The person always shows: θέλω να φάω (I want to eat), θέλεις να φας (you want to eat)."},
-        {"p": "The verb after να usually takes its ‘once’ (perfective) form for a single, complete action: Θέλετε να τον κρατήσετε; (Would you like to hold him, now?). The ‘ongoing’ (imperfective) form, κρατάτε, means doing it habitually or continuously."},
-        {"table": [["Imperfective (ongoing)", "Perfective (once)"],
-                   ["τρώω", "να φάω"],
-                   ["κρατάω", "να κρατήσω"],
-                   ["κάνω", "να κάνω"]]}
-      ],
-      "spanish": [
-        "να + verb works like Spanish que + subjuntivo (quiero que comas), except Greek uses it even when the subject is the same person.",
-        "The once/ongoing choice is like pretérito vs imperfecto, but Greek makes it in the future and after να as well. Spanish has no equivalent there. This is your main long-term trap."
-      ]
-    },
-    {
-      "id": "g-middle",
-      "unit": "u3",
-      "title": "Verbs in -μαι",
-      "summary": "Some everyday verbs end in -μαι: κοιμάμαι (I sleep), κάθομαι (I sit), χαίρομαι (I'm glad).",
-      "body": [
-        {"table": [["", "κοιμάμαι (sleep)"],
-                   ["εγώ", "κοιμάμαι"],
-                   ["εσύ", "κοιμάσαι"],
-                   ["αυτός / αυτή", "κοιμάται"],
-                   ["εμείς", "κοιμόμαστε"],
-                   ["εσείς", "κοιμάστε"],
-                   ["αυτοί", "κοιμούνται"]]},
-        {"p": "Learn the third person first, because that's the one you'll use about Agostino: κοιμάται (he's sleeping)."}
-      ],
-      "spanish": ["Many of these match Spanish pronominal verbs: κάθομαι = me siento, χαίρομαι = me alegro, κοιμάμαι ≈ me duermo / duermo. The -μαι ending does the job of the ‘se’."]
+     "p": "Start with εσείς for yiayia and older relatives. If she tells you to use εσύ, switch. Many grandparents will, and they will speak to you with εσύ from the start. That isn't rude; it's affection."
     }
-  ],
-
-  "items": [
-    {"id": "r01", "unit": "u0", "kind": "read", "el": "γιαγιά", "tr": "yayá", "en": "grandma", "tags": ["g-sounds"]},
-    {"id": "r02", "unit": "u0", "kind": "read", "el": "παππούς", "tr": "papús", "en": "grandpa", "tags": ["g-sounds"]},
-    {"id": "r03", "unit": "u0", "kind": "read", "el": "ψωμί", "tr": "psomí", "en": "bread", "tags": ["g-sounds"]},
-    {"id": "r04", "unit": "u0", "kind": "read", "el": "νερό", "tr": "neró", "en": "water", "tags": ["g-sounds"]},
-    {"id": "r05", "unit": "u0", "kind": "read", "el": "μωρό", "tr": "moró", "en": "baby", "tags": ["g-sounds"]},
-    {"id": "r06", "unit": "u0", "kind": "read", "el": "μπαμπάς", "tr": "babás", "en": "dad", "tags": ["g-sounds"]},
-    {"id": "r07", "unit": "u0", "kind": "read", "el": "ντομάτα", "tr": "domáta", "en": "tomato", "tags": ["g-sounds"]},
-    {"id": "r08", "unit": "u0", "kind": "read", "el": "ευχαριστώ", "tr": "efharistó", "en": "thank you", "tags": ["g-sounds"]},
-    {"id": "r09", "unit": "u0", "kind": "read", "el": "χαλλούμι", "tr": "halúmi", "en": "halloumi", "tags": ["g-sounds"]},
-    {"id": "r10", "unit": "u0", "kind": "read", "el": "είναι", "tr": "íne", "en": "is / are", "tags": ["g-sounds"]},
-    {"id": "r11", "unit": "u0", "kind": "read", "el": "Λεμεσός", "tr": "Lemesós", "en": "Limassol", "tags": ["g-sounds"]},
-    {"id": "r12", "unit": "u0", "kind": "read", "el": "θείος", "tr": "thíos", "en": "uncle", "tags": ["g-sounds"]},
-    {"id": "r13", "unit": "u0", "kind": "read", "el": "αυγό", "tr": "avgó", "en": "egg", "tags": ["g-sounds"]},
-    {"id": "r14", "unit": "u0", "kind": "read", "el": "καφές", "tr": "kafés", "en": "coffee", "tags": ["g-sounds"]},
-
-    {"id": "a01", "unit": "u1", "el": "Γεια σας.", "en": "Hello. (polite, or to several people)", "es": "Hola. (a usted / ustedes)", "lit": "health to-you(pl.)", "tags": ["g-formal"],
-     "note": "Use with yiayia and anyone older. Also works as goodbye."},
-    {"id": "a02", "unit": "u1", "el": "Γεια σου.", "en": "Hi. (to one person you know well)", "es": "Hola. (a vos)", "lit": "health to-you", "tags": ["g-formal"]},
-    {"id": "a03", "unit": "u1", "el": "Τι κάνετε;", "en": "How are you? (polite)", "es": "¿Cómo está usted?", "lit": "what do-you(pl.) do?", "tags": ["g-formal", "g-present"],
-     "note": "The Greek question mark is ; which looks like a Spanish semicolon.",
-     "cy": {"el": "Ίντα κάμνετε;", "note": "Cypriot: ίντα = τι, κάμνω = κάνω."}},
-    {"id": "a04", "unit": "u1", "el": "Καλά, ευχαριστώ. Εσείς;", "en": "Fine, thanks. And you? (polite)", "es": "Bien, gracias. ¿Y usted?", "lit": "well, thank-you. you(pl.)?", "tags": ["g-formal"]},
-    {"id": "a05", "unit": "u1", "el": "Με λένε Εζεκιέλ.", "en": "My name is Ezequiel.", "es": "Me llaman Ezequiel.", "lit": "me they-call Ezequiel", "tags": ["g-clitic", "g-present"]},
-    {"id": "a06", "unit": "u1", "el": "Χαίρω πολύ.", "en": "Pleased to meet you.", "es": "Mucho gusto.", "lit": "I-rejoice much", "tags": []},
-    {"id": "a07", "unit": "u1", "el": "Μιλάω λίγα ελληνικά.", "en": "I speak a little Greek.", "es": "Hablo un poco de griego.", "lit": "I-speak few Greek(things)", "tags": ["g-present"], "alt": ["Μιλώ λίγα ελληνικά."],
-     "note": "‘Greek’ as a language is plural in Greek: τα ελληνικά, so it's λίγα, not λίγο."},
-    {"id": "a08", "unit": "u1", "el": "Δεν καταλαβαίνω.", "en": "I don't understand.", "es": "No entiendo.", "lit": "not I-understand", "tags": ["g-negation", "g-present"],
-     "cy": {"el": "Εν καταλαβαίνω.", "note": "In Cypriot, δεν often becomes εν."}},
-    {"id": "a09", "unit": "u1", "el": "Πιο σιγά, παρακαλώ.", "en": "Slower, please.", "es": "Más despacio, por favor.", "lit": "more slowly, please", "tags": [],
-     "note": "Probably the most useful phrase in this unit. Use it without embarrassment."},
-    {"id": "a10", "unit": "u1", "el": "Πώς το λένε αυτό στα ελληνικά;", "en": "What's this called in Greek?", "es": "¿Cómo se dice esto en griego?", "lit": "how it they-call this in-the Greek?", "tags": ["g-clitic"],
-     "note": "Point at anything and ask. It turns every visit into a lesson, and yiayia will enjoy it."},
-    {"id": "a11", "unit": "u1", "el": "Είμαι από την Αργεντινή.", "en": "I'm from Argentina.", "es": "Soy de Argentina.", "lit": "I-am from the Argentina", "tags": ["g-present"],
-     "note": "Countries take the article: η Αργεντινή. After από it becomes την (more in the case lessons)."},
-    {"id": "a12", "unit": "u1", "el": "Ναι, βέβαια.", "en": "Yes, of course.", "es": "Sí, claro.", "lit": "yes, certainly", "tags": [],
-     "note": "Ναι sounds like ‘ne’ and means YES."},
-
-    {"id": "b01", "unit": "u2", "el": "Καλή όρεξη!", "en": "Enjoy your meal!", "es": "¡Buen provecho!", "lit": "good appetite", "tags": ["g-gender"]},
-    {"id": "b02", "unit": "u2", "el": "Είναι πολύ νόστιμο!", "en": "It's delicious!", "es": "¡Está riquísimo!", "lit": "it-is very tasty(neut.)", "tags": ["g-gender"],
-     "note": "Neuter νόστιμο because you mean ‘it’, the food in general."},
-    {"id": "b03", "unit": "u2", "el": "Θέλεις κι άλλο;", "en": "Do you want some more?", "es": "¿Querés más?", "lit": "you-want and other?", "tags": ["g-present", "g-formal"],
-     "note": "You'll hear this many times per meal. Yiayia uses εσύ with you.",
-     "cy": {"el": "Θέλεις τζι άλλο;", "note": "Cypriot softens κ before e or i to τζ: κι → τζι, και → τζαι."}},
-    {"id": "b04", "unit": "u2", "el": "Ναι, λίγο, παρακαλώ.", "en": "Yes, a little, please.", "es": "Sí, un poquito, por favor.", "lit": "yes, a-little, please", "tags": []},
-    {"id": "b05", "unit": "u2", "el": "Όχι, ευχαριστώ, χόρτασα.", "en": "No thanks, I'm full.", "es": "No, gracias, estoy lleno.", "lit": "no, thank-you, I-got-full", "tags": ["g-negation"],
-     "note": "χόρτασα is past tense: ‘I have become full’. Expect it to be ignored the first time."},
-    {"id": "b06", "unit": "u2", "el": "Φάε, φάε!", "en": "Eat, eat!", "es": "¡Comé, comé!", "lit": "eat!, eat!", "tags": [],
-     "note": "Command form of τρώω (eat). You'll hear it far more than you'll say it."},
-    {"id": "b07", "unit": "u2", "el": "Μου δίνεις λίγο ψωμί;", "en": "Could you pass me some bread?", "es": "¿Me pasás un poco de pan?", "lit": "to-me you-give a-little bread?", "tags": ["g-aresei", "g-present"],
-     "note": "No ‘de’: λίγο ψωμί, a little bread."},
-    {"id": "b08", "unit": "u2", "el": "Μου αρέσει πολύ.", "en": "I like it a lot.", "es": "Me gusta mucho.", "lit": "to-me it-pleases much", "tags": ["g-aresei"]},
-    {"id": "b09", "unit": "u2", "el": "Μου αρέσουν πολύ τα κουπέπια.", "en": "I really like koupepia.", "es": "Me gustan mucho los koupepia.", "lit": "to-me they-please much the koupepia", "tags": ["g-aresei", "g-gender"],
-     "note": "Κουπέπια are Cypriot stuffed vine leaves (ντολμάδες elsewhere in Greece). Neuter plural: τα κουπέπια."},
-    {"id": "b10", "unit": "u2", "el": "Πώς το φτιάχνετε;", "en": "How do you make it? (polite)", "es": "¿Cómo lo prepara usted?", "lit": "how it you(pl.)-make?", "tags": ["g-clitic", "g-formal"],
-     "note": "Ask this and then listen. It is the best listening practice you'll get."},
-    {"id": "b11", "unit": "u2", "el": "Το φαγητό είναι υπέροχο.", "en": "The food is wonderful.", "es": "La comida está buenísima.", "lit": "the food is wonderful(neut.)", "tags": ["g-gender"]},
-    {"id": "b12", "unit": "u2", "el": "Στην υγειά μας!", "en": "Cheers!", "es": "¡Salud!", "lit": "to-the health our", "tags": ["g-possessive"]},
-
-    {"id": "c01", "unit": "u3", "el": "Αυτός είναι ο γιος μας.", "en": "This is our son.", "es": "Este es nuestro hijo.", "lit": "this-one is the son our", "tags": ["g-possessive"],
-     "cy": {"el": "Τούτος εν ο γιος μας.", "note": "Cypriot: τούτος = αυτός, εν = είναι."}},
-    {"id": "c02", "unit": "u3", "el": "Τον λένε Αγοστίνο.", "en": "His name is Agostino.", "es": "Se llama Agostino.", "lit": "him they-call Agostino", "tags": ["g-clitic"]},
-    {"id": "c03", "unit": "u3", "el": "Είναι έξι μηνών.", "en": "He's six months old.", "es": "Tiene seis meses.", "lit": "he-is of-six months", "tags": [],
-     "note": "Age of babies uses ‘of … months’: δέκα μηνών, ενός έτους (one year)."},
-    {"id": "c04", "unit": "u3", "el": "Κοιμάται τώρα.", "en": "He's sleeping now.", "es": "Está durmiendo ahora.", "lit": "he-sleeps now", "tags": ["g-middle"]},
-    {"id": "c05", "unit": "u3", "el": "Πεινάει.", "en": "He's hungry.", "es": "Tiene hambre.", "lit": "he-hungers", "tags": ["g-present"],
-     "note": "Greek uses a verb, πεινάω, where Spanish uses ‘tener hambre’. Same for διψάω (be thirsty)."},
-    {"id": "c06", "unit": "u3", "el": "Κλαίει γιατί είναι κουρασμένος.", "en": "He's crying because he's tired.", "es": "Llora porque está cansado.", "lit": "he-cries because he-is tired", "tags": ["g-gender"],
-     "note": "γιατί means both ‘why?’ and ‘because’, like ‘por qué / porque’ spoken aloud."},
-    {"id": "c07", "unit": "u3", "el": "Θέλετε να τον κρατήσετε;", "en": "Would you like to hold him? (polite)", "es": "¿Quiere tenerlo en brazos?", "lit": "you(pl.)-want that him you(pl.)-hold?", "tags": ["g-na", "g-clitic", "g-formal"]},
-    {"id": "c08", "unit": "u3", "el": "Μοιάζει στη μαμά του.", "en": "He looks like his mum.", "es": "Se parece a su mamá.", "lit": "he-resembles to-the mum his", "tags": ["g-possessive"]},
-    {"id": "c09", "unit": "u3", "el": "Τι γλυκό μωρό!", "en": "What a sweet baby!", "es": "¡Qué bebé tan dulce!", "lit": "what sweet baby", "tags": ["g-gender"],
-     "note": "μωρό is neuter, so γλυκό. You'll hear this rather than say it."},
-    {"id": "c10", "unit": "u3", "el": "Να σας ζήσει!", "en": "(blessing to parents) May he live long for you!", "es": "¡Que les viva muchos años!", "lit": "that for-you(pl.) he-live", "tags": ["g-na"],
-     "note": "Said to parents of a baby. The reply is Ευχαριστούμε! (Thank you, from both of us)."},
-    {"id": "c11", "unit": "u3", "el": "Θέλω να φάω.", "en": "I want to eat.", "es": "Quiero comer.", "lit": "I-want that I-eat", "tags": ["g-na"]},
-    {"id": "c12", "unit": "u3", "el": "Ευχαριστούμε!", "en": "Thank you! (from us)", "es": "¡Gracias! (de parte de los dos)", "lit": "we-thank", "tags": ["g-present"]}
-  ],
-
-  "drills": [
-    {"id": "d01", "unit": "u1", "tag": "g-formal", "prompt": "Τι κάν___;", "hint": "To yiayia, at your first meeting: ‘How are you?’",
+   ],
+   "spanish": [
+    "εσείς works like using the ustedes form, but for one person. Imagine addressing your abuela as ‘ustedes’ out of respect.",
+    "Greek has no separate usted form with third-person endings. The polite form is simply the second person plural: -ετε, -άτε."
+   ]
+  },
+  {
+   "id": "g-present",
+   "unit": "u1",
+   "title": "Present tense: the two verb families",
+   "summary": "Most Greek verbs end in -ω (κάνω) or in stressed -άω/-ώ (μιλάω). The endings carry the person, so you can drop the pronoun.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "κάνω (do, make)",
+       "μιλάω (speak)"
+      ],
+      [
+       "εγώ",
+       "κάνω",
+       "μιλάω / μιλώ"
+      ],
+      [
+       "εσύ",
+       "κάνεις",
+       "μιλάς"
+      ],
+      [
+       "αυτός / αυτή",
+       "κάνει",
+       "μιλάει / μιλά"
+      ],
+      [
+       "εμείς",
+       "κάνουμε",
+       "μιλάμε"
+      ],
+      [
+       "εσείς",
+       "κάνετε",
+       "μιλάτε"
+      ],
+      [
+       "αυτοί",
+       "κάνουν(ε)",
+       "μιλάνε / μιλούν"
+      ]
+     ]
+    },
+    {
+     "p": "Both short and long forms (μιλάω / μιλώ) are correct and you'll hear both."
+    },
+    {
+     "p": "‘I am’ is irregular: είμαι, είσαι, είναι, είμαστε, είστε, είναι. Note that είναι is both ‘he/she/it is’ and ‘they are’."
+    }
+   ],
+   "spanish": [
+    "Like Spanish, Greek drops the subject pronoun: Μιλάω λίγα ελληνικά = Hablo un poco de griego. Saying εγώ adds emphasis, as yo does.",
+    "Τι κάνεις; is literally ‘¿qué haces?’, and it works like ‘¿qué tal?’."
+   ]
+  },
+  {
+   "id": "g-clitic",
+   "unit": "u1",
+   "title": "Little pronouns before the verb",
+   "summary": "Greek puts short object pronouns before the verb, exactly as Spanish does: με λένε = me llaman.",
+   "body": [
+    {
+     "table": [
+      [
+       "Direct object",
+       "",
+       "Example"
+      ],
+      [
+       "με",
+       "me",
+       "Με λένε Νίκο. (They call me Niko.)"
+      ],
+      [
+       "σε",
+       "te",
+       "Σε καταλαβαίνω. (I understand you.)"
+      ],
+      [
+       "τον / την / το",
+       "lo / la / lo (neuter)",
+       "Το θέλω. (I want it.)"
+      ]
+     ]
+    },
+    {
+     "p": "With commands they move after the verb, as in Spanish: Φάε το! (¡Cómetelo!). We'll practise that later."
+    }
+   ],
+   "spanish": [
+    "This is one of your biggest advantages. The position and logic are identical: Το βλέπω = Lo veo.",
+    "Πώς το λένε αυτό; doubles the object (το … αυτό), like Spanish ‘¿cómo se lo dice?’. Greek does this a lot in speech."
+   ]
+  },
+  {
+   "id": "g-negation",
+   "unit": "u1",
+   "title": "Δεν and όχι: two kinds of ‘no’",
+   "summary": "Όχι is the answer ‘no’. Δεν goes before a verb to negate it.",
+   "body": [
+    {
+     "table": [
+      [
+       "Use",
+       "Greek",
+       "Spanish"
+      ],
+      [
+       "Answer",
+       "Όχι, ευχαριστώ.",
+       "No, gracias."
+      ],
+      [
+       "Negate a verb",
+       "Δεν καταλαβαίνω.",
+       "No entiendo."
+      ]
+     ]
+    },
+    {
+     "p": "Spanish uses ‘no’ for both, so ‘Όχι καταλαβαίνω’ is a very common mistake for Spanish speakers. A third negative, μην, comes later with να and commands."
+    }
+   ],
+   "spanish": [
+    "Think of δεν as the ‘no’ glued to verbs and όχι as the ‘no’ that stands alone."
+   ]
+  },
+  {
+   "id": "g-gender",
+   "unit": "u2",
+   "title": "Three genders and agreement",
+   "summary": "Greek has masculine, feminine and neuter. Articles and adjectives agree, as in Spanish, but there is one more gender to track.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "Masculine",
+       "Feminine",
+       "Neuter"
+      ],
+      [
+       "the",
+       "ο καφές",
+       "η σούπα",
+       "το φαγητό"
+      ],
+      [
+       "tasty",
+       "νόστιμος",
+       "νόστιμη",
+       "νόστιμο"
+      ],
+      [
+       "Typical endings",
+       "-ος, -ας, -ης",
+       "-α, -η",
+       "-ο, -ι, -μα"
+      ]
+     ]
+    },
+    {
+     "p": "A lot of food is neuter: το ψωμί, το κρασί, το χαλλούμι, το φαγητό. When you talk about ‘it’ in general (the meal, the situation), use the neuter: Είναι πολύ νόστιμο!"
+    }
+   ],
+   "spanish": [
+    "Agreement works just as in Spanish: el café rico, la sopa rica. Greek adds the neuter: το φαγητό νόστιμο.",
+    "Gender often does not match Spanish: η θάλασσα (fem.) = el mar, and το νερό (neut.) = el agua, which is feminine in Spanish despite el."
+   ]
+  },
+  {
+   "id": "g-aresei",
+   "unit": "u2",
+   "title": "Μου αρέσει: identical to me gusta",
+   "summary": "The thing you like is the subject. The person who likes it is the ‘to-me’ pronoun.",
+   "body": [
+    {
+     "table": [
+      [
+       "Spanish",
+       "Greek"
+      ],
+      [
+       "Me gusta el café.",
+       "Μου αρέσει ο καφές."
+      ],
+      [
+       "Me gustan las aceitunas.",
+       "Μου αρέσουν οι ελιές."
+      ],
+      [
+       "¿Te gusta?",
+       "Σου αρέσει;"
+      ],
+      [
+       "Le gusta (a ella).",
+       "Της αρέσει."
+      ]
+     ]
+    },
+    {
+     "p": "The ‘to-me’ pronouns are μου, σου, του, της, μας, σας, τους. These are the same words used for ‘my, your, his…’ after a noun: ο γιος μου (my son)."
+    }
+   ],
+   "spanish": [
+    "Spanish uses ‘me’ for both ‘me’ and ‘to me’. Greek splits them: με (me, direct) and μου (to me, indirect). Με λένε, but Μου αρέσει.",
+    "Μου δίνεις λίγο ψωμί; = ¿Me das un poco de pan? Same structure, and Greek drops the ‘de’."
+   ]
+  },
+  {
+   "id": "g-possessive",
+   "unit": "u3",
+   "title": "My, your, our: after the noun",
+   "summary": "Greek says ‘the son our’: ο γιος μας. The article stays, and the possessive comes after the noun.",
+   "body": [
+    {
+     "table": [
+      [
+       "Greek",
+       "Literally",
+       "Spanish"
+      ],
+      [
+       "ο γιος μου",
+       "the son of-me",
+       "mi hijo"
+      ],
+      [
+       "η μαμά του",
+       "the mum of-him",
+       "su mamá (de él)"
+      ],
+      [
+       "ο γιος μας",
+       "the son of-us",
+       "nuestro hijo"
+      ]
+     ]
+    },
+    {
+     "p": "του (his) and της (her) are distinct, unlike Spanish su. Η μαμά του is his mum; η μαμά της is her mum."
+    }
+   ],
+   "spanish": [
+    "Think of ‘el hijo nuestro’, which is possible in Spanish but marked. In Greek it's the only normal order."
+   ]
+  },
+  {
+   "id": "g-na",
+   "unit": "u3",
+   "title": "Να: Greek has no infinitive",
+   "summary": "Where Spanish says ‘quiero comer’, Greek says ‘θέλω να φάω’: literally ‘I want that I eat’.",
+   "body": [
+    {
+     "p": "After θέλω, μπορώ, πρέπει and many other verbs, Greek uses να plus a fully conjugated verb. The person always shows: θέλω να φάω (I want to eat), θέλεις να φας (you want to eat)."
+    },
+    {
+     "p": "The verb after να usually takes its ‘once’ (perfective) form for a single, complete action: Θέλετε να τον κρατήσετε; (Would you like to hold him, now?). The ‘ongoing’ (imperfective) form, κρατάτε, means doing it habitually or continuously."
+    },
+    {
+     "table": [
+      [
+       "Imperfective (ongoing)",
+       "Perfective (once)"
+      ],
+      [
+       "τρώω",
+       "να φάω"
+      ],
+      [
+       "κρατάω",
+       "να κρατήσω"
+      ],
+      [
+       "κάνω",
+       "να κάνω"
+      ]
+     ]
+    }
+   ],
+   "spanish": [
+    "να + verb works like Spanish que + subjuntivo (quiero que comas), except Greek uses it even when the subject is the same person.",
+    "The once/ongoing choice is like pretérito vs imperfecto, but Greek makes it in the future and after να as well. Spanish has no equivalent there. This is your main long-term trap."
+   ]
+  },
+  {
+   "id": "g-middle",
+   "unit": "u3",
+   "title": "Verbs in -μαι",
+   "summary": "Some everyday verbs end in -μαι: κοιμάμαι (I sleep), κάθομαι (I sit), χαίρομαι (I'm glad).",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "κοιμάμαι (sleep)"
+      ],
+      [
+       "εγώ",
+       "κοιμάμαι"
+      ],
+      [
+       "εσύ",
+       "κοιμάσαι"
+      ],
+      [
+       "αυτός / αυτή",
+       "κοιμάται"
+      ],
+      [
+       "εμείς",
+       "κοιμόμαστε"
+      ],
+      [
+       "εσείς",
+       "κοιμάστε"
+      ],
+      [
+       "αυτοί",
+       "κοιμούνται"
+      ]
+     ]
+    },
+    {
+     "p": "Learn the third person first, because that's the one you'll use about the baby: κοιμάται (he's sleeping)."
+    }
+   ],
+   "spanish": [
+    "Many of these match Spanish pronominal verbs: κάθομαι = me siento, χαίρομαι = me alegro, κοιμάμαι ≈ me duermo / duermo. The -μαι ending does the job of the ‘se’."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "r01",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "yayá",
+   "en": "grandma",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "γιαγιά"
+  },
+  {
+   "id": "r02",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "papús",
+   "en": "grandpa",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "παππούς"
+  },
+  {
+   "id": "r03",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "psomí",
+   "en": "bread",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "ψωμί"
+  },
+  {
+   "id": "r04",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "neró",
+   "en": "water",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "νερό"
+  },
+  {
+   "id": "r05",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "moró",
+   "en": "baby",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "μωρό"
+  },
+  {
+   "id": "r06",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "babás",
+   "en": "dad",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "μπαμπάς"
+  },
+  {
+   "id": "r07",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "domáta",
+   "en": "tomato",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "ντομάτα"
+  },
+  {
+   "id": "r08",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "efharistó",
+   "en": "thank you",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "ευχαριστώ"
+  },
+  {
+   "id": "r09",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "halúmi",
+   "en": "halloumi",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "χαλλούμι"
+  },
+  {
+   "id": "r10",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "íne",
+   "en": "is / are",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "είναι"
+  },
+  {
+   "id": "r11",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "Lemesós",
+   "en": "Limassol",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "Λεμεσός"
+  },
+  {
+   "id": "r12",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "thíos",
+   "en": "uncle",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "θείος"
+  },
+  {
+   "id": "r13",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "avgó",
+   "en": "egg",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "αυγό"
+  },
+  {
+   "id": "r14",
+   "unit": "u0",
+   "kind": "read",
+   "tr": "kafés",
+   "en": "coffee",
+   "tags": [
+    "g-sounds"
+   ],
+   "t": "καφές"
+  },
+  {
+   "id": "a01",
+   "unit": "u1",
+   "en": "Hello. (polite, or to several people)",
+   "es": "Hola. (a usted / ustedes)",
+   "lit": "health to-you(pl.)",
+   "tags": [
+    "g-formal"
+   ],
+   "note": "Use with yiayia and anyone older. Also works as goodbye.",
+   "t": "Γεια σας."
+  },
+  {
+   "id": "a02",
+   "unit": "u1",
+   "en": "Hi. (to one person you know well)",
+   "es": "Hola. (a vos)",
+   "lit": "health to-you",
+   "tags": [
+    "g-formal"
+   ],
+   "t": "Γεια σου."
+  },
+  {
+   "id": "a03",
+   "unit": "u1",
+   "en": "How are you? (polite)",
+   "es": "¿Cómo está usted?",
+   "lit": "what do-you(pl.) do?",
+   "tags": [
+    "g-formal",
+    "g-present"
+   ],
+   "note": "The Greek question mark is ; which looks like a Spanish semicolon.",
+   "t": "Τι κάνετε;",
+   "variant": {
+    "t": "Ίντα κάμνετε;",
+    "note": "Cypriot: ίντα = τι, κάμνω = κάνω."
+   }
+  },
+  {
+   "id": "a04",
+   "unit": "u1",
+   "en": "Fine, thanks. And you? (polite)",
+   "es": "Bien, gracias. ¿Y usted?",
+   "lit": "well, thank-you. you(pl.)?",
+   "tags": [
+    "g-formal"
+   ],
+   "t": "Καλά, ευχαριστώ. Εσείς;"
+  },
+  {
+   "id": "a05",
+   "unit": "u1",
+   "en": "My name is {ME}.",
+   "es": "Me llaman {ME}.",
+   "lit": "me they-call {ME}",
+   "tags": [
+    "g-clitic",
+    "g-present"
+   ],
+   "t": "Με λένε {me}."
+  },
+  {
+   "id": "a06",
+   "unit": "u1",
+   "en": "Pleased to meet you.",
+   "es": "Mucho gusto.",
+   "lit": "I-rejoice much",
+   "tags": [],
+   "t": "Χαίρω πολύ."
+  },
+  {
+   "id": "a07",
+   "unit": "u1",
+   "en": "I speak a little Greek.",
+   "es": "Hablo un poco de griego.",
+   "lit": "I-speak few Greek(things)",
+   "tags": [
+    "g-present"
+   ],
+   "alt": [
+    "Μιλώ λίγα ελληνικά."
+   ],
+   "note": "‘Greek’ as a language is plural in Greek: τα ελληνικά, so it's λίγα, not λίγο.",
+   "t": "Μιλάω λίγα ελληνικά."
+  },
+  {
+   "id": "a08",
+   "unit": "u1",
+   "en": "I don't understand.",
+   "es": "No entiendo.",
+   "lit": "not I-understand",
+   "tags": [
+    "g-negation",
+    "g-present"
+   ],
+   "t": "Δεν καταλαβαίνω.",
+   "variant": {
+    "t": "Εν καταλαβαίνω.",
+    "note": "In Cypriot, δεν often becomes εν."
+   }
+  },
+  {
+   "id": "a09",
+   "unit": "u1",
+   "en": "Slower, please.",
+   "es": "Más despacio, por favor.",
+   "lit": "more slowly, please",
+   "tags": [],
+   "note": "Probably the most useful phrase in this unit. Use it without embarrassment.",
+   "t": "Πιο σιγά, παρακαλώ."
+  },
+  {
+   "id": "a10",
+   "unit": "u1",
+   "en": "What's this called in Greek?",
+   "es": "¿Cómo se dice esto en griego?",
+   "lit": "how it they-call this in-the Greek?",
+   "tags": [
+    "g-clitic"
+   ],
+   "note": "Point at anything and ask. It turns every visit into a lesson, and yiayia will enjoy it.",
+   "t": "Πώς το λένε αυτό στα ελληνικά;"
+  },
+  {
+   "id": "a11",
+   "unit": "u1",
+   "en": "I live in London.",
+   "es": "Vivo en Londres.",
+   "lit": "I-stay in-the London",
+   "tags": [
+    "g-present"
+   ],
+   "note": "στο = σε + το (in the). Cities take the article in Greek: το Λονδίνο, η Λευκωσία.",
+   "t": "Μένω στο Λονδίνο."
+  },
+  {
+   "id": "a12",
+   "unit": "u1",
+   "en": "Yes, of course.",
+   "es": "Sí, claro.",
+   "lit": "yes, certainly",
+   "tags": [],
+   "note": "Ναι sounds like ‘ne’ and means YES.",
+   "t": "Ναι, βέβαια."
+  },
+  {
+   "id": "b01",
+   "unit": "u2",
+   "en": "Enjoy your meal!",
+   "es": "¡Buen provecho!",
+   "lit": "good appetite",
+   "tags": [
+    "g-gender"
+   ],
+   "t": "Καλή όρεξη!"
+  },
+  {
+   "id": "b02",
+   "unit": "u2",
+   "en": "It's delicious!",
+   "es": "¡Está riquísimo!",
+   "lit": "it-is very tasty(neut.)",
+   "tags": [
+    "g-gender"
+   ],
+   "note": "Neuter νόστιμο because you mean ‘it’, the food in general.",
+   "t": "Είναι πολύ νόστιμο!"
+  },
+  {
+   "id": "b03",
+   "unit": "u2",
+   "en": "Do you want some more?",
+   "es": "¿Querés más?",
+   "lit": "you-want and other?",
+   "tags": [
+    "g-present",
+    "g-formal"
+   ],
+   "note": "You'll hear this many times per meal. Yiayia uses εσύ with you.",
+   "t": "Θέλεις κι άλλο;",
+   "variant": {
+    "t": "Θέλεις τζι άλλο;",
+    "note": "Cypriot softens κ before e or i to τζ: κι → τζι, και → τζαι."
+   }
+  },
+  {
+   "id": "b04",
+   "unit": "u2",
+   "en": "Yes, a little, please.",
+   "es": "Sí, un poquito, por favor.",
+   "lit": "yes, a-little, please",
+   "tags": [],
+   "t": "Ναι, λίγο, παρακαλώ."
+  },
+  {
+   "id": "b05",
+   "unit": "u2",
+   "en": "No thanks, I'm full.",
+   "es": "No, gracias, estoy lleno.",
+   "lit": "no, thank-you, I-got-full",
+   "tags": [
+    "g-negation"
+   ],
+   "note": "χόρτασα is past tense: ‘I have become full’. Expect it to be ignored the first time.",
+   "t": "Όχι, ευχαριστώ, χόρτασα."
+  },
+  {
+   "id": "b06",
+   "unit": "u2",
+   "en": "Eat, eat!",
+   "es": "¡Comé, comé!",
+   "lit": "eat!, eat!",
+   "tags": [],
+   "note": "Command form of τρώω (eat). You'll hear it far more than you'll say it.",
+   "t": "Φάε, φάε!"
+  },
+  {
+   "id": "b07",
+   "unit": "u2",
+   "en": "Could you pass me some bread?",
+   "es": "¿Me pasás un poco de pan?",
+   "lit": "to-me you-give a-little bread?",
+   "tags": [
+    "g-aresei",
+    "g-present"
+   ],
+   "note": "No ‘de’: λίγο ψωμί, a little bread.",
+   "t": "Μου δίνεις λίγο ψωμί;"
+  },
+  {
+   "id": "b08",
+   "unit": "u2",
+   "en": "I like it a lot.",
+   "es": "Me gusta mucho.",
+   "lit": "to-me it-pleases much",
+   "tags": [
+    "g-aresei"
+   ],
+   "t": "Μου αρέσει πολύ."
+  },
+  {
+   "id": "b09",
+   "unit": "u2",
+   "en": "I really like koupepia.",
+   "es": "Me gustan mucho los koupepia.",
+   "lit": "to-me they-please much the koupepia",
+   "tags": [
+    "g-aresei",
+    "g-gender"
+   ],
+   "note": "Κουπέπια are Cypriot stuffed vine leaves (ντολμάδες elsewhere in Greece). Neuter plural: τα κουπέπια.",
+   "t": "Μου αρέσουν πολύ τα κουπέπια."
+  },
+  {
+   "id": "b10",
+   "unit": "u2",
+   "en": "How do you make it? (polite)",
+   "es": "¿Cómo lo prepara usted?",
+   "lit": "how it you(pl.)-make?",
+   "tags": [
+    "g-clitic",
+    "g-formal"
+   ],
+   "note": "Ask this and then listen. It is the best listening practice you'll get.",
+   "t": "Πώς το φτιάχνετε;"
+  },
+  {
+   "id": "b11",
+   "unit": "u2",
+   "en": "The food is wonderful.",
+   "es": "La comida está buenísima.",
+   "lit": "the food is wonderful(neut.)",
+   "tags": [
+    "g-gender"
+   ],
+   "t": "Το φαγητό είναι υπέροχο."
+  },
+  {
+   "id": "b12",
+   "unit": "u2",
+   "en": "Cheers!",
+   "es": "¡Salud!",
+   "lit": "to-the health our",
+   "tags": [
+    "g-possessive"
+   ],
+   "t": "Στην υγειά μας!"
+  },
+  {
+   "id": "c01",
+   "unit": "u3",
+   "en": "This is our son.",
+   "es": "Este es nuestro hijo.",
+   "lit": "this-one is the son our",
+   "tags": [
+    "g-possessive"
+   ],
+   "t": "Αυτός είναι ο γιος μας.",
+   "variant": {
+    "t": "Τούτος εν ο γιος μας.",
+    "note": "Cypriot: τούτος = αυτός, εν = είναι."
+   }
+  },
+  {
+   "id": "c02",
+   "unit": "u3",
+   "en": "His name is {CHILD}.",
+   "es": "Se llama {CHILD}.",
+   "lit": "him they-call {CHILD}",
+   "tags": [
+    "g-clitic"
+   ],
+   "t": "Τον λένε {child}."
+  },
+  {
+   "id": "c03",
+   "unit": "u3",
+   "en": "He's six months old.",
+   "es": "Tiene seis meses.",
+   "lit": "he-is of-six months",
+   "tags": [],
+   "note": "Age of babies uses ‘of … months’: δέκα μηνών, ενός έτους (one year).",
+   "t": "Είναι έξι μηνών."
+  },
+  {
+   "id": "c04",
+   "unit": "u3",
+   "en": "He's sleeping now.",
+   "es": "Está durmiendo ahora.",
+   "lit": "he-sleeps now",
+   "tags": [
+    "g-middle"
+   ],
+   "t": "Κοιμάται τώρα."
+  },
+  {
+   "id": "c05",
+   "unit": "u3",
+   "en": "He's hungry.",
+   "es": "Tiene hambre.",
+   "lit": "he-hungers",
+   "tags": [
+    "g-present"
+   ],
+   "note": "Greek uses a verb, πεινάω, where Spanish uses ‘tener hambre’. Same for διψάω (be thirsty).",
+   "t": "Πεινάει."
+  },
+  {
+   "id": "c06",
+   "unit": "u3",
+   "en": "He's crying because he's tired.",
+   "es": "Llora porque está cansado.",
+   "lit": "he-cries because he-is tired",
+   "tags": [
+    "g-gender"
+   ],
+   "note": "γιατί means both ‘why?’ and ‘because’, like ‘por qué / porque’ spoken aloud.",
+   "t": "Κλαίει γιατί είναι κουρασμένος."
+  },
+  {
+   "id": "c07",
+   "unit": "u3",
+   "en": "Would you like to hold him? (polite)",
+   "es": "¿Quiere tenerlo en brazos?",
+   "lit": "you(pl.)-want that him you(pl.)-hold?",
+   "tags": [
+    "g-na",
+    "g-clitic",
+    "g-formal"
+   ],
+   "t": "Θέλετε να τον κρατήσετε;"
+  },
+  {
+   "id": "c08",
+   "unit": "u3",
+   "en": "He looks like his mum.",
+   "es": "Se parece a su mamá.",
+   "lit": "he-resembles to-the mum his",
+   "tags": [
+    "g-possessive"
+   ],
+   "t": "Μοιάζει στη μαμά του."
+  },
+  {
+   "id": "c09",
+   "unit": "u3",
+   "en": "What a sweet baby!",
+   "es": "¡Qué bebé tan dulce!",
+   "lit": "what sweet baby",
+   "tags": [
+    "g-gender"
+   ],
+   "note": "μωρό is neuter, so γλυκό. You'll hear this rather than say it.",
+   "t": "Τι γλυκό μωρό!"
+  },
+  {
+   "id": "c10",
+   "unit": "u3",
+   "en": "(blessing to parents) May he live long for you!",
+   "es": "¡Que les viva muchos años!",
+   "lit": "that for-you(pl.) he-live",
+   "tags": [
+    "g-na"
+   ],
+   "note": "Said to parents of a baby. The reply is Ευχαριστούμε! (Thank you, from both of us).",
+   "t": "Να σας ζήσει!"
+  },
+  {
+   "id": "c11",
+   "unit": "u3",
+   "en": "I want to eat.",
+   "es": "Quiero comer.",
+   "lit": "I-want that I-eat",
+   "tags": [
+    "g-na"
+   ],
+   "t": "Θέλω να φάω."
+  },
+  {
+   "id": "c12",
+   "unit": "u3",
+   "en": "Thank you! (from us)",
+   "es": "¡Gracias! (de parte de los dos)",
+   "lit": "we-thank",
+   "tags": [
+    "g-present"
+   ],
+   "t": "Ευχαριστούμε!"
+  }
+ ],
+ "drills": [
+  {
+   "id": "d01",
+   "unit": "u1",
+   "tag": "g-formal",
+   "prompt": "Τι κάν___;",
+   "hint": "To yiayia, at your first meeting: ‘How are you?’",
+   "options": [
+    {
+     "t": "ετε",
+     "ok": true,
+     "why": "Polite εσείς form: right for yiayia."
+    },
+    {
+     "t": "εις",
+     "why": "The familiar εσύ form. Fine with your partner, a little too familiar for a first meeting with yiayia."
+    },
+    {
+     "t": "ει",
+     "why": "Third person: ‘How is he/she?’"
+    },
+    {
+     "t": "ουμε",
+     "why": "‘We’: ‘How are we doing?’"
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "unit": "u1",
+   "tag": "g-clitic",
+   "prompt": "___ λένε {me}.",
+   "hint": "‘My name is {ME}.’",
+   "options": [
+    {
+     "t": "Με",
+     "ok": true,
+     "why": "Direct object ‘me’: they call me. The same as ‘me llaman’."
+    },
+    {
+     "t": "Μου",
+     "why": "μου is ‘to me’ (as in μου αρέσει). λένε takes a direct object: they call *me*."
+    },
+    {
+     "t": "Εγώ",
+     "why": "εγώ is the subject ‘I’. Greek uses the object pronoun here, as Spanish does."
+    },
+    {
+     "t": "Σε",
+     "why": "σε is ‘you’: ‘They call you {ME}’."
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "unit": "u1",
+   "tag": "g-negation",
+   "prompt": "___ καταλαβαίνω.",
+   "hint": "‘I don't understand.’",
+   "options": [
+    {
+     "t": "Δεν",
+     "ok": true,
+     "why": "δεν negates a verb."
+    },
+    {
+     "t": "Όχι",
+     "why": "όχι is the standalone answer ‘no’. Before a verb you need δεν. Spanish uses ‘no’ for both, which is why this is a classic slip."
+    },
+    {
+     "t": "Μην",
+     "why": "μην is for commands and after να (‘don't…!’). Not for a plain statement."
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "unit": "u1",
+   "tag": "g-present",
+   "prompt": "Μιλ___ λίγα ελληνικά.",
+   "hint": "‘I speak a little Greek.’",
+   "options": [
+    {
+     "t": "άω",
+     "ok": true,
+     "why": "εγώ form of μιλάω. μιλώ is also correct."
+    },
+    {
+     "t": "άς",
+     "why": "εσύ form: ‘You speak a little Greek’."
+    },
+    {
+     "t": "άμε",
+     "why": "εμείς form: ‘We speak…’"
+    },
+    {
+     "t": "άει",
+     "why": "Third person: ‘He/she speaks…’"
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "unit": "u2",
+   "tag": "g-gender",
+   "prompt": "Το φαγητό είναι πολύ νόστιμ___.",
+   "hint": "‘The food is very tasty.’",
+   "options": [
+    {
+     "t": "ο",
+     "ok": true,
+     "why": "το φαγητό is neuter, so the adjective takes -ο."
+    },
+    {
+     "t": "ος",
+     "why": "Masculine, for ο καφές: Ο καφές είναι νόστιμος."
+    },
+    {
+     "t": "η",
+     "why": "Feminine, for η σούπα: Η σούπα είναι νόστιμη."
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "unit": "u2",
+   "tag": "g-aresei",
+   "prompt": "Μου αρέσ___ τα κουπέπια.",
+   "hint": "‘I like koupepia.’ (plural)",
+   "options": [
+    {
+     "t": "ουν",
+     "ok": true,
+     "why": "The thing liked is plural, so ‘they please’, exactly like ‘me gustan’."
+    },
+    {
+     "t": "ει",
+     "why": "Singular: like saying ‘me gusta los koupepia’. The verb agrees with the thing liked."
+    },
+    {
+     "t": "ω",
+     "why": "‘I please’: you'd be saying you are pleasing."
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "unit": "u2",
+   "tag": "g-aresei",
+   "prompt": "___ αρέσει ο καφές.",
+   "hint": "‘I like coffee.’",
+   "options": [
+    {
+     "t": "Μου",
+     "ok": true,
+     "why": "‘To me’ form: coffee is pleasing *to me*."
+    },
+    {
+     "t": "Με",
+     "why": "με is the direct object ‘me’ (με λένε). αρέσει needs the ‘to me’ form. Spanish uses ‘me’ for both, Greek doesn't."
+    },
+    {
+     "t": "Εγώ",
+     "why": "Subject ‘I’: Greek treats the coffee as the subject, as in me gusta."
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "unit": "u2",
+   "tag": "g-aresei",
+   "prompt": "Μου δίνεις λίγο ___;",
+   "hint": "‘Could you pass me some bread?’",
+   "options": [
+    {
+     "t": "ψωμί",
+     "ok": true,
+     "why": "λίγο + noun directly: a little bread."
+    },
+    {
+     "t": "από ψωμί",
+     "why": "There's no ‘de’ in Greek here. λίγο ψωμί, not ‘un poco de pan’."
+    },
+    {
+     "t": "το ψωμί",
+     "why": "With the article it means ‘the bread’ (a specific loaf). For ‘some bread’, no article."
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "unit": "u3",
+   "tag": "g-na",
+   "prompt": "Θέλετε να τον κρατ___;",
+   "hint": "To an aunt, offering a hold now.",
+   "options": [
+    {
+     "t": "ήσετε",
+     "ok": true,
+     "why": "Perfective (‘once’) form, polite: a single, complete act."
+    },
+    {
+     "t": "άτε",
+     "why": "Imperfective (‘ongoing’): it suggests holding him regularly or continuously. For a one-off offer, use the perfective."
+    },
+    {
+     "t": "ήσεις",
+     "why": "Right aspect, but the εσύ form. It doesn't match θέλετε at the start."
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "unit": "u3",
+   "tag": "g-na",
+   "prompt": "Θέλω ___ φάω.",
+   "hint": "‘I want to eat.’",
+   "options": [
+    {
+     "t": "να",
+     "ok": true,
+     "why": "Greek has no infinitive: you always need να."
+    },
+    {
+     "t": "ότι",
+     "why": "ότι means ‘that’ for statements (λέει ότι… = he says that…), not after θέλω."
+    },
+    {
+     "t": "για",
+     "why": "για means ‘for’. ‘Θέλω για φάω’ is like ‘quiero para comer’."
+    }
+   ]
+  },
+  {
+   "id": "d11",
+   "unit": "u3",
+   "tag": "g-possessive",
+   "prompt": "Αυτός είναι ο γιος ___.",
+   "hint": "‘This is our son.’",
+   "options": [
+    {
+     "t": "μας",
+     "ok": true,
+     "why": "μας = our, placed after the noun."
+    },
+    {
+     "t": "μου",
+     "why": "μου = my."
+    },
+    {
+     "t": "σας",
+     "why": "σας = your (plural or polite)."
+    }
+   ]
+  },
+  {
+   "id": "d12",
+   "unit": "u3",
+   "tag": "g-clitic",
+   "prompt": "___ λένε {child}.",
+   "hint": "‘His name is {CHILD}.’",
+   "options": [
+    {
+     "t": "Τον",
+     "ok": true,
+     "why": "Direct object ‘him’ (= lo): they call him {CHILD}."
+    },
+    {
+     "t": "Του",
+     "why": "του is ‘to him’ (= le), and ‘his’ after a noun. λένε needs a direct object."
+    },
+    {
+     "t": "Την",
+     "why": "την is ‘her’ (= la)."
+    }
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "dl1",
+   "unit": "u1",
+   "title": "First meeting",
+   "lines": [
+    {
+     "who": "Γιαγιά",
+     "en": "Welcome!",
+     "t": "Καλώς ήρθες!"
+    },
+    {
+     "who": "{me}",
+     "en": "Hello! Pleased to meet you.",
+     "t": "Γεια σας! Χαίρω πολύ.",
+     "me": true
+    },
+    {
+     "who": "Γιαγιά",
+     "en": "How are you?",
+     "t": "Τι κάνεις;"
+    },
+    {
+     "who": "{me}",
+     "en": "Fine, thanks. And you?",
+     "t": "Καλά, ευχαριστώ. Εσείς;",
+     "me": true
+    },
+    {
+     "who": "Γιαγιά",
+     "en": "Fine, fine. Do you speak Greek?",
+     "t": "Καλά, καλά. Μιλάς ελληνικά;"
+    },
+    {
+     "who": "{me}",
+     "en": "A little. Slower, please.",
+     "t": "Λίγα. Πιο σιγά, παρακαλώ.",
+     "me": true
+    },
+    {
+     "who": "Γιαγιά",
+     "en": "Well done!",
+     "t": "Μπράβο σου!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does yiayia say first?",
      "options": [
-       {"t": "ετε", "ok": true, "why": "Polite εσείς form: right for yiayia."},
-       {"t": "εις", "why": "The familiar εσύ form. Fine with Dina, a little too familiar for a first meeting with yiayia."},
-       {"t": "ει", "why": "Third person: ‘How is he/she?’"},
-       {"t": "ουμε", "why": "‘We’: ‘How are we doing?’"}]},
-    {"id": "d02", "unit": "u1", "tag": "g-clitic", "prompt": "___ λένε Εζεκιέλ.", "hint": "‘My name is Ezequiel.’",
+      "Welcome!",
+      "Goodbye!",
+      "How are you?"
+     ],
+     "answer": 0,
+     "why": "Καλώς ήρθες = welcome (literally ‘well you came’)."
+    },
+    {
+     "q": "Why does yiayia say κάνεις while {ME} says Εσείς;?",
      "options": [
-       {"t": "Με", "ok": true, "why": "Direct object ‘me’: they call me. The same as ‘me llaman’."},
-       {"t": "Μου", "why": "μου is ‘to me’ (as in μου αρέσει). λένε takes a direct object: they call *me*."},
-       {"t": "Εγώ", "why": "εγώ is the subject ‘I’. Greek uses the object pronoun here, as Spanish does."},
-       {"t": "Σε", "why": "σε is ‘you’: ‘They call you Ezequiel’."}]},
-    {"id": "d03", "unit": "u1", "tag": "g-negation", "prompt": "___ καταλαβαίνω.", "hint": "‘I don't understand.’",
+      "She uses familiar εσύ with him; he uses polite εσείς with her",
+      "She is speaking to several people",
+      "It's Cypriot dialect"
+     ],
+     "answer": 0,
+     "why": "Older relatives often use εσύ with younger family. You stay polite until told otherwise."
+    }
+   ]
+  },
+  {
+   "id": "dl2",
+   "unit": "u2",
+   "title": "Another helping",
+   "lines": [
+    {
+     "who": "Γιαγιά",
+     "en": "Enjoy your meal!",
+     "t": "Καλή όρεξη!"
+    },
+    {
+     "who": "{me}",
+     "en": "Thank you! It's delicious.",
+     "t": "Ευχαριστώ! Είναι πολύ νόστιμο.",
+     "me": true
+    },
+    {
+     "who": "Γιαγιά",
+     "en": "Do you want more?",
+     "t": "Θέλεις κι άλλο;"
+    },
+    {
+     "who": "{me}",
+     "en": "Yes, a little, please.",
+     "t": "Ναι, λίγο, παρακαλώ.",
+     "me": true
+    },
+    {
+     "who": "Γιαγιά",
+     "en": "Eat, eat!",
+     "t": "Φάε, φάε!"
+    },
+    {
+     "who": "{me}",
+     "en": "No thanks, I'm full! I really like the koupepia. How do you make them?",
+     "t": "Όχι, ευχαριστώ, χόρτασα! Μου αρέσουν πολύ τα κουπέπια. Πώς τα φτιάχνετε;",
+     "me": true
+    },
+    {
+     "who": "Γιαγιά",
+     "en": "With vine leaves, rice and mince.",
+     "t": "Με αμπελόφυλλα, ρύζι και κιμά."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why does {ME} say ‘τα φτιάχνετε’ here, not ‘το φτιάχνετε’?",
      "options": [
-       {"t": "Δεν", "ok": true, "why": "δεν negates a verb."},
-       {"t": "Όχι", "why": "όχι is the standalone answer ‘no’. Before a verb you need δεν. Spanish uses ‘no’ for both, which is why this is a classic slip."},
-       {"t": "Μην", "why": "μην is for commands and after να (‘don't…!’). Not for a plain statement."}]},
-    {"id": "d04", "unit": "u1", "tag": "g-present", "prompt": "Μιλ___ λίγα ελληνικά.", "hint": "‘I speak a little Greek.’",
+      "τα = them: he means the koupepia (plural)",
+      "τα is the polite form",
+      "It's a Cypriot form"
+     ],
+     "answer": 0,
+     "why": "The object pronoun agrees with what it replaces: τα κουπέπια → τα (los)."
+    },
+    {
+     "q": "What's in the koupepia? (listen for the new words)",
      "options": [
-       {"t": "άω", "ok": true, "why": "εγώ form of μιλάω. μιλώ is also correct."},
-       {"t": "άς", "why": "εσύ form: ‘You speak a little Greek’."},
-       {"t": "άμε", "why": "εμείς form: ‘We speak…’"},
-       {"t": "άει", "why": "Third person: ‘He/she speaks…’"}]},
-
-    {"id": "d05", "unit": "u2", "tag": "g-gender", "prompt": "Το φαγητό είναι πολύ νόστιμ___.", "hint": "‘The food is very tasty.’",
+      "Vine leaves, rice and mince",
+      "Halloumi and bread",
+      "Tomatoes and eggs"
+     ],
+     "answer": 0,
+     "why": "αμπελόφυλλα = vine leaves (αμπέλι vine + φύλλα leaves), ρύζι = rice, κιμάς = mince."
+    }
+   ]
+  },
+  {
+   "id": "dl3",
+   "unit": "u3",
+   "title": "Meeting the baby",
+   "lines": [
+    {
+     "who": "Θεία",
+     "en": "What a sweet baby! What's his name?",
+     "t": "Τι γλυκό μωρό! Πώς τον λένε;"
+    },
+    {
+     "who": "{me}",
+     "en": "His name is {CHILD}.",
+     "t": "Τον λένε {child}.",
+     "me": true
+    },
+    {
+     "who": "Θεία",
+     "en": "Bless him! How many months old is he?",
+     "t": "Να σας ζήσει! Πόσων μηνών είναι;"
+    },
+    {
+     "who": "{me}",
+     "en": "Thank you! He's six months old.",
+     "t": "Ευχαριστούμε! Είναι έξι μηνών.",
+     "me": true
+    },
+    {
+     "who": "Θεία",
+     "en": "He looks like his mum!",
+     "t": "Μοιάζει στη μαμά του!"
+    },
+    {
+     "who": "{me}",
+     "en": "Yes! Would you like to hold him?",
+     "t": "Ναι! Θέλετε να τον κρατήσετε;",
+     "me": true
+    },
+    {
+     "who": "Θεία",
+     "en": "Yes! Come here, my love.",
+     "t": "Ναι! Έλα, αγάπη μου."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why does {ME} answer the blessing with Ευχαριστούμε rather than Ευχαριστώ?",
      "options": [
-       {"t": "ο", "ok": true, "why": "το φαγητό is neuter, so the adjective takes -ο."},
-       {"t": "ος", "why": "Masculine, for ο καφές: Ο καφές είναι νόστιμος."},
-       {"t": "η", "why": "Feminine, for η σούπα: Η σούπα είναι νόστιμη."}]},
-    {"id": "d06", "unit": "u2", "tag": "g-aresei", "prompt": "Μου αρέσ___ τα κουπέπια.", "hint": "‘I like koupepia.’ (plural)",
+      "The blessing was to both parents, so he thanks as ‘we’",
+      "Ευχαριστούμε is more polite",
+      "It's the past tense"
+     ],
+     "answer": 0,
+     "why": "Να σας ζήσει is addressed to both of you, so the thanks is from both: -ούμε = we."
+    },
+    {
+     "q": "What does Πόσων μηνών είναι; ask?",
      "options": [
-       {"t": "ουν", "ok": true, "why": "The thing liked is plural, so ‘they please’, exactly like ‘me gustan’."},
-       {"t": "ει", "why": "Singular: like saying ‘me gusta los koupepia’. The verb agrees with the thing liked."},
-       {"t": "ω", "why": "‘I please’: you'd be saying you are pleasing."}]},
-    {"id": "d07", "unit": "u2", "tag": "g-aresei", "prompt": "___ αρέσει ο καφές.", "hint": "‘I like coffee.’",
-     "options": [
-       {"t": "Μου", "ok": true, "why": "‘To me’ form: coffee is pleasing *to me*."},
-       {"t": "Με", "why": "με is the direct object ‘me’ (με λένε). αρέσει needs the ‘to me’ form. Spanish uses ‘me’ for both, Greek doesn't."},
-       {"t": "Εγώ", "why": "Subject ‘I’: Greek treats the coffee as the subject, as in me gusta."}]},
-    {"id": "d08", "unit": "u2", "tag": "g-aresei", "prompt": "Μου δίνεις λίγο ___;", "hint": "‘Could you pass me some bread?’",
-     "options": [
-       {"t": "ψωμί", "ok": true, "why": "λίγο + noun directly: a little bread."},
-       {"t": "από ψωμί", "why": "There's no ‘de’ in Greek here. λίγο ψωμί, not ‘un poco de pan’."},
-       {"t": "το ψωμί", "why": "With the article it means ‘the bread’ (a specific loaf). For ‘some bread’, no article."}]},
-
-    {"id": "d09", "unit": "u3", "tag": "g-na", "prompt": "Θέλετε να τον κρατ___;", "hint": "To an aunt, offering a hold now.",
-     "options": [
-       {"t": "ήσετε", "ok": true, "why": "Perfective (‘once’) form, polite: a single, complete act."},
-       {"t": "άτε", "why": "Imperfective (‘ongoing’): it suggests holding him regularly or continuously. For a one-off offer, use the perfective."},
-       {"t": "ήσεις", "why": "Right aspect, but the εσύ form. It doesn't match θέλετε at the start."}]},
-    {"id": "d10", "unit": "u3", "tag": "g-na", "prompt": "Θέλω ___ φάω.", "hint": "‘I want to eat.’",
-     "options": [
-       {"t": "να", "ok": true, "why": "Greek has no infinitive: you always need να."},
-       {"t": "ότι", "why": "ότι means ‘that’ for statements (λέει ότι… = he says that…), not after θέλω."},
-       {"t": "για", "why": "για means ‘for’. ‘Θέλω για φάω’ is like ‘quiero para comer’."}]},
-    {"id": "d11", "unit": "u3", "tag": "g-possessive", "prompt": "Αυτός είναι ο γιος ___.", "hint": "‘This is our son.’",
-     "options": [
-       {"t": "μας", "ok": true, "why": "μας = our, placed after the noun."},
-       {"t": "μου", "why": "μου = my."},
-       {"t": "σας", "why": "σας = your (plural or polite)."}]},
-    {"id": "d12", "unit": "u3", "tag": "g-clitic", "prompt": "___ λένε Αγοστίνο.", "hint": "‘His name is Agostino.’",
-     "options": [
-       {"t": "Τον", "ok": true, "why": "Direct object ‘him’ (= lo): they call him Agostino."},
-       {"t": "Του", "why": "του is ‘to him’ (= le), and ‘his’ after a noun. λένε needs a direct object."},
-       {"t": "Την", "why": "την is ‘her’ (= la)."}]}
-  ],
-
-  "dialogues": [
-    {"id": "dl1", "unit": "u1", "title": "First meeting",
-     "lines": [
-       {"who": "Γιαγιά", "el": "Καλώς ήρθες!", "en": "Welcome!"},
-       {"who": "Εζεκιέλ", "el": "Γεια σας! Χαίρω πολύ.", "en": "Hello! Pleased to meet you."},
-       {"who": "Γιαγιά", "el": "Τι κάνεις;", "en": "How are you?"},
-       {"who": "Εζεκιέλ", "el": "Καλά, ευχαριστώ. Εσείς;", "en": "Fine, thanks. And you?"},
-       {"who": "Γιαγιά", "el": "Καλά, καλά. Μιλάς ελληνικά;", "en": "Fine, fine. Do you speak Greek?"},
-       {"who": "Εζεκιέλ", "el": "Λίγα. Πιο σιγά, παρακαλώ.", "en": "A little. Slower, please."},
-       {"who": "Γιαγιά", "el": "Μπράβο σου!", "en": "Well done!"}],
-     "questions": [
-       {"q": "What does yiayia say first?", "options": ["Welcome!", "Goodbye!", "How are you?"], "answer": 0, "why": "Καλώς ήρθες = welcome (literally ‘well you came’)."},
-       {"q": "Why does yiayia say κάνεις while Ezequiel says Εσείς;?", "options": ["She uses familiar εσύ with him; he uses polite εσείς with her", "She is speaking to several people", "It's Cypriot dialect"], "answer": 0, "why": "Older relatives often use εσύ with younger family. You stay polite until told otherwise."}]},
-    {"id": "dl2", "unit": "u2", "title": "Another helping",
-     "lines": [
-       {"who": "Γιαγιά", "el": "Καλή όρεξη!", "en": "Enjoy your meal!"},
-       {"who": "Εζεκιέλ", "el": "Ευχαριστώ! Είναι πολύ νόστιμο.", "en": "Thank you! It's delicious."},
-       {"who": "Γιαγιά", "el": "Θέλεις κι άλλο;", "en": "Do you want more?"},
-       {"who": "Εζεκιέλ", "el": "Ναι, λίγο, παρακαλώ.", "en": "Yes, a little, please."},
-       {"who": "Γιαγιά", "el": "Φάε, φάε!", "en": "Eat, eat!"},
-       {"who": "Εζεκιέλ", "el": "Όχι, ευχαριστώ, χόρτασα! Μου αρέσουν πολύ τα κουπέπια. Πώς τα φτιάχνετε;", "en": "No thanks, I'm full! I really like the koupepia. How do you make them?"},
-       {"who": "Γιαγιά", "el": "Με αμπελόφυλλα, ρύζι και κιμά.", "en": "With vine leaves, rice and mince."}],
-     "questions": [
-       {"q": "Why does Ezequiel say ‘τα φτιάχνετε’ here, not ‘το φτιάχνετε’?", "options": ["τα = them: he means the koupepia (plural)", "τα is the polite form", "It's a Cypriot form"], "answer": 0, "why": "The object pronoun agrees with what it replaces: τα κουπέπια → τα (los)."},
-       {"q": "What's in the koupepia? (listen for the new words)", "options": ["Vine leaves, rice and mince", "Halloumi and bread", "Tomatoes and eggs"], "answer": 0, "why": "αμπελόφυλλα = vine leaves (αμπέλι vine + φύλλα leaves), ρύζι = rice, κιμάς = mince."}]},
-    {"id": "dl3", "unit": "u3", "title": "Meeting the baby",
-     "lines": [
-       {"who": "Θεία", "el": "Τι γλυκό μωρό! Πώς τον λένε;", "en": "What a sweet baby! What's his name?"},
-       {"who": "Εζεκιέλ", "el": "Τον λένε Αγοστίνο.", "en": "His name is Agostino."},
-       {"who": "Θεία", "el": "Να σας ζήσει! Πόσων μηνών είναι;", "en": "Bless him! How many months old is he?"},
-       {"who": "Εζεκιέλ", "el": "Ευχαριστούμε! Είναι έξι μηνών.", "en": "Thank you! He's six months old."},
-       {"who": "Θεία", "el": "Μοιάζει στη μαμά του!", "en": "He looks like his mum!"},
-       {"who": "Εζεκιέλ", "el": "Ναι! Θέλετε να τον κρατήσετε;", "en": "Yes! Would you like to hold him?"},
-       {"who": "Θεία", "el": "Ναι! Έλα, αγάπη μου.", "en": "Yes! Come here, my love."}],
-     "questions": [
-       {"q": "Why does Ezequiel answer the blessing with Ευχαριστούμε rather than Ευχαριστώ?", "options": ["The blessing was to both parents, so he thanks as ‘we’", "Ευχαριστούμε is more polite", "It's the past tense"], "answer": 0, "why": "Να σας ζήσει is addressed to both of you, so the thanks is from both: -ούμε = we."},
-       {"q": "What does Πόσων μηνών είναι; ask?", "options": ["How many months old he is", "What his name is", "Whether he's hungry"], "answer": 0, "why": "Πόσων μηνών = of how many months."}]}
-  ]
+      "How many months old he is",
+      "What his name is",
+      "Whether he's hungry"
+     ],
+     "answer": 0,
+     "why": "Πόσων μηνών = of how many months."
+    }
+   ]
+  }
+ ],
+ "lang": "el",
+ "speech": "el-GR",
+ "langName": "Greek",
+ "nativeName": "Ελληνικά",
+ "placement": "u0",
+ "soundsLesson": "g-sounds",
+ "compare": {
+  "item": "es",
+  "itemLabel": "En castellano",
+  "lesson": "spanish",
+  "lessonLabel": "Como en castellano",
+  "settingLabel": "Show comparisons with Spanish"
+ },
+ "variants": {
+  "label": "You'll also hear",
+  "setting": "Show Cypriot variants (“you'll hear”)",
+  "short": "Cypriot",
+  "verify": "Ask a Cypriot speaker to confirm."
+ },
+ "typeHint": "Greek keyboard or Latin letters",
+ "typeNote": "No Greek keyboard? Latin letters are accepted, e.g. “me lene”.",
+ "greetings": [
+  "Καλημέρα",
+  "Γεια σου",
+  "Καλησπέρα"
+ ],
+ "praise": "Μπράβο!",
+ "voiceTip": "Settings → Accessibility → Spoken Content → Voices → Greek → download Melina (Enhanced) or Nikos (Enhanced).",
+ "defaults": {
+  "child": "Νίκο",
+  "childEn": "Niko"
+ },
+ "loading": "Φόρτωση…"
 }
