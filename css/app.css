@@ -230,3 +230,10 @@ u.right { color: var(--ok); text-decoration-thickness: 3px } u.wrong { color: va
 .filebtn { cursor: pointer }
 .backup-due { background: light-dark(#e8f1ff, #14284a) }
 .center-btn { margin: 14px auto 0; max-width: 420px }
+.gapform { display: flex; gap: 8px; margin-top: 12px }
+.gapform input { margin: 0; flex: 1 }
+.gapform .secondary { width: auto; min-height: 48px }
+.gaps { list-style: none; padding: 0; margin: 6px 0 0 }
+.gaps li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding: 4px 0 }
+.gaps li span { flex: 1; font-size: 15px }
+.lib li > .link { padding: 0 6px }

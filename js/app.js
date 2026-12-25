@@ -64,6 +64,7 @@ function render() {
     case 'session': html = viewSession(); break;
     case 'lesson': html = viewLessonPage(ui.lesson); break;
     case 'studio': html = viewStudio(); break;
+    case 'phrase': html = viewPhrase(); break;
     default: html = shell(p);
   }
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
@@ -235,10 +236,18 @@ function viewLibrary(p) {
     .filter(i => ui.libUnit === 'all' || i.unit === ui.libUnit)
     .filter(i => !q || stripAccents(clean(i.t + ' ' + i.en + ' ' + (i.es || ''))).includes(q));
   const total = course.items.filter(i => p.seen[i.id]).length;
-  return `<header class="top"><h1>Phrases</h1><p class="muted">${total} phrase${total === 1 ? '' : 's'} met so far</p></header>
+  const gaps = p.gaps.filter(g => g.course === course.id);
+  return `<header class="top"><h1>Phrases</h1><p class="muted">${total} phrase${total === 1 ? '' : 's'} so far</p></header>
+  <section class="card mine">
+    <button class="primary" data-act="phrase-new">Add my own phrase</button>
+    <p class="small muted">Something yiayia always says, or something you wanted to say. It joins your reviews like any course phrase.</p>
+    <form data-form="gap" class="gapform"><input id="gapin" placeholder="I wanted to say…" maxlength="160" autocomplete="off"><button class="secondary" type="submit">Note it</button></form>
+    ${gaps.length ? `<p class="small"><b>Wanted to say</b>. Ask a native speaker how, then make it a phrase:</p>
+      <ul class="gaps">${gaps.map(g => `<li><span>${esc(g.text)}</span><button class="link" data-act="phrase-new" data-gap="${g.id}">Make phrase</button><button class="link danger" data-act="gap-del" data-id="${g.id}" aria-label="Remove">✕</button></li>`).join('')}</ul>` : ''}
+  </section>
   <div class="filters">
     <input type="search" id="libq" placeholder="Search ${esc(course.langName)} or English" value="${esc(ui.libQuery)}" data-input="libq" autocomplete="off">
-    <div class="seg small">${[['all', 'All'], ...course.units.map((u, i) => [u.id, 'Unit ' + i])].map(([id, l]) =>
+    <div class="seg small">${[['all', 'All'], ['mine', 'Mine'], ...course.units.map((u, i) => [u.id, 'Unit ' + i])].map(([id, l]) =>
       `<button data-act="libunit" data-u="${id}" class="${ui.libUnit === id ? 'on' : ''}">${l}</button>`).join('')}</div>
   </div>
   ${items.length ? `<ul class="lib">${items.map(i => {
@@ -247,13 +256,69 @@ function viewLibrary(p) {
     return `<li><button class="play-s" data-act="play" data-text="${esc(i.t)}" aria-label="Play">${icon('play')}</button>
       <div><p class="el" lang="${course.lang}">${esc(i.t)}</p><p class="muted">${esc(i.kind === 'read' ? i.tr + ' · ' + i.en : i.en)}</p>
       ${i.variant && p.settings.variants ? `<p class="cy" lang="${course.lang}">${esc(course.variants.short)}: ${esc(i.variant.t)}</p>` : ''}</div>
+      ${i.note && i.custom ? `<p class="cy">${esc(i.note)}</p>` : ''}</div>
+      ${i.custom ? `<button class="link" data-act="phrase-edit" data-id="${i.id}">Edit</button>` : ''}
       <span class="dot ${st}" title="${st}">${st}</span></li>`;
   }).join('')}</ul>` : `<p class="empty">${total ? 'No matches.' : 'Phrases appear here as you meet them in sessions.'}</p>`}`;
 }
 
+// ---------- own phrases ----------
+function viewPhrase() {
+  const f = ui.phrase;
+  const canRec = audio.canRecord();
+  return `<main class="screen"><header class="top row"><button class="icon" data-act="phrase-close" aria-label="Back">${icon('back')}</button><h1>${f.id ? 'Edit phrase' : 'Add a phrase'}</h1></header>
+  <form class="card" data-form="phrase">
+    <label for="ph-t">In ${esc(course.langName)}</label>
+    <input id="ph-t" lang="${course.lang}" required maxlength="160" value="${esc(f.t)}" autocomplete="off" autocapitalize="sentences" placeholder="${course.id === 'el' ? 'e.g. Έλα να φας!' : 'e.g. ¡Qué lindo día!'}">
+    <label for="ph-en">Meaning</label>
+    <input id="ph-en" required maxlength="160" value="${esc(f.en)}" autocomplete="off" placeholder="e.g. Come and eat!">
+    <label for="ph-note">Note (optional)</label>
+    <input id="ph-note" maxlength="200" value="${esc(f.note)}" autocomplete="off" placeholder="Who says it, when, what it really means">
+    <p class="small muted">Not sure of the spelling? Ask a native speaker to type it. A wrong spelling would be drilled into you.</p>
+    ${canRec ? `<div class="recrow">
+      ${f.recording === 'starting' ? `<button type="button" class="rec" disabled>Starting microphone…</button>`
+        : f.recording ? `<button type="button" class="rec on" data-act="ph-stop">${icon('stop')} Stop</button>`
+        : `<button type="button" class="rec" data-act="ph-rec">${icon('mic')} ${f.take || f.hasRec ? 'Re-record' : 'Record it'}</button>`}
+      ${f.take ? `<button type="button" class="secondary" data-act="ph-play">${icon('play')} Listen</button>` : ''}</div>
+      <p class="small muted">Optional: have a native speaker say it, so you hear it in their voice.</p>` : ''}
+    <button class="primary wide" type="submit">${f.id ? 'Save changes' : 'Add to my phrases'}</button>
+    ${f.id ? `<button type="button" class="link danger" data-act="phrase-del">Delete this phrase</button>` : ''}
+  </form></main>`;
+}
+
+// Re-rendering rebuilds the form, so copy what was typed into state first.
+function keepPhraseFields() {
+  const f = ui.phrase; if (!f) return;
+  for (const [k, id] of [['t', 'ph-t'], ['en', 'ph-en'], ['note', 'ph-note']]) { const el = document.getElementById(id); if (el) f[k] = el.value; }
+}
+
+function savePhrase() {
+  const p = P(), f = ui.phrase;
+  const t = document.getElementById('ph-t').value.trim().replace(/\s+/g, ' ');
+  const en = document.getElementById('ph-en').value.trim();
+  const note = document.getElementById('ph-note').value.trim();
+  if (!t || !en) return;
+  const now = Date.now();
+  let m = f.id && p.custom.find(x => x.id === f.id);
+  if (m) Object.assign(m, { t, en, note, edited: now });
+  else {
+    m = { id: 'm' + now.toString(36) + Math.random().toString(36).slice(2, 5), course: course.id, t, en, note, at: now };
+    p.custom.push(m);
+    p.seen[m.id] = now;
+    // Due straight away, so it turns up in the next session.
+    for (const sk of ['rec', 'prod']) p.cards[`${m.id}:${sk}`] = { s: 0.5, d: 5, last: now, due: now, reps: 0, lapses: 0 };
+  }
+  if (f.gap) p.gaps = p.gaps.filter(g => g.id !== f.gap);
+  store.save();
+  refreshCourse();
+  const take = f.take;
+  ui.phrase = null; ui.screen = 'home'; ui.tab = 'library'; ui.libUnit = 'mine';
+  (take ? clips.put(course.id, t, take.blob).then(reloadClips) : Promise.resolve()).then(() => render());
+}
+
 // ---------- grammar ----------
 function viewGrammar(p) {
-  return `<header class="top"><h1>Grammar</h1><p class="muted">Short explanations, with comparisons to Spanish</p></header>
+  return `<header class="top"><h1>Grammar</h1><p class="muted">Short explanations. ${esc(course.compare.lessonLabel)} where it helps.</p></header>
   ${course.units.map((u, i) => `<section class="glist"><h3>Unit ${i} · ${esc(u.title)}</h3>
     ${u.grammar.map(g => { const G = course.grammarById[g]; const t = p.tags[g];
       const rate = t && t.n >= 3 ? Math.round((1 - t.wrong / t.n) * 100) : null;
@@ -758,6 +823,11 @@ $app.addEventListener('submit', async e => {
     store.save();
     await loadCourse(P().course);
     ui.screen = 'home'; ui.tab = 'home'; render();
+  } else if (f.dataset.form === 'phrase') {
+    savePhrase();
+  } else if (f.dataset.form === 'gap') {
+    const v = document.getElementById('gapin').value.trim();
+    if (v) { P().gaps.push({ id: 'g' + Date.now().toString(36), course: course.id, text: v, at: Date.now() }); store.save(); render(); }
   } else if (f.dataset.form === 'typed') {
     handle('check-typed');
   }
@@ -912,6 +982,16 @@ async function handle(act, t = {}) {
     case 'confirm-yes': {
       const then = ui.modal.then; ui.modal = null;
       if (then === 'quit') { if (S && !S.logged) { S.logged = true; store.logSession(p, Date.now() - S.started, S.n, S.right); } S = null; ui.screen = 'home'; render(); }
+      if (then === 'phrase-del') {
+        const id = ui.phrase?.id, m = p.custom.find(x => x.id === id);
+        if (m) {
+          p.custom = p.custom.filter(x => x.id !== id);
+          for (const k of Object.keys(p.cards)) if (k.startsWith(id + ':')) delete p.cards[k];
+          delete p.seen[id]; store.save(); refreshCourse();
+          clips.remove(course.id, m.t).then(reloadClips).catch(() => {});
+        }
+        ui.phrase = null; ui.screen = 'home'; ui.tab = 'library'; render();
+      }
       if (then === 'reset') { store.removeProfile(p.id); course = null; S = null; if (!P()) ui.screen = 'onboard'; else await loadCourse(P().course); render(); }
       break;
     }
@@ -956,6 +1036,33 @@ async function handle(act, t = {}) {
       break;
     case 'reset': ui.modal = { kind: 'confirm', title: `Delete ${p.name}'s progress?`, text: 'This removes this learner and all their progress from this device. It cannot be undone unless you have a backup.', yes: 'Delete', danger: true, then: 'reset' }; render(); break;
     case 'libunit': ui.libUnit = d.u; render(); break;
+    case 'phrase-new': {
+      const g = d.gap && p.gaps.find(x => x.id === d.gap);
+      ui.phrase = { t: '', en: g ? g.text : '', note: '', gap: g?.id }; ui.screen = 'phrase'; render(); break;
+    }
+    case 'phrase-edit': {
+      const m = p.custom.find(x => x.id === d.id); if (!m) break;
+      ui.phrase = { id: m.id, t: m.t, en: m.en, note: m.note || '', hasRec: audio.hasRecording(m.t) }; ui.screen = 'phrase'; render(); break;
+    }
+    case 'phrase-close': ui.phrase?.rec?.stop().catch(() => {}); ui.phrase = null; ui.screen = 'home'; ui.tab = 'library'; render(); break;
+    case 'phrase-del':
+      ui.modal = { kind: 'confirm', title: 'Delete this phrase?', text: 'It will be removed from your phrases and reviews.', yes: 'Delete', danger: true, then: 'phrase-del' }; renderKeep(); break;
+    case 'gap-del': p.gaps = p.gaps.filter(g => g.id !== d.id); store.save(); render(); break;
+    case 'ph-rec': {
+      const f = ui.phrase; keepPhraseFields(); f.take = null; f.recording = 'starting'; renderKeep();
+      try {
+        f.rec = await audio.record({ onAutoStop: r => { if (ui.phrase === f && f.rec) { f.rec = null; f.recording = false; f.take = r; keepPhraseFields(); renderKeep(); } } });
+        f.recording = true; renderKeep();
+      } catch (err) { f.rec = null; f.recording = false; micError(err); }
+      break;
+    }
+    case 'ph-stop': {
+      const f = ui.phrase, r = f.rec; f.rec = null; f.recording = false; keepPhraseFields();
+      try { if (r) { f.take = await r.stop(); renderKeep(); audio.playUrl(f.take.url); } else renderKeep(); }
+      catch (err) { f.take = null; micError(err); }
+      break;
+    }
+    case 'ph-play': if (ui.phrase?.take) audio.playUrl(ui.phrase.take.url); break;
     case 'studio': ui.screen = 'studio'; ui.studio = null; render(); break;
     case 'studio-close': ui.studio?.rec?.stop().catch(() => {}); ui.studio = null; ui.screen = 'home'; ui.tab = 'me'; render(); break;
     case 'studio-rec': {
@@ -1003,7 +1110,7 @@ async function handle(act, t = {}) {
 function renderKeep() {
   const y = window.scrollY;
   const p = P();
-  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'studio' ? viewStudio() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
+  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'studio' ? viewStudio() : ui.screen === 'phrase' ? viewPhrase() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
   window.scrollTo(0, y);
 }

@@ -145,3 +145,16 @@ test('backup files: both formats parse, junk is rejected', async () => {
   assert.throws(() => parse('{"hello":1}'), /not a Kouventa backup/);
   assert.throws(() => parse('not json'), /not a Kouventa backup/);
 });
+
+test('own phrases join reviews and only their own course', async () => {
+  const now = Date.now();
+  const p = blank();
+  p.custom = [{ id: 'mx1', course: 'el', t: 'Ευχαριστώ για το φαγητό', en: 'Thanks for the food' },
+              { id: 'mx2', course: 'es-AR', t: '¡Qué lindo!', en: 'How lovely!' }];
+  p.seen.mx1 = now; p.cards['mx1:rec'] = p.cards['mx1:prod'] = { s: 0.5, d: 5, last: now, due: now, reps: 0, lapses: 0 };
+  const c = indexCourse(personalise(raw('el'), p));
+  assert.ok(c.byId.mx1 && !c.byId.mx2);
+  const s = buildSession(c, p, { minutes: 5, mode: 'silent', seed: 3, now });
+  const mine = s.filter(x => x.ex?.item === 'mx1').map(x => x.ex.type);
+  assert.ok(mine.includes('build') && mine.includes('meaning'), mine.join());
+});
