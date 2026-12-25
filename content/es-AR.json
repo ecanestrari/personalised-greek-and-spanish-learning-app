@@ -96,6 +96,22 @@
     "s-pronouns"
    ],
    "mission": "Tell someone in the family, in Spanish, how the baby slept last night and what they're doing now."
+  },
+  {
+   "id": "s4",
+   "title": "What did you do?",
+   "subtitle": "The past: weekends, visits, a great time",
+   "objectives": [
+    "Ask someone in the family what they did at the weekend",
+    "Say two or three things you did",
+    "Say you had a great time when you leave"
+   ],
+   "grammar": [
+    "s-preterite",
+    "s-preterite-irr",
+    "s-personal-a"
+   ],
+   "mission": "Ask someone in the family “¿Qué hicieron el fin de semana?”, tell them two things you did, and when you leave say “¡La pasamos re bien!”."
   }
  ],
  "grammar": [
@@ -483,6 +499,160 @@
    ],
    "english": [
     "English always puts the pronoun after the verb (‘I see him’); Spanish puts it before: lo veo."
+   ]
+  },
+  {
+   "id": "s-preterite",
+   "unit": "s4",
+   "title": "The past: -é, -aste, -ó",
+   "summary": "One simple past for finished actions: trabajé (I worked), comí (I ate).",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "trabajar",
+       "comer"
+      ],
+      [
+       "yo",
+       "trabajé",
+       "comí"
+      ],
+      [
+       "vos",
+       "trabajaste",
+       "comiste"
+      ],
+      [
+       "él / ella / usted",
+       "trabajó",
+       "comió"
+      ],
+      [
+       "nosotros",
+       "trabajamos",
+       "comimos"
+      ],
+      [
+       "ustedes / ellos",
+       "trabajaron",
+       "comieron"
+      ]
+     ]
+    },
+    {
+     "p": "Watch the accent: trabajo = I work, trabajó = he or she worked. The stress at the end is what makes it past."
+    },
+    {
+     "p": "In the past, vos uses the same form as tú: vos trabajaste, vos comiste. You'll hear ‘trabajastes’ in casual speech; it's considered a mistake."
+    },
+    {
+     "p": "-ir verbs follow comer: viví, viviste, vivió. A few change their vowel in the he/she form: dormir → durmió."
+    }
+   ],
+   "english": [
+    "Argentinians use this simple past where British English says ‘have done’: ¿Comiste? = Have you eaten? You'll hardly ever hear ‘¿Has comido?’ in Argentina."
+   ]
+  },
+  {
+   "id": "s-preterite-irr",
+   "unit": "s4",
+   "title": "Irregular pasts you'll hear every day",
+   "summary": "The commonest verbs have their own past stems, and no accents.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "I",
+       "he / she",
+       "we"
+      ],
+      [
+       "ir / ser",
+       "fui",
+       "fue",
+       "fuimos"
+      ],
+      [
+       "hacer",
+       "hice",
+       "hizo",
+       "hicimos"
+      ],
+      [
+       "estar",
+       "estuve",
+       "estuvo",
+       "estuvimos"
+      ],
+      [
+       "tener",
+       "tuve",
+       "tuvo",
+       "tuvimos"
+      ],
+      [
+       "venir",
+       "vine",
+       "vino",
+       "vinimos"
+      ],
+      [
+       "traer",
+       "traje",
+       "trajo",
+       "trajimos"
+      ]
+     ]
+    },
+    {
+     "p": "They / you all: fueron, hicieron, estuvieron, tuvieron, vinieron, trajeron."
+    },
+    {
+     "p": "fui is both ‘I went’ and ‘I was’; context makes it clear."
+    },
+    {
+     "p": "No written accents on these: hice, hizo, fue, estuvo."
+    }
+   ],
+   "english": [
+    "Like went, did, had in English: the verbs you use most are the irregular ones."
+   ]
+  },
+  {
+   "id": "s-personal-a",
+   "unit": "s4",
+   "title": "The personal a: Vimos a la abuela",
+   "summary": "When the object of a verb is a person, Spanish puts a in front of it.",
+   "body": [
+    {
+     "table": [
+      [
+       "Spanish",
+       "English"
+      ],
+      [
+       "Vimos a la abuela.",
+       "We saw grandma."
+      ],
+      [
+       "Llamé a mi mamá.",
+       "I called my mum."
+      ],
+      [
+       "Vimos el partido.",
+       "We watched the match. (a thing, so no a)"
+      ]
+     ]
+    },
+    {
+     "p": "Pets that are part of the family often get it too: Paseé al perro."
+    }
+   ],
+   "english": [
+    "English has nothing like it, so it's easy to forget: ‘We saw grandma’ needs a: Vimos a la abuela."
    ]
   }
  ],
@@ -990,6 +1160,166 @@
    "en": "Grandma's coming.",
    "lit": "already comes the grandma",
    "tags": []
+  },
+  {
+   "id": "sp01",
+   "unit": "s4",
+   "t": "¿Qué hiciste el fin de semana?",
+   "en": "What did you do at the weekend?",
+   "tags": [
+    "s-preterite-irr"
+   ]
+  },
+  {
+   "id": "sp02",
+   "unit": "s4",
+   "t": "¿Qué hicieron ayer?",
+   "en": "What did you (all) do yesterday?",
+   "tags": [
+    "s-preterite-irr"
+   ],
+   "note": "ustedes is the only ‘you all’ in Argentina, friendly or formal."
+  },
+  {
+   "id": "sp03",
+   "unit": "s4",
+   "t": "Fuimos al parque con {child}.",
+   "en": "We went to the park with {CHILD}.",
+   "tags": [
+    "s-preterite-irr"
+   ]
+  },
+  {
+   "id": "sp04",
+   "unit": "s4",
+   "t": "Ayer trabajé mucho.",
+   "en": "Yesterday I worked a lot.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "sp05",
+   "unit": "s4",
+   "t": "Hablé con mi mamá.",
+   "en": "I talked to my mum.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "sp06",
+   "unit": "s4",
+   "t": "Comí muy bien.",
+   "en": "I ate really well.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "sp07",
+   "unit": "s4",
+   "t": "¡Estuvo riquísimo!",
+   "en": "It was delicious!",
+   "tags": [
+    "s-preterite-irr"
+   ],
+   "note": "estuvo is for a meal that's finished. Mid-meal you say ¡Está riquísimo!"
+  },
+  {
+   "id": "sp08",
+   "unit": "s4",
+   "t": "El bebé no durmió bien.",
+   "en": "The baby didn't sleep well.",
+   "tags": [
+    "s-preterite"
+   ],
+   "note": "dormir → durmió: the o becomes u in the he/she form."
+  },
+  {
+   "id": "sp09",
+   "unit": "s4",
+   "t": "Vimos a la abuela.",
+   "en": "We saw grandma.",
+   "tags": [
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "sp10",
+   "unit": "s4",
+   "t": "¿Cuándo llegaron?",
+   "en": "When did you get here?",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "sp11",
+   "unit": "s4",
+   "t": "Llegamos el sábado.",
+   "en": "We arrived on Saturday.",
+   "tags": [
+    "s-preterite"
+   ],
+   "note": "llegamos is both ‘we arrive’ and ‘we arrived’. The context tells you which."
+  },
+  {
+   "id": "sp12",
+   "unit": "s4",
+   "t": "Trajimos facturas.",
+   "en": "We brought pastries.",
+   "tags": [
+    "s-preterite-irr"
+   ],
+   "note": "facturas are Argentine sweet pastries, the classic thing to bring to a family visit."
+  },
+  {
+   "id": "sp13",
+   "unit": "s4",
+   "t": "No entendí.",
+   "en": "I didn't understand (what you just said).",
+   "tags": [
+    "s-preterite"
+   ],
+   "note": "For something just said. No entiendo is ‘I don't understand’ in general."
+  },
+  {
+   "id": "sp14",
+   "unit": "s4",
+   "t": "La pasamos re bien.",
+   "en": "We had a great time.",
+   "tags": [
+    "s-preterite"
+   ],
+   "alt": [
+    "La pasamos muy bien."
+   ],
+   "note": "re = really (very Argentine). Spain says ‘lo pasamos’; Argentina says ‘la pasamos’."
+  },
+  {
+   "id": "sp15",
+   "unit": "s4",
+   "t": "Llegamos re cansados.",
+   "en": "We got there really tired.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "sp16",
+   "unit": "s4",
+   "t": "¡Dale!",
+   "en": "OK! / Sure! / Go on!",
+   "tags": [],
+   "note": "The all-purpose Argentine yes."
+  },
+  {
+   "id": "sp17",
+   "unit": "s4",
+   "t": "¡Nos vemos!",
+   "en": "See you!",
+   "tags": []
   }
  ],
  "drills": [
@@ -1256,6 +1586,116 @@
      "why": "Mes is singular: un mes, dos meses."
     }
    ]
+  },
+  {
+   "id": "sd13",
+   "unit": "s4",
+   "tag": "s-preterite",
+   "prompt": "Ayer ___ mucho.",
+   "hint": "‘Yesterday I worked a lot.’",
+   "options": [
+    {
+     "t": "trabajé",
+     "why": "-é with an accent: I, in the past.",
+     "ok": true
+    },
+    {
+     "t": "trabajo",
+     "why": "Present: I work. Ayer needs the past."
+    },
+    {
+     "t": "trabajó",
+     "why": "-ó: he or she worked. Where the stress falls changes the person."
+    }
+   ]
+  },
+  {
+   "id": "sd14",
+   "unit": "s4",
+   "tag": "s-preterite-irr",
+   "prompt": "El sábado ___ al parque.",
+   "hint": "‘On Saturday we went to the park.’",
+   "options": [
+    {
+     "t": "fuimos",
+     "why": "ir → fuimos: we went.",
+     "ok": true
+    },
+    {
+     "t": "vamos",
+     "why": "Present: we go, or let's go."
+    },
+    {
+     "t": "fueron",
+     "why": "They went, or you all went."
+    }
+   ]
+  },
+  {
+   "id": "sd15",
+   "unit": "s4",
+   "tag": "s-preterite-irr",
+   "prompt": "¿Qué ___ vos ayer?",
+   "hint": "‘What did you do yesterday?’",
+   "options": [
+    {
+     "t": "hiciste",
+     "why": "In the past, vos uses the tú form: hiciste.",
+     "ok": true
+    },
+    {
+     "t": "hacés",
+     "why": "Present voseo: what do you do?"
+    },
+    {
+     "t": "hizo",
+     "why": "He, she or usted did."
+    }
+   ]
+  },
+  {
+   "id": "sd16",
+   "unit": "s4",
+   "tag": "s-personal-a",
+   "prompt": "Vimos ___ tus primos.",
+   "hint": "‘We saw your cousins.’",
+   "options": [
+    {
+     "t": "a",
+     "why": "People as objects take the personal a: vimos a tus primos.",
+     "ok": true
+    },
+    {
+     "t": "con",
+     "why": "con = with: ‘we saw with your cousins’."
+    },
+    {
+     "t": "de",
+     "why": "de = of or from."
+    }
+   ]
+  },
+  {
+   "id": "sd17",
+   "unit": "s4",
+   "tag": "s-preterite",
+   "prompt": "Anoche el bebé no ___ bien.",
+   "hint": "‘Last night the baby didn't sleep well.’",
+   "options": [
+    {
+     "t": "durmió",
+     "why": "dormir → durmió: the o becomes u in the he/she form.",
+     "ok": true
+    },
+    {
+     "t": "dormió",
+     "why": "A common slip: the o changes to u here."
+    },
+    {
+     "t": "duerme",
+     "why": "Present: he sleeps."
+    }
+   ]
   }
  ],
  "dialogues": [
@@ -1436,6 +1876,79 @@
      ],
      "answer": 0,
      "why": "Vos commands drop the -r and stress the end: venir → vení, decir → decí."
+    }
+   ]
+  },
+  {
+   "id": "sdl4",
+   "unit": "s4",
+   "title": "The Monday phone call",
+   "lines": [
+    {
+     "who": "Suegra",
+     "t": "¡Hola, querida! ¿Qué hicieron el fin de semana?",
+     "en": "Hi, dear! What did you two do at the weekend?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Fuimos al parque con {child}.",
+     "en": "We went to the park with {CHILD}."
+    },
+    {
+     "who": "Suegra",
+     "t": "¡Qué lindo! ¿Y durmió bien el bebé?",
+     "en": "How lovely! And did the baby sleep well?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No mucho. ¡Llegamos re cansados!",
+     "en": "Not much. We got home really tired!"
+    },
+    {
+     "who": "Suegra",
+     "t": "¿Y comieron bien?",
+     "en": "And did you eat well?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, ¡estuvo riquísimo!",
+     "en": "Yes, it was delicious!"
+    },
+    {
+     "who": "Suegra",
+     "t": "Bueno, los espero el domingo. ¡Traigan facturas!",
+     "en": "Right, I'll expect you on Sunday. Bring pastries!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Dale! ¡Nos vemos!",
+     "en": "Sure! See you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why does she ask ¿Qué hicieron? and not ¿Qué hiciste?",
+     "options": [
+      "She's asking about both of you (ustedes)",
+      "It's more polite",
+      "It's the present tense"
+     ],
+     "answer": 0,
+     "why": "hicieron is ustedes: you, plural. She wants to know what you both did."
+    },
+    {
+     "q": "What does ¡Traigan facturas! ask you to do?",
+     "options": [
+      "Bring pastries",
+      "Pay the bills",
+      "Say whether you like pastries"
+     ],
+     "answer": 0,
+     "why": "traigan = bring (you all). And facturas here are pastries, not bills."
     }
    ]
   }

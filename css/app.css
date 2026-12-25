@@ -130,9 +130,10 @@ input[type=search], input:not([type]), textarea, #pname { width: 100%; font-size
 .gitem p { margin: 2px 0 0; font-size: 14px }
 .pct { font-weight: 700; color: var(--ok) } .pct.low { color: var(--no) }
 .lesson table, .ex table, .modal table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 8px 0 14px }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+th, td { text-align: left; padding: 8px 7px; border-bottom: 1px solid var(--line); vertical-align: top }
 th { font-size: 13px; color: var(--muted); font-weight: 600 }
 .scroll { overflow-x: auto }
+th:first-child, td:first-child { padding-left: 0 }
 .lead { font-size: 18px }
 .es { background: var(--sea-2); border-radius: 14px; padding: 14px 16px; margin-top: 12px }
 .es h4 { margin: 0 0 6px; font-size: 15px }
@@ -237,3 +238,8 @@ u.right { color: var(--ok); text-decoration-thickness: 3px } u.wrong { color: va
 .gaps li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding: 4px 0 }
 .gaps li span { flex: 1; font-size: 15px }
 .lib li > .link { padding: 0 6px }
+@media (max-width: 400px) {
+  .lesson table, .ex table, .modal table { font-size: 14px }
+  th, td { padding: 7px 5px }
+  th { font-size: 12px }
+}

@@ -64,6 +64,22 @@
     "g-middle"
    ],
    "mission": "Introduce the baby in Greek to a relative and offer them a hold: “Θέλετε να τον κρατήσετε;”."
+  },
+  {
+   "id": "u4",
+   "title": "What did you do?",
+   "subtitle": "The past: weekends, visits, a lovely time",
+   "objectives": [
+    "Ask a relative what they did at the weekend",
+    "Say two or three things you did",
+    "Say you had a lovely time when you leave"
+   ],
+   "grammar": [
+    "g-aorist",
+    "g-aorist-irr",
+    "g-past-be"
+   ],
+   "mission": "Ask a relative “Τι κάνατε το Σαββατοκύριακο;”, answer the same question with two things you did, and when you leave say “Περάσαμε πολύ ωραία!”."
   }
  ],
  "grammar": [
@@ -505,6 +521,194 @@
    ],
    "spanish": [
     "Many of these match Spanish pronominal verbs: κάθομαι = me siento, χαίρομαι = me alegro, κοιμάμαι ≈ me duermo / duermo. The -μαι ending does the job of the ‘se’."
+   ]
+  },
+  {
+   "id": "g-aorist",
+   "unit": "u4",
+   "title": "The past: the stress moves back",
+   "summary": "Greek marks a finished action by changing the ending and moving the stress back: δουλεύω → δούλεψα (trabajé).",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "δουλεύω (work)",
+       "μιλάω (speak)"
+      ],
+      [
+       "εγώ",
+       "δούλεψα",
+       "μίλησα"
+      ],
+      [
+       "εσύ",
+       "δούλεψες",
+       "μίλησες"
+      ],
+      [
+       "αυτός / αυτή",
+       "δούλεψε",
+       "μίλησε"
+      ],
+      [
+       "εμείς",
+       "δουλέψαμε",
+       "μιλήσαμε"
+      ],
+      [
+       "εσείς",
+       "δουλέψατε",
+       "μιλήσατε"
+      ],
+      [
+       "αυτοί",
+       "δούλεψαν",
+       "μίλησαν"
+      ]
+     ]
+    },
+    {
+     "p": "Endings: -α, -ες, -ε, -αμε, -ατε, -αν. The stress goes three syllables from the end when the word is long enough: δού-λε-ψα, but δου-λέ-ψα-με."
+    },
+    {
+     "p": "Most verbs add a σ sound: μιλάω → μίλησα, αγοράζω → αγόρασα. Verbs in -εύω turn it into ψ: δουλεύω → δούλεψα."
+    },
+    {
+     "p": "Short verbs add έ- at the front to carry the stress: κάνω → έκανα. When the word gets longer the έ- drops: κάναμε."
+    }
+   ],
+   "spanish": [
+    "This is the pretérito indefinido: δούλεψα = trabajé, μίλησα = hablé. Use it exactly where you'd use the Spanish one, for a finished action.",
+    "As in Spanish, stress carries meaning: trabajo / trabajó. In Greek the stress jumps back for the past."
+   ]
+  },
+  {
+   "id": "g-aorist-irr",
+   "unit": "u4",
+   "title": "Irregular pasts you'll hear every day",
+   "summary": "The commonest verbs have their own past forms, just as Spanish has fui, hice, traje.",
+   "body": [
+    {
+     "table": [
+      [
+       "Present",
+       "I (past)",
+       "we (past)",
+       "Spanish"
+      ],
+      [
+       "κάνω",
+       "έκανα",
+       "κάναμε",
+       "hice"
+      ],
+      [
+       "πάω",
+       "πήγα",
+       "πήγαμε",
+       "fui"
+      ],
+      [
+       "τρώω",
+       "έφαγα",
+       "φάγαμε",
+       "comí"
+      ],
+      [
+       "βλέπω",
+       "είδα",
+       "είδαμε",
+       "vi"
+      ],
+      [
+       "έρχομαι",
+       "ήρθα",
+       "ήρθαμε",
+       "vine"
+      ],
+      [
+       "φέρνω",
+       "έφερα",
+       "φέραμε",
+       "traje"
+      ],
+      [
+       "λέω",
+       "είπα",
+       "είπαμε",
+       "dije"
+      ],
+      [
+       "πίνω",
+       "ήπια",
+       "ήπιαμε",
+       "tomé"
+      ]
+     ]
+    },
+    {
+     "p": "The endings are the same as for every other verb: -α, -ες, -ε, -αμε, -ατε, -αν. Only the stem is new, so learn the ‘I’ form and the rest follows."
+    }
+   ],
+   "spanish": [
+    "Same situation as fui, hice, traje: the verbs you use most are the irregular ones."
+   ]
+  },
+  {
+   "id": "g-past-be",
+   "unit": "u4",
+   "title": "Was and were: ήμουν, ήταν",
+   "summary": "είμαι has its own past, and one form covers era, estaba and estuvo.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "είμαι: past",
+       "Spanish"
+      ],
+      [
+       "εγώ",
+       "ήμουν",
+       "era / estaba"
+      ],
+      [
+       "εσύ",
+       "ήσουν",
+       "eras / estabas"
+      ],
+      [
+       "αυτός / αυτή / αυτό",
+       "ήταν",
+       "era / estaba / estuvo"
+      ],
+      [
+       "εμείς",
+       "ήμασταν",
+       "éramos / estábamos"
+      ],
+      [
+       "εσείς",
+       "ήσασταν",
+       "eran / estaban"
+      ],
+      [
+       "αυτοί",
+       "ήταν",
+       "eran / estaban"
+      ]
+     ]
+    },
+    {
+     "p": "No ser/estar split, in the past or the present: Το φαγητό ήταν νόστιμο. Ήμασταν κουρασμένοι."
+    },
+    {
+     "p": "You'll also hear ήμαστε for ήμασταν. Both are correct."
+    }
+   ],
+   "spanish": [
+    "One choice fewer than in Spanish: no ser/estar and no era/fue. ήταν does it all."
    ]
   }
  ],
@@ -1093,6 +1297,192 @@
     "g-present"
    ],
    "t": "Ευχαριστούμε!"
+  },
+  {
+   "id": "p01",
+   "unit": "u4",
+   "t": "Τι κάνατε το Σαββατοκύριακο;",
+   "en": "What did you do at the weekend? (to two or more people)",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "¿Qué hicieron el fin de semana?",
+   "lit": "what did-you-all the weekend",
+   "variant": {
+    "t": "Ίντα που κάματε το Σαββατοκύριακο;",
+    "note": "Cypriot: ίντα (που) = τι; κάμνω, έκαμα = κάνω, έκανα."
+   }
+  },
+  {
+   "id": "p02",
+   "unit": "u4",
+   "t": "Τι έκανες χθες;",
+   "en": "What did you do yesterday?",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "¿Qué hiciste ayer?",
+   "alt": [
+    "Τι έκανες χτες;"
+   ],
+   "note": "χθες and χτες are both correct."
+  },
+  {
+   "id": "p03",
+   "unit": "u4",
+   "t": "Πήγαμε στο πάρκο με τον {child}.",
+   "en": "We went to the park with {CHILD}.",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "Fuimos al parque con {CHILD}.",
+   "lit": "we-went to-the park with the {CHILD}"
+  },
+  {
+   "id": "p04",
+   "unit": "u4",
+   "t": "Χθες δούλεψα πολύ.",
+   "en": "Yesterday I worked a lot.",
+   "tags": [
+    "g-aorist"
+   ],
+   "es": "Ayer trabajé mucho.",
+   "alt": [
+    "Χτες δούλεψα πολύ."
+   ]
+  },
+  {
+   "id": "p05",
+   "unit": "u4",
+   "t": "Μίλησα με τη μαμά μου.",
+   "en": "I spoke to my mum.",
+   "tags": [
+    "g-aorist"
+   ],
+   "es": "Hablé con mi mamá."
+  },
+  {
+   "id": "p06",
+   "unit": "u4",
+   "t": "Έφαγα πολύ καλά.",
+   "en": "I ate really well.",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "Comí muy bien."
+  },
+  {
+   "id": "p07",
+   "unit": "u4",
+   "t": "Το φαγητό ήταν πολύ νόστιμο.",
+   "en": "The food was really tasty.",
+   "tags": [
+    "g-past-be"
+   ],
+   "es": "La comida estuvo riquísima."
+  },
+  {
+   "id": "p08",
+   "unit": "u4",
+   "t": "Ήμασταν κουρασμένοι.",
+   "en": "We were tired.",
+   "tags": [
+    "g-past-be"
+   ],
+   "es": "Estábamos cansados.",
+   "alt": [
+    "Ήμαστε κουρασμένοι."
+   ]
+  },
+  {
+   "id": "p09",
+   "unit": "u4",
+   "t": "Ο μικρός δεν κοιμήθηκε καλά.",
+   "en": "The little one didn't sleep well.",
+   "tags": [
+    "g-middle",
+    "g-negation"
+   ],
+   "es": "El nene no durmió bien.",
+   "note": "-μαι verbs take -θηκα in the past: κοιμάμαι → κοιμήθηκα."
+  },
+  {
+   "id": "p10",
+   "unit": "u4",
+   "t": "Είδαμε τους φίλους μας.",
+   "en": "We saw our friends.",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "Vimos a nuestros amigos."
+  },
+  {
+   "id": "p11",
+   "unit": "u4",
+   "t": "Πότε ήρθατε;",
+   "en": "When did you get here?",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "¿Cuándo llegaron?",
+   "lit": "when did-you-come"
+  },
+  {
+   "id": "p12",
+   "unit": "u4",
+   "t": "Ήρθαμε το Σάββατο.",
+   "en": "We came on Saturday.",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "Llegamos el sábado.",
+   "variant": {
+    "t": "Ήρταμεν το Σάββατο.",
+    "note": "Cypriot: ήρτα = ήρθα, and the final -ν stays."
+   }
+  },
+  {
+   "id": "p13",
+   "unit": "u4",
+   "t": "Φέραμε γλυκά.",
+   "en": "We brought some sweets.",
+   "tags": [
+    "g-aorist-irr"
+   ],
+   "es": "Trajimos unos dulces."
+  },
+  {
+   "id": "p14",
+   "unit": "u4",
+   "t": "Δεν κατάλαβα.",
+   "en": "I didn't understand (what you just said).",
+   "tags": [
+    "g-aorist",
+    "g-negation"
+   ],
+   "es": "No entendí.",
+   "note": "For something just said, use the past, as in Spanish no entendí. Δεν καταλαβαίνω is ‘I don't understand’ in general."
+  },
+  {
+   "id": "p15",
+   "unit": "u4",
+   "t": "Περάσαμε πολύ ωραία.",
+   "en": "We had a lovely time.",
+   "tags": [
+    "g-aorist"
+   ],
+   "es": "La pasamos muy bien.",
+   "lit": "we-passed very nicely",
+   "note": "Say it as you leave. περνάω = pasar, as in pasarla bien."
+  },
+  {
+   "id": "p16",
+   "unit": "u4",
+   "t": "Τα λέμε!",
+   "en": "Speak soon! / See you!",
+   "tags": [],
+   "es": "¡Nos vemos!",
+   "lit": "them we-say"
   }
  ],
  "drills": [
@@ -1371,6 +1761,116 @@
      "why": "την is ‘her’ (= la)."
     }
    ]
+  },
+  {
+   "id": "d13",
+   "unit": "u4",
+   "tag": "g-aorist",
+   "prompt": "Χθες ___ πολύ.",
+   "hint": "‘Yesterday I worked a lot.’",
+   "options": [
+    {
+     "t": "δούλεψα",
+     "why": "Past, ‘I’: ending -α, stress moved back, -εύ- became -ψ-.",
+     "ok": true
+    },
+    {
+     "t": "δουλεύω",
+     "why": "Present: I work. Χθες needs the past."
+    },
+    {
+     "t": "δούλεψε",
+     "why": "Past, but he or she (-ε). ‘I’ ends in -α."
+    }
+   ]
+  },
+  {
+   "id": "d14",
+   "unit": "u4",
+   "tag": "g-aorist-irr",
+   "prompt": "Το Σάββατο ___ στο πάρκο.",
+   "hint": "‘On Saturday we went to the park.’",
+   "options": [
+    {
+     "t": "πήγαμε",
+     "why": "πάω has its own past: πήγα, πήγαμε (like ir → fuimos).",
+     "ok": true
+    },
+    {
+     "t": "πάμε",
+     "why": "Present: we go, or let's go. Like vamos rather than fuimos."
+    },
+    {
+     "t": "πήγα",
+     "why": "I went. ‘We’ ends in -αμε."
+    }
+   ]
+  },
+  {
+   "id": "d15",
+   "unit": "u4",
+   "tag": "g-past-be",
+   "prompt": "Το φαγητό ___ πολύ νόστιμο.",
+   "hint": "‘The food was really tasty.’",
+   "options": [
+    {
+     "t": "ήταν",
+     "why": "ήταν = it was. The same form also means ‘they were’.",
+     "ok": true
+    },
+    {
+     "t": "είναι",
+     "why": "Present: it is."
+    },
+    {
+     "t": "ήμουν",
+     "why": "ήμουν = I was."
+    }
+   ]
+  },
+  {
+   "id": "d16",
+   "unit": "u4",
+   "tag": "g-aorist-irr",
+   "prompt": "Θεία, θείε, τι ___ χθες;",
+   "hint": "Asking your aunt and uncle what they did yesterday.",
+   "options": [
+    {
+     "t": "κάνατε",
+     "why": "εσείς (you, plural) in the past: -ατε. No έ-, because the stress is already three syllables back.",
+     "ok": true
+    },
+    {
+     "t": "έκανες",
+     "why": "εσύ: one person only."
+    },
+    {
+     "t": "κάνετε",
+     "why": "Present: ‘what are you doing?’ or ‘how are you?’."
+    }
+   ]
+  },
+  {
+   "id": "d17",
+   "unit": "u4",
+   "tag": "g-aorist-irr",
+   "prompt": "___ πολύ καλά!",
+   "hint": "‘I ate really well!’",
+   "options": [
+    {
+     "t": "Έφαγα",
+     "why": "τρώω has its own past: έφαγα (like comer → comí, but irregular).",
+     "ok": true
+    },
+    {
+     "t": "Τρώω",
+     "why": "Present: I eat."
+    },
+    {
+     "t": "Φάγαμε",
+     "why": "We ate. ‘I’ ends in -α."
+    }
+   ]
   }
  ],
  "dialogues": [
@@ -1572,6 +2072,79 @@
      ],
      "answer": 0,
      "why": "Πόσων μηνών = of how many months."
+    }
+   ]
+  },
+  {
+   "id": "dl4",
+   "unit": "u4",
+   "title": "The Monday phone call",
+   "lines": [
+    {
+     "who": "Γιαγιά",
+     "t": "Γεια σου, αγάπη μου! Τι κάνατε το Σαββατοκύριακο;",
+     "en": "Hello, my love! What did you do at the weekend?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πήγαμε στο πάρκο με τον {child}.",
+     "en": "We went to the park with {CHILD}."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Ωραία! Κοιμήθηκε καλά το μωρό;",
+     "en": "Lovely! Did the baby sleep well?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Όχι πολύ. Ήμασταν κουρασμένοι!",
+     "en": "Not much. We were tired!"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Και φάγατε καλά;",
+     "en": "And did you eat well?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι! Το φαγητό ήταν πολύ νόστιμο.",
+     "en": "Yes! The food was really tasty."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Μπράβο. Σας περιμένω την Κυριακή!",
+     "en": "Good. I'll expect you on Sunday!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστούμε, γιαγιά! Τα λέμε.",
+     "en": "Thanks, yiayia! Speak soon."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why does yiayia ask Τι κάνατε rather than Τι έκανες?",
+     "options": [
+      "She's asking about both of you (εσείς)",
+      "It's the present tense",
+      "She only uses it with strangers"
+     ],
+     "answer": 0,
+     "why": "-ατε is εσείς: you, plural. She wants to know what you both did."
+    },
+    {
+     "q": "What does Σας περιμένω την Κυριακή mean?",
+     "options": [
+      "I'll expect you on Sunday",
+      "I waited for you on Sunday",
+      "Call me on Sunday"
+     ],
+     "answer": 0,
+     "why": "περιμένω is present. Greek uses the present for arrangements, like Spanish ‘los espero el domingo’."
     }
    ]
   }
