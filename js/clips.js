@@ -14,12 +14,15 @@ async function tx(mode, fn) {
   const db = await Promise.race([open(), new Promise((_, rej) => setTimeout(() => rej(new Error('Storage did not respond.')), 5000))]);
   return new Promise((res, rej) => {
     const t = db.transaction(STORE, mode), st = t.objectStore(STORE);
+    if (mode === 'readwrite') rev++;
     let out; const r = fn(st); if (r) r.onsuccess = () => { out = r.result; };
     t.oncomplete = () => { db.close(); res(out); };
     t.onerror = t.onabort = () => { db.close(); rej(t.error); };
   });
 }
 const key = (course, text) => `${course}|${text.trim()}`;
+let rev = 0;                 // bumps on every change to recordings
+export const revision = () => rev;
 
 export async function all(course) {
   try {
@@ -61,4 +64,17 @@ export async function importPack(text) {
     await tx('readwrite', st => st.put({ key: key(d.course, c.text), course: d.course, text: c.text.trim(), type: c.type, buf, at: Date.now() }));
   }
   return { course: d.course, n: d.clips.length };
+}
+
+// ---- full-backup helpers (all courses) ----
+export async function dumpAll() {
+  try {
+    const rows = (await tx('readonly', st => st.getAll())) || [];
+    return rows.map(r => ({ course: r.course, text: r.text, type: r.type, data: b64(r.buf) }));
+  } catch { return []; }
+}
+export async function putEncoded(v) {
+  if (typeof v?.text !== 'string' || typeof v.data !== 'string' || typeof v.course !== 'string' || !/^audio\//.test(v.type || '')) return false;
+  await tx('readwrite', st => st.put({ key: key(v.course, v.text), course: v.course, text: v.text.trim(), type: v.type, buf: unb64(v.data), at: Date.now() }));
+  return true;
 }

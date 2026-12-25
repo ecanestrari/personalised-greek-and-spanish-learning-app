@@ -1,7 +1,10 @@
 import * as store from './store.js';
 import * as audio from './audio.js';
 import * as clips from './clips.js';
+import * as diag from './diag.js';
+import * as backup from './backup.js';
 import { personalise } from './personalise.js';
+import { backlogInfo } from './course.js';
 import { indexCourse, buildSession, recordAnswer, unitProgress, currentUnit, weakTags, skipReading, skillsFor, rng } from './course.js';
 import { checkTyped, clean, stripAccents } from './text.js';
 import { strength, isDue } from './srs.js';
@@ -23,6 +26,7 @@ const P = () => store.profile();
 
 // ---------- boot ----------
 async function boot() {
+  diag.install();
   store.load();
   store.requestPersistence();
   await audio.init('.');
@@ -31,7 +35,7 @@ async function boot() {
   await loadCourse(p.course);
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').catch(err => diag.log('error', 'offline cache: ' + err.message));
   }
 }
 
@@ -71,6 +75,9 @@ function render() {
 let lastWhere = '';
 
 function afterRender() {
+  if (ui.screen === 'home' && (ui.tab === 'me' || (P() && store.backupDue()))) prepareFiles();
+  const ps = document.getElementById('persist');
+  if (ps) (navigator.storage?.persisted?.() || Promise.resolve(undefined)).then(v => { ps.textContent = v === true ? 'storage protected from automatic clearing' : v === false ? 'storage not protected (add to home screen and use the app regularly)' : 'storage status unknown'; }).catch(() => {});
   const auto = $app.querySelector('[data-autoplay]');
   if (auto && S?.mode === 'audio' && ui.screen === 'session' && S.autoplayed !== S.i) {
     S.autoplayed = S.i;
@@ -114,7 +121,8 @@ function viewOnboard() {
       </details>
       <button class="primary" type="submit">Start</button>
     </form>
-    <button class="link center" data-act="import">Restore progress from a backup</button>
+    <label class="secondary filebtn center-btn">Restore from a backup file<input type="file" accept=".json,application/json" data-file="backup" hidden></label>
+    <button class="link center" data-act="import">or paste a backup copied from the old preview</button>
     ${st.profiles.length ? `<button class="link" data-act="cancel-onboard">Back to ${esc(P()?.name || 'app')}</button>` : ''}
     ${!store.storageWorks() ? `<p class="warn">This browser is not letting the app save progress. Add it to your home screen to keep your progress.</p>` : ''}
   </main>`;
@@ -125,7 +133,8 @@ function greeting() { const h = new Date().getHours(), g = course.greetings; ret
 
 function viewHome(p) {
   const now = Date.now();
-  const due = Object.entries(p.cards).filter(([k, c]) => !k.startsWith('drill:') && isDue(c, now)).length;
+  const bl = backlogInfo(course, p, ui.len || 15, now);
+  const due = bl.due;
   const unit = currentUnit(course, p);
   const up = unitProgress(course, p, unit.id);
   const last7 = lastDays(p, 7);
@@ -138,7 +147,11 @@ function viewHome(p) {
     ${heroArt()}
     <h1>${greeting()}, ${esc(p.name)}</h1>
     <p>${due ? `${due} phrase${due === 1 ? '' : 's'} ready for review` : firstRun ? 'Your first session takes about 10 minutes' : 'Nothing due. Time for new material'}</p>
+    ${bl.paused ? `<p class="small">Catching up first: new phrases pause until fewer than ${bl.limit} reviews are waiting.</p>` : ''}
   </header>
+  ${!store.storageWorks() ? `<section class="card warnbox"><b>Progress isn't being saved</b><p class="small">This phone refused to store data. Save a backup file now (Me → Backup), and open the app from the home-screen icon rather than Safari.</p></section>` : ''}
+  ${store.backupDue() ? `<section class="card backup-due"><b>Time for a backup</b><p class="small">${store.lastBackup() ? `Last backup ${fmtDay(store.lastBackup())}.` : 'No backup yet.'} One tap saves all progress and recordings to Files or iCloud Drive.</p>
+    <button class="primary" data-act="backup-save">Save backup</button></section>` : ''}
   <section class="card start">
     <div class="seg" role="group" aria-label="Session length">
       ${[5, 15, 30].map(m => `<button data-act="len" data-len="${m}" class="${len === m ? 'on' : ''}">${m} min</button>`).join('')}
@@ -311,12 +324,22 @@ function viewMe(p) {
     <button class="secondary" data-act="add-profile">Add a learner</button>
   </section>
   <section class="card">
-    <h3>Backup and privacy</h3>
-    <p class="small">Your progress is stored only on this device. No account, no tracking, nothing is sent anywhere. iPhone can clear website data if storage runs very low, so copy a backup now and then.</p>
-    <div class="row"><button class="secondary" data-act="export">Copy backup</button><button class="secondary" data-act="import">Restore</button></div>
-    <button class="link danger" data-act="reset">Delete this learner's progress</button>
+    <h3>Backup</h3>
+    <p class="small">Progress lives only on this phone: no account, nothing sent anywhere. A backup file holds every learner on this phone and all recordings. Save it to Files or iCloud Drive; to move to a new phone, open the app there and restore it.</p>
+    <p class="small"><b>Last backup:</b> ${store.lastBackup() ? fmtDay(store.lastBackup()) : 'never'} · <span id="persist">checking storage…</span></p>
+    <button class="primary" data-act="backup-save">Save backup file</button>
+    <div class="row" style="margin-top:10px"><label class="secondary filebtn">Restore from file<input type="file" accept=".json,application/json" data-file="backup" hidden></label></div>
+    <button class="link" data-act="import">Paste an old text backup</button>
   </section>
-  <p class="small center muted">Kouventa 0.1</p>`;
+  <section class="card">
+    <h3>Diagnostics</h3>
+    <p class="small">If something misbehaves, copy this report and paste it to Claude. It contains no names, phrases or progress, only app events and error messages.</p>
+    <p class="small">${diag.count() ? `${diag.count()} problem${diag.count() === 1 ? '' : 's'} logged.` : 'No problems logged.'}</p>
+    <div class="row"><button class="secondary" data-act="diag-show">Show report</button><button class="secondary" data-act="diag-clear">Clear log</button></div>
+  </section>
+  <section class="card"><h3>Privacy</h3><p class="small">No account, no tracking, no analytics. The microphone is on only while you record. Recordings and progress never leave this phone unless you send a backup or recording file yourself.</p>
+    <button class="link danger" data-act="reset">Delete this learner's progress</button></section>
+  <p class="small center muted">Kouventa ${diag.VERSION}</p>`;
 }
 
 // ---------- session ----------
@@ -325,6 +348,7 @@ function startSession(opts = {}) {
   const mode = ui.mode || 'audio';
   let steps = opts.steps || buildSession(course, p, { minutes: ui.len || 15, mode });
   if (!steps.length) steps = [{ kind: 'empty' }];
+  diag.log('session', `start ${mode} ${ui.len || 15}min ${steps.length} steps${steps.info?.newPaused ? ' (new paused)' : ''}`);
   S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, retried: new Set(), state: {}, placement: !!opts.placement };
   ui.screen = 'session';
   render();
@@ -528,6 +552,38 @@ function viewSummary() {
   </div></section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
 }
 
+const fmtDay = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+// iOS only opens the share sheet straight from a tap, so files are prepared in advance:
+// by the time you tap "Save backup", the file is ready and the sheet opens at once.
+const prep = { backup: null, voice: null, key: '', building: '' };
+const dataKey = () => `${store.revision()}|${clips.revision()}|${course?.id}`;
+function prepareFiles() {
+  const k = dataKey();
+  if (prep.key === k || prep.building === k) return;
+  prep.building = k;
+  Promise.all([backup.makeFile(), course ? clips.exportPack(course.id) : null]).then(([b, v]) => {
+    if (dataKey() !== k) return;          // data changed while building: never keep a stale file
+    prep.backup = b; prep.voice = v; prep.key = k;
+  }).catch(err => diag.log('error', 'backup prepare: ' + err.message)).finally(() => { if (prep.building === k) prep.building = ''; });
+}
+async function saveBackupNow() {
+  if (prep.key !== dataKey() || !prep.backup) {
+    // Not ready (or out of date): build it now, then ask for one more tap so iOS allows the share sheet.
+    const k = dataKey();
+    const file = await backup.makeFile();
+    if (dataKey() === k) { prep.backup = file; prep.key = k; }
+    ui.modal = { kind: 'ready', title: 'Your backup is ready', text: 'Tap Save, then choose Save to Files (iCloud Drive is a good place).' };
+    renderKeep(); return;
+  }
+  const ok = await backup.save(prep.backup);
+  if (ok) {
+    store.markBackup(); diag.log('backup', 'saved');
+    ui.modal = { kind: 'info', title: 'Backup saved', text: 'Keep the file somewhere safe, such as iCloud Drive. To restore: Me → Restore from file, or the welcome screen on a new phone.' };
+    render();
+  }
+}
+
 // ---------- native voice ----------
 function accentWrong() { return course.accentWarning && audio.voiceKnown() && !audio.voiceMatches(); }
 function accentNote(text) {
@@ -579,6 +635,7 @@ function viewStudio() {
 }
 
 function micError(err) {
+  diag.log('mic', `${err?.name || 'Error'}: ${err?.message || err}`);
   const denied = /NotAllowed|Permission/i.test(err?.name + ' ' + err?.message);
   ui.modal = { kind: 'info', title: denied ? 'Microphone not allowed' : 'Recording didn\'t work',
     text: denied ? 'Allow the microphone for this app: iPhone Settings → Apps → Safari → Microphone, or remove and re-add the app to be asked again.'
@@ -588,6 +645,7 @@ function micError(err) {
 // Last line of defence: an unexpected error leaves the app usable, never frozen.
 function recover(err) {
   console.error(err);
+  diag.log('error', (err?.message || err) + ' ' + (err?.stack || '').split('\n')[1]?.trim());
   if (ui.studio) { ui.studio.rec = null; ui.studio.recording = false; }
   if (S?.state) S.state.recording = false;
   ui.modal = { kind: 'info', title: 'Something went wrong', text: (err?.message || 'Unexpected error') + '. You can carry on.' };
@@ -608,7 +666,14 @@ function modal(m) {
     inner = `<h2>Restore a backup</h2><p class="small">Paste the backup text you copied earlier.</p><textarea id="imp" rows="6"></textarea>
       <p class="warn small" id="imperr"></p><div class="row"><button class="secondary" data-act="close-modal">Cancel</button><button class="primary" data-act="import-go">Restore</button></div>`;
   } else if (m.kind === 'info') {
-    inner = `<h2>${esc(m.title)}</h2><p>${esc(m.text)}</p>${m.copy ? `<textarea readonly rows="5">${esc(m.copy)}</textarea>` : ''}<button class="primary" data-act="close-modal">OK</button>`;
+    inner = `<h2>${esc(m.title)}</h2><p>${esc(m.text)}</p>${m.copy ? `<textarea id="copytext" readonly rows="8">${esc(m.copy)}</textarea>
+      <button class="secondary" data-act="copy-text">Copy</button>` : ''}<button class="primary" data-act="close-modal">OK</button>`;
+  } else if (m.kind === 'ready') {
+    inner = `<h2>${esc(m.title)}</h2><p>${esc(m.text)}</p><div class="row"><button class="secondary" data-act="close-modal">Cancel</button><button class="primary" data-act="backup-save">Save</button></div>`;
+  } else if (m.kind === 'restore') {
+    inner = `<h2>Restore this backup?</h2><p class="small">Saved ${esc(fmtDay(Date.parse(m.b.exported)) || 'at an unknown date')}. ${m.b.voices.length} recording${m.b.voices.length === 1 ? '' : 's'}.</p>
+      <ul class="small">${m.desc.map(x => `<li><b>${esc(x.name)}</b> (${esc(COURSES[x.course]?.label || x.course)}), last practised ${esc(x.last)}${x.replaces ? `: <b>replaces</b> the copy on this phone (last practised ${esc(x.hereLast || 'never')})` : ': new on this phone'}</li>`).join('')}</ul>
+      <div class="row"><button class="secondary" data-act="close-modal">Cancel</button><button class="primary" data-act="restore-go">Restore</button></div>`;
   }
   return `<div class="modal-bg" data-act="close-modal-bg"><div class="modal" role="dialog" aria-modal="true">${inner}</div></div>`;
 }
@@ -711,6 +776,14 @@ $app.addEventListener('input', e => {
 $app.addEventListener('change', e => {
   const k = e.target.dataset.set;
   if (k) { P().settings[k] = e.target.checked; store.save(); }
+  if (e.target.dataset.file === 'backup' && e.target.files?.[0]) {
+    e.target.files[0].text().then(text => {
+      const b = backup.parse(text);
+      ui.modal = { kind: 'restore', b, desc: backup.describe(b) }; renderKeep();
+    }).catch(err => { ui.modal = { kind: 'info', title: 'Could not read that file', text: err.message }; renderKeep(); });
+    e.target.value = '';
+    return;
+  }
   if (e.target.dataset.file === 'voicepack' && e.target.files?.[0]) {
     e.target.files[0].text().then(clips.importPack).then(async r => {
       if (r.course !== course.id) { ui.modal = { kind: 'info', title: 'Different course', text: `These recordings are for the ${COURSES[r.course]?.label || r.course} course. Switch to a learner on that course and add them again.` }; render(); return; }
@@ -854,6 +927,29 @@ async function handle(act, t = {}) {
       render(); break;
     }
     case 'import': ui.modal = { kind: 'import' }; render(); break;
+    case 'backup-save': if (ui.modal?.kind === 'ready') ui.modal = null; await saveBackupNow(); break;
+    case 'restore-go': {
+      const b = ui.modal.b; ui.modal = null;
+      const r = await backup.restore(b);
+      diag.log('backup', `restored ${r.learners} learners, ${r.voices} recordings`);
+      await loadCourse(P().course);
+      ui.screen = 'home'; ui.tab = 'home';
+      ui.modal = { kind: 'info', title: 'Restored', text: `${r.learners} learner${r.learners === 1 ? '' : 's'} and ${r.voices} recording${r.voices === 1 ? '' : 's'} restored.` };
+      render(); break;
+    }
+    case 'diag-show': {
+      const st = store.load();
+      const v = await audio.voiceStatus().catch(() => ({ label: '?' }));
+      const text = await diag.report({ learners: st.profiles.length, courses: st.profiles.map(x => x.course).join(', '), voice: v.label, 'last backup': store.lastBackup() ? new Date(store.lastBackup()).toISOString() : 'never' });
+      ui.modal = { kind: 'info', title: 'Diagnostics report', text: 'Tap Copy, then paste it to Claude.', copy: text }; render(); break;
+    }
+    case 'diag-clear': diag.clear(); render(); break;
+    case 'copy-text': {
+      const ta = document.getElementById('copytext');
+      try { await navigator.clipboard.writeText(ta.value); t.textContent = 'Copied'; }
+      catch { ta.focus(); ta.select(); t.textContent = 'Select all and copy'; }
+      break;
+    }
     case 'import-go':
       try { store.importProfile(document.getElementById('imp').value); await loadCourse(P().course); ui.modal = null; ui.screen = 'home'; ui.tab = 'home'; render(); }
       catch (err) { document.getElementById('imperr').textContent = err.message || 'Could not read that backup.'; }
@@ -892,7 +988,7 @@ async function handle(act, t = {}) {
     case 'studio-next': ui.studio = { i: ui.studio.i + 1 }; render(); break;
     case 'studio-next-missing': { const list = studioTexts(); const n = list.findIndex((x, k) => k > ui.studio.i && !audio.hasRecording(x.t)); const m = n >= 0 ? n : list.findIndex(x => !audio.hasRecording(x.t)); if (m >= 0) ui.studio = { i: m }; render(); break; }
     case 'voice-share': {
-      const file = await clips.exportPack(course.id);
+      const file = prep.key === dataKey() && prep.voice ? prep.voice : await clips.exportPack(course.id);
       try {
         if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'Kouventa voices' }); break; }
       } catch (err) { if (err?.name === 'AbortError') break; }

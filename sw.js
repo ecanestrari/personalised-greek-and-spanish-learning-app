@@ -1,7 +1,7 @@
 // Offline cache: app shell and course content are cached on install; audio is cached as played.
-const VERSION = 'kouventa-0.3.1';
+const VERSION = 'kouventa-0.4.0';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/audio.js', 'js/course.js', 'js/srs.js',
-  'js/store.js', 'js/text.js', 'js/personalise.js', 'js/clips.js', 'content/el.json', 'content/es-AR.json', 'manifest.webmanifest', 'icon-180-v2.png', 'icon-192-v2.png', 'icon-512-v2.png', 'favicon-32-v2.png'];
+  'js/store.js', 'js/text.js', 'js/personalise.js', 'js/clips.js', 'js/diag.js', 'js/backup.js', 'content/el.json', 'content/es-AR.json', 'manifest.webmanifest', 'icon-180-v2.png', 'icon-192-v2.png', 'icon-512-v2.png', 'favicon-32-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

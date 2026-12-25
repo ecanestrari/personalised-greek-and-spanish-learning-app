@@ -121,3 +121,27 @@ test('Spanish: no placement, sessions start with sounds, typing tolerates missin
   assert.equal(checkTyped('¿Quieres más?', ['¿Querés más?'], { fuzzy: false }).verdict, 'wrong');   // tú form is not vos
   assert.equal(checkTyped('estoy lleno', ['No, gracias, estoy llena.']).verdict, 'wrong');
 });
+
+test('review backlog pauses, then slows, new material', () => {
+  const p = blank(); skipReading(course, p);
+  const now = Date.now();
+  const ids = course.items.filter(i => i.unit === 'u1').flatMap(i => [`${i.id}:rec`, `${i.id}:prod`]);
+  for (const id of ids.slice(0, 20)) p.cards[id] = { s: 2, d: 5, last: now - 9e8, due: now - 1e8, reps: 2, lapses: 0 };
+  for (const i of course.items.filter(i => i.unit === 'u1')) p.seen[i.id] = 1;
+  const s15 = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 7, now });
+  assert.equal(s15.info.backlog, 20);
+  assert.ok(s15.info.newSlowed && s15.filter(x => x.kind === 'intro').length <= 2);
+  const s5 = buildSession(course, p, { minutes: 5, mode: 'audio', seed: 7, now });
+  assert.ok(s5.info.newPaused);
+  assert.equal(s5.filter(x => x.kind === 'intro').length, 0);
+});
+
+test('backup files: both formats parse, junk is rejected', async () => {
+  const { parse } = await import('../js/backup.js');
+  const prof = { id: 'p1', name: 'A', course: 'el', cards: {}, seen: {}, log: [] };
+  assert.equal(parse(JSON.stringify({ kouventa: 1, profile: prof })).profiles[0].id, 'p1');
+  const v2 = parse(JSON.stringify({ kouventaBackup: 2, exported: '2026-12-25T00:00:00Z', profiles: [prof], voices: [{ course: 'el', text: 'x', type: 'audio/mp4', data: 'AA==' }] }));
+  assert.equal(v2.voices.length, 1);
+  assert.throws(() => parse('{"hello":1}'), /not a Kouventa backup/);
+  assert.throws(() => parse('not json'), /not a Kouventa backup/);
+});

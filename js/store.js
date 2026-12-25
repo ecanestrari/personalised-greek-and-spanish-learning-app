@@ -40,11 +40,17 @@ function migrate(p) {
   if ('spanish' in s) { s.compare ??= s.spanish; delete s.spanish; }
   if ('cypriot' in s) { s.variants ??= s.cypriot; delete s.cypriot; }
   s.compare ??= true; s.variants ??= true; s.rate ??= 1; s.gender ??= 'f';
+  p.cards ||= {}; p.seen ||= {}; p.tags ||= {}; p.missions ||= {}; p.log ||= [];
+  p.custom ||= []; p.gaps ||= []; p.checks ||= {}; p.familyChecks ||= [];
   return p;
 }
 
+let rev = 0;                 // bumps on every save: lets a prepared backup know it's stale
+export const revision = () => rev;
+
 export function save() {
   if (!mem) return;
+  rev++;
   try { localStorage.setItem(KEY, JSON.stringify(mem)); persistOK = true; }
   catch { persistOK = false; }
 }
@@ -62,7 +68,7 @@ export function profile() {
 
 export function addProfile(name, course) {
   const st = load();
-  const p = blankProfile(name, course);
+  const p = migrate(blankProfile(name, course));
   st.profiles.push(p);
   st.active = p.id;
   save();
@@ -88,6 +94,24 @@ export function logSession(p, ms, n, right) {
   else p.log.push({ day, ms, n, right });
   if (p.log.length > 400) p.log.splice(0, p.log.length - 400);
   save();
+}
+
+export function putProfile(p) {
+  const st = load();
+  migrate(p);
+  const i = st.profiles.findIndex(x => x.id === p.id);
+  if (i >= 0) st.profiles[i] = p; else st.profiles.push(p);
+  if (!st.active) st.active = p.id;
+  save();
+}
+
+// Backup bookkeeping (device-wide, not per learner)
+export function markBackup() { load().lastBackup = Date.now(); save(); }
+export const lastBackup = () => load().lastBackup || 0;
+export function backupDue(now = Date.now()) {
+  const st = load();
+  const practised = st.profiles.reduce((n, p) => n + (p.log?.length || 0), 0);
+  return practised >= 2 && now - (st.lastBackup || 0) > 14 * 86400000;
 }
 
 export function exportProfile(p) {

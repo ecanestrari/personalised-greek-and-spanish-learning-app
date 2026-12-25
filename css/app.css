@@ -228,3 +228,5 @@ u.right { color: var(--ok); text-decoration-thickness: 3px } u.wrong { color: va
 .studio .el.big { margin: 6px 0 8px }
 .studio .rec.wide, .studio .primary.wide { width: 100%; margin: 14px 0 }
 .filebtn { cursor: pointer }
+.backup-due { background: light-dark(#e8f1ff, #14284a) }
+.center-btn { margin: 14px auto 0; max-width: 420px }

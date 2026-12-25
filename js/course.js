@@ -91,12 +91,15 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   const steps = [];
   const used = new Set();
 
-  // 1. Due reviews, weakest first.
-  const due = Object.entries(p.cards)
-    .filter(([id, c]) => c.due <= now && !id.startsWith('drill:'))
+  // 1. Due reviews, weakest first. A large backlog pauses new material, so a few missed
+  //    days never snowball: you catch up first, then new phrases resume.
+  const dueAll = Object.entries(p.cards)
+    .filter(([id, c]) => c.due <= now && !id.startsWith('drill:') && course.byId[id.split(':')[0]])
     .map(([id, c]) => ({ id, r: retrievability(c, now) }))
-    .sort((a, b) => a.r - b.r)
-    .slice(0, Math.round(budget * 0.5));
+    .sort((a, b) => a.r - b.r);
+  const backlog = dueAll.length;
+  const pauseNew = backlog > budget, slowNew = backlog > budget * 0.5;
+  const due = dueAll.slice(0, Math.round(budget * (pauseNew ? 0.85 : 0.5)));
   const reviewSteps = [];
   for (const { id } of due) {
     const [itemId, skill] = id.split(':');
@@ -110,7 +113,8 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   const unit = currentUnit(course, p);
   const fresh = course.items.filter(i => i.unit === unit.id && !p.seen[i.id]);
   const room = budget - reviewSteps.length;
-  const newCount = Math.max(0, Math.min(fresh.length, minutes <= 5 ? 2 : Math.floor(room / 4), 6));
+  let newCount = Math.max(0, Math.min(fresh.length, minutes <= 5 ? 2 : Math.floor(room / 4), 6));
+  if (pauseNew) newCount = 0; else if (slowNew) newCount = Math.min(newCount, 2);
   const newItems = fresh.slice(0, newCount);
   const newSteps = [];
   const lessonsShown = new Set();
@@ -161,7 +165,16 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   if (allMet && unit.mission && !p.missions[unit.id]) steps.push({ kind: 'mission', unit: unit.id });
 
   // Trim to budget, never cutting an intro away from its exercise.
-  return trim(steps, budget + 6);
+  const out = trim(steps, budget + 6);
+  out.info = { backlog, newPaused: pauseNew, newSlowed: slowNew && !pauseNew };
+  return out;
+}
+
+/** How many reviews are waiting, and whether new material is paused, for the home screen. */
+export function backlogInfo(course, p, minutes = 15, now = Date.now()) {
+  const budget = minutes <= 5 ? 10 : minutes <= 15 ? 28 : 52;
+  const n = Object.entries(p.cards).filter(([id, c]) => c.due <= now && !id.startsWith('drill:') && course.byId[id.split(':')[0]]).length;
+  return { due: n, paused: n > budget, limit: budget };
 }
 
 function trim(steps, max) {
