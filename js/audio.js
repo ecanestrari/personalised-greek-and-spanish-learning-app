@@ -1,0 +1,157 @@
+// One audio manager for the whole app. Only one sound plays at a time, and every
+// play is cancellable, so a screen change can never leave audio stuck or doubled.
+//
+// Order of preference:
+//   1. A pre-generated recording listed in audio/index.json (neural voice or family recording)
+//   2. The device's own voice for the course language via speechSynthesis, guarded by a watchdog because
+//      iOS sometimes never fires `onend`.
+
+let index = {};          // text -> url
+let el = null;           // single reused <audio>
+let token = 0;           // increments on every play/stop; stale callbacks check it
+let listeners = new Set();
+let voice = null;
+let voicesReady = null;
+let voicesLoaded = false;
+
+export async function init(base = '.') {
+  try {
+    const r = await fetch(`${base}/audio/index.json`, { cache: 'no-cache' });
+    if (r.ok) {
+      const map = await r.json();
+      for (const [text, file] of Object.entries(map)) index[norm(text)] = `${base}/audio/${file}`;
+    }
+  } catch { /* no recordings yet: device voice only */ }
+}
+
+let lang = 'el-GR';
+export function setLang(l) {
+  if (l === lang && voicesReady) return;
+  lang = l; voice = null; voicesLoaded = false;
+  voicesReady = loadVoices();
+}
+
+function loadVoices() {
+  return new Promise(resolve => {
+    const ss = globalThis.speechSynthesis;
+    if (!ss) return resolve(null);
+    const pick = () => {
+      const base = lang.split('-')[0].toLowerCase();
+      const vs = ss.getVoices().filter(v => v.lang.replace('_', '-').toLowerCase().split('-')[0] === base);
+      // Prefer enhanced/premium voices where the user has downloaded them.
+      vs.sort((a, b) => score(b) - score(a));
+      voice = vs[0] || null;
+      return voice;
+    };
+    if (pick()) { voicesLoaded = true; return resolve(voice); }
+    const done = () => { pick(); voicesLoaded = true; resolve(voice); };
+    ss.addEventListener?.('voiceschanged', done, { once: true });
+    setTimeout(done, 1500);
+  });
+}
+const score = v => (v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase() ? 5 : 0) + (/premium/i.test(v.name) ? 3 : 0) + (/enhanced|βελτιωμ/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
+
+export const hasRecording = text => !!index[norm(text)];
+const norm = t => t.trim();
+
+export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+const emit = (playing, text) => listeners.forEach(f => { try { f(playing, text); } catch {} });
+
+export function stop() {
+  token++;
+  try { if (el) { el.pause(); el.removeAttribute('src'); el.load(); } } catch {}
+  try { globalThis.speechSynthesis?.cancel(); } catch {}
+  emit(false, null);
+}
+
+/** Play text. Resolves when finished, stopped or failed. Never rejects. */
+export async function play(text, { rate = 1 } = {}) {
+  stop();
+  const my = ++token;
+  emit(true, text);
+  const finish = ok => { if (my === token) emit(false, null); return ok; };
+
+  const url = index[norm(text)];
+  if (url) {
+    try {
+      el ||= new Audio();
+      el.preload = 'auto';
+      el.src = url;
+      el.playbackRate = rate;
+      el.preservesPitch = true;
+      await el.play();
+      await new Promise(res => {
+        const end = () => { el.onended = el.onerror = el.onpause = null; res(); };
+        el.onended = end; el.onerror = end; el.onpause = end;
+      });
+      return finish(true);
+    } catch { if (my !== token) return false; /* fall through to device voice */ }
+  }
+  return finish(await speak(text, rate, my));
+}
+
+async function speak(text, rate, my) {
+  const ss = globalThis.speechSynthesis;
+  if (!ss || !globalThis.SpeechSynthesisUtterance) return false;
+  // Stay synchronous when possible: iOS only allows speech started inside the tap itself.
+  if (!voicesLoaded) { await voicesReady; if (my !== token) return false; }
+  return new Promise(resolve => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    if (voice) u.voice = voice;
+    u.rate = 0.92 * rate;   // device voices run fast for learners
+    let settled = false;
+    const done = ok => { if (settled) return; settled = true; clearTimeout(dog); resolve(ok); };
+    u.onend = () => done(true);
+    u.onerror = () => done(false);
+    // Watchdog: iOS can drop onend. Estimate a generous duration and move on.
+    const dog = setTimeout(() => { try { ss.cancel(); } catch {} done(true); }, 2500 + text.length * 110 / rate);
+    try { ss.cancel(); ss.resume?.(); ss.speak(u); } catch { done(false); }
+  });
+}
+
+export async function voiceStatus() {
+  if (Object.keys(index).length) return { kind: 'recordings', label: 'Natural recordings' };
+  await voicesReady;
+  if (voice) return { kind: 'device', label: `Device voice: ${voice.name}` };
+  if (globalThis.speechSynthesis) return { kind: 'none', label: 'No voice for this language found on this device' };
+  return { kind: 'none', label: 'Audio not available here' };
+}
+
+// ---- Recording for shadowing (microphone only while recording) ----
+
+export const canRecord = () =>
+  !!(navigator.mediaDevices?.getUserMedia && globalThis.MediaRecorder) && window.top === window.self;
+
+export async function record(maxMs = 8000) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const type = ['audio/mp4', 'audio/webm', ''].find(t => !t || MediaRecorder.isTypeSupported?.(t));
+  const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+  const chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  const stopped = new Promise(res => (rec.onstop = res));
+  rec.start();
+  const timer = setTimeout(() => rec.state !== 'inactive' && rec.stop(), maxMs);
+  return {
+    stop: async () => {
+      clearTimeout(timer);
+      if (rec.state !== 'inactive') rec.stop();
+      await stopped;
+      stream.getTracks().forEach(t => t.stop());   // release the microphone immediately
+      return URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }));
+    }
+  };
+}
+
+export async function playUrl(url) {
+  stop();
+  const my = ++token;
+  emit(true, url);
+  try {
+    el ||= new Audio();
+    el.src = url; el.playbackRate = 1;
+    await el.play();
+    await new Promise(res => { el.onended = el.onerror = el.onpause = () => res(); });
+  } catch {}
+  if (my === token) emit(false, null);
+}

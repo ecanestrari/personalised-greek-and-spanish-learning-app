@@ -1,0 +1,1443 @@
+{
+ "id": "es-AR",
+ "title": "Argentinian Spanish for the family",
+ "lang": "es-AR",
+ "speech": "es-AR",
+ "langName": "Spanish",
+ "nativeName": "Castellano",
+ "placement": null,
+ "soundsLesson": "s-sounds",
+ "askGender": true,
+ "fuzzy": false,
+ "compare": {
+  "item": null,
+  "lesson": "english",
+  "lessonLabel": "Compared with English",
+  "settingLabel": "Show comparisons with English"
+ },
+ "variants": {
+  "label": "Other forms you’ll see",
+  "setting": "Show non-Argentinian forms (tú, Spain, Mexico)",
+  "short": "Elsewhere",
+  "verify": null
+ },
+ "typeHint": "Type in Spanish",
+ "typeNote": "Accents (á, é) are optional; you'll be shown where they go.",
+ "greetings": [
+  "Buen día",
+  "Buenas tardes",
+  "Buenas noches"
+ ],
+ "praise": "¡Bárbaro!",
+ "voiceTip": "Settings → Accessibility → Spoken Content → Voices → Spanish → pick a Spanish (Argentina) voice if your iPhone offers one, otherwise a Spanish (Mexico) voice.",
+ "defaults": {
+  "child": "Mateo",
+  "childEn": "Mateo"
+ },
+ "loading": "Cargando…",
+ "units": [
+  {
+   "id": "s0",
+   "title": "Sounding Argentinian",
+   "subtitle": "The sh sound, the soft s and stress",
+   "objectives": [
+    "Pronounce ll and y the Buenos Aires way (sh)",
+    "Know that z and c (before e, i) sound like s",
+    "Put the stress on the right syllable using the accent marks"
+   ],
+   "grammar": [
+    "s-sounds"
+   ],
+   "mission": "Ask your partner to say calle, pollo and yo, then say them back. Ask for a score out of ten."
+  },
+  {
+   "id": "s1",
+   "title": "Meeting the family",
+   "subtitle": "Greetings, vos, introducing yourself",
+   "objectives": [
+    "Greet the family and ask how they are, using vos",
+    "Say who you are, where you live and that you speak a little Spanish",
+    "Ask people to repeat or slow down"
+   ],
+   "grammar": [
+    "s-voseo",
+    "s-ser-estar",
+    "s-usted"
+   ],
+   "mission": "On the next video call with the Argentinian family, open with “¡Hola! ¿Cómo andás?” and introduce yourself."
+  },
+  {
+   "id": "s2",
+   "title": "The asado",
+   "subtitle": "Food, compliments, more and enough",
+   "objectives": [
+    "Compliment the food and the asador",
+    "Accept or decline more food",
+    "Say what you like and don't like"
+   ],
+   "grammar": [
+    "s-gustar",
+    "s-gender"
+   ],
+   "mission": "At the next family meal, say “¡Qué rico!”, ask for something with “¿Me pasás…?”, and turn down seconds with “No, gracias, estoy llena”."
+  },
+  {
+   "id": "s3",
+   "title": "Talking about the baby",
+   "subtitle": "Family, age, how the baby is",
+   "objectives": [
+    "Introduce the baby and say their age",
+    "Say how the baby is (sleeping, hungry, tired)",
+    "Offer someone a hold"
+   ],
+   "grammar": [
+    "s-tener",
+    "s-estar-ando",
+    "s-pronouns"
+   ],
+   "mission": "Tell someone in the family, in Spanish, how the baby slept last night and what they're doing now."
+  }
+ ],
+ "grammar": [
+  {
+   "id": "s-sounds",
+   "unit": "s0",
+   "title": "How Buenos Aires sounds",
+   "summary": "Spanish spelling is very regular. Argentina adds a few signature sounds you'll hear in every sentence.",
+   "body": [
+    {
+     "table": [
+      [
+       "Written",
+       "In Argentina",
+       "Example"
+      ],
+      [
+       "ll, y",
+       "sh (as in ‘shoe’)",
+       "calle (KA-she), yo (sho)"
+      ],
+      [
+       "z, and c before e or i",
+       "s (never ‘th’)",
+       "cerveza (ser-VE-sa)"
+      ],
+      [
+       "j, and g before e or i",
+       "a throaty h",
+       "jugo (HU-go)"
+      ],
+      [
+       "h",
+       "silent",
+       "hola (O-la)"
+      ],
+      [
+       "rr, r at the start",
+       "rolled r",
+       "perro, rico"
+      ],
+      [
+       "s before a consonant",
+       "often softened to an h, or dropped",
+       "mismo (MIH-mo)"
+      ]
+     ]
+    },
+    {
+     "p": "Vowels are short and pure: a, e, i, o, u never glide the way English vowels do. ‘No’ is just ‘no’, not ‘noh-oo’."
+    },
+    {
+     "p": "Stress: words ending in a vowel, n or s stress the second-to-last syllable (casa, comen). Others stress the last (comer, ciudad). An accent mark overrides the rule: café, teléfono, and every vos verb form: tenés, querés, sos."
+    }
+   ],
+   "english": [
+    "The sh sound for ll and y is the single most Argentinian thing about the accent. In Spain or Mexico, yo sounds like ‘yo’; in Buenos Aires it sounds like ‘sho’.",
+    "Spanish rhythm is syllable-timed: each syllable gets roughly equal time. English squashes unstressed syllables. Give every syllable its full vowel."
+   ]
+  },
+  {
+   "id": "s-voseo",
+   "unit": "s1",
+   "title": "Vos: the Argentinian ‘you’",
+   "summary": "Argentinians use vos instead of tú. The verb forms are easy: stress the last syllable.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "vos (Argentina)",
+       "tú (elsewhere)"
+      ],
+      [
+       "you are",
+       "vos sos",
+       "tú eres"
+      ],
+      [
+       "you have",
+       "vos tenés",
+       "tú tienes"
+      ],
+      [
+       "you want",
+       "vos querés",
+       "tú quieres"
+      ],
+      [
+       "you speak",
+       "vos hablás",
+       "tú hablas"
+      ],
+      [
+       "you live",
+       "vos vivís",
+       "tú vives"
+      ],
+      [
+       "come! / tell me!",
+       "¡vení! / ¡decime!",
+       "¡ven! / ¡dime!"
+      ]
+     ]
+    },
+    {
+     "p": "Recipe for the present tense: take the infinitive, drop the -r, add -s, and stress the last vowel. hablar → hablás, querer → querés, vivir → vivís. The only common exception: ser → sos."
+    },
+    {
+     "p": "The object pronoun stays te: Te quiero. ¿Te gusta? And ‘with you’ is con vos."
+    }
+   ],
+   "english": [
+    "English lost its familiar ‘thou’ centuries ago, so this has no English equivalent. Think of vos as the default ‘you’ for family and friends.",
+    "Textbooks teach tú. If you've learned tú forms before, you'll be understood, but you'll sound foreign in Argentina."
+   ]
+  },
+  {
+   "id": "s-ser-estar",
+   "unit": "s1",
+   "title": "Two verbs for ‘to be’",
+   "summary": "Ser is for what something is (identity, origin, characteristics). Estar is for how or where it is right now.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "ser",
+       "estar"
+      ],
+      [
+       "yo",
+       "soy",
+       "estoy"
+      ],
+      [
+       "vos",
+       "sos",
+       "estás"
+      ],
+      [
+       "él / ella / usted",
+       "es",
+       "está"
+      ],
+      [
+       "nosotros",
+       "somos",
+       "estamos"
+      ],
+      [
+       "ustedes / ellos",
+       "son",
+       "están"
+      ]
+     ]
+    },
+    {
+     "p": "Soy de Londres (origin: ser). Estoy bien (state: estar). Estoy en casa (location: estar). Es muy rico (it's a tasty dish: ser) vs está muy rico (it tastes great right now: estar). Both are fine for food compliments."
+    }
+   ],
+   "english": [
+    "English uses ‘be’ for both. A useful test: if you could say ‘is feeling’ or ‘is located’, it's probably estar."
+   ]
+  },
+  {
+   "id": "s-usted",
+   "unit": "s1",
+   "title": "Usted and ustedes",
+   "summary": "Usted is the formal ‘you’. Ustedes is the plural ‘you’ for everyone, formal or not.",
+   "body": [
+    {
+     "p": "In Argentina vos is used very widely, including with most in-laws. Usted is for strangers, officials and some older people. If an older relative uses usted with you, mirror it; otherwise vos is normal."
+    },
+    {
+     "p": "For ‘you all’ Argentina always uses ustedes (never the Spanish vosotros): ¿Cómo están ustedes? Verbs take the ‘they’ form: ustedes quieren, ustedes son."
+    }
+   ],
+   "english": [
+    "Ustedes is like ‘you guys’ or ‘you lot’, but neutral and used in every situation."
+   ]
+  },
+  {
+   "id": "s-gustar",
+   "unit": "s2",
+   "title": "Me gusta: ‘it pleases me’",
+   "summary": "Spanish turns ‘I like it’ around: the thing liked is the subject, and the person is me / te / le.",
+   "body": [
+    {
+     "table": [
+      [
+       "English",
+       "Spanish",
+       "Literally"
+      ],
+      [
+       "I like the meat.",
+       "Me gusta la carne.",
+       "To-me pleases the meat."
+      ],
+      [
+       "I like the empanadas.",
+       "Me gustan las empanadas.",
+       "To-me please the empanadas."
+      ],
+      [
+       "Do you like it?",
+       "¿Te gusta?",
+       "To-you pleases?"
+      ],
+      [
+       "I love chimichurri.",
+       "Me encanta el chimichurri.",
+       "To-me enchants the chimichurri."
+      ]
+     ]
+    },
+    {
+     "p": "The verb agrees with the thing liked: gusta for one thing, gustan for several. The pronouns are me, te, le, nos, les."
+    }
+   ],
+   "english": [
+    "English ‘it appeals to me’ works the same way and is a handy way to remember it."
+   ]
+  },
+  {
+   "id": "s-gender",
+   "unit": "s2",
+   "title": "Gender and agreement",
+   "summary": "Every noun is masculine or feminine; articles and adjectives match it.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "Masculine",
+       "Feminine"
+      ],
+      [
+       "the",
+       "el asado",
+       "la carne"
+      ],
+      [
+       "a",
+       "un vino",
+       "una empanada"
+      ],
+      [
+       "delicious",
+       "riquísimo",
+       "riquísima"
+      ],
+      [
+       "Plural",
+       "los chorizos ricos",
+       "las empanadas ricas"
+      ]
+     ]
+    },
+    {
+     "p": "Adjectives about yourself match your own gender: estoy llena / estoy lleno (I'm full), estoy cansada / cansado (I'm tired), encantada / encantado (pleased to meet you)."
+    },
+    {
+     "p": "Most nouns ending in -o are masculine and in -a feminine, with exceptions to learn as you go: el día, la mano, el problema."
+    }
+   ],
+   "english": [
+    "English only marks gender on he/she. In Spanish, adjectives change too, so describing yourself depends on your own gender."
+   ]
+  },
+  {
+   "id": "s-tener",
+   "unit": "s3",
+   "title": "Tener: ‘to have’ where English says ‘to be’",
+   "summary": "Spanish ‘has’ hunger, age and sleepiness: tiene hambre (he's hungry), tiene seis meses (he's six months old).",
+   "body": [
+    {
+     "table": [
+      [
+       "English",
+       "Spanish"
+      ],
+      [
+       "He's hungry.",
+       "Tiene hambre."
+      ],
+      [
+       "He's sleepy.",
+       "Tiene sueño."
+      ],
+      [
+       "He's cold.",
+       "Tiene frío."
+      ],
+      [
+       "He's six months old.",
+       "Tiene seis meses."
+      ],
+      [
+       "Are you hungry?",
+       "¿Tenés hambre?"
+      ]
+     ]
+    },
+    {
+     "p": "Tener: tengo, tenés, tiene, tenemos, tienen."
+    }
+   ],
+   "english": [
+    "‘I am hungry’ translated word for word (estoy hambre) is a classic learner mistake. Think ‘I have hunger’."
+   ]
+  },
+  {
+   "id": "s-estar-ando",
+   "unit": "s3",
+   "title": "Está durmiendo: what's happening now",
+   "summary": "Estar + -ando / -iendo describes what's going on right now, like English ‘-ing’.",
+   "body": [
+    {
+     "table": [
+      [
+       "Infinitive",
+       "-ing form",
+       "Example"
+      ],
+      [
+       "llorar",
+       "llorando",
+       "Está llorando. (He's crying.)"
+      ],
+      [
+       "comer",
+       "comiendo",
+       "Está comiendo. (He's eating.)"
+      ],
+      [
+       "dormir",
+       "durmiendo",
+       "Está durmiendo. (He's sleeping.)"
+      ]
+     ]
+    },
+    {
+     "p": "Use it less than English does. For habits and general truths, Spanish uses the simple present: Duerme mucho (he sleeps a lot)."
+    }
+   ],
+   "english": [
+    "Same idea as English ‘is -ing’, but only for things happening at this moment."
+   ]
+  },
+  {
+   "id": "s-pronouns",
+   "unit": "s3",
+   "title": "Lo, la, le: object pronouns",
+   "summary": "Short pronouns go before a conjugated verb, or are attached to the end of an infinitive.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "Before the verb",
+       "Attached to the infinitive"
+      ],
+      [
+       "him",
+       "¿Lo querés tener?",
+       "¿Querés tenerlo?"
+      ],
+      [
+       "her",
+       "La quiero ver.",
+       "Quiero verla."
+      ],
+      [
+       "to him / her",
+       "Le doy la mamadera.",
+       "Quiero darle la mamadera."
+      ]
+     ]
+    },
+    {
+     "p": "Both positions mean exactly the same. Argentinians use both all the time."
+    }
+   ],
+   "english": [
+    "English always puts the pronoun after the verb (‘I see him’); Spanish puts it before: lo veo."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "sr01",
+   "unit": "s0",
+   "kind": "read",
+   "t": "calle",
+   "tr": "KA-she",
+   "en": "street",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr02",
+   "unit": "s0",
+   "kind": "read",
+   "t": "yo",
+   "tr": "sho",
+   "en": "I",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr03",
+   "unit": "s0",
+   "kind": "read",
+   "t": "pollo",
+   "tr": "PO-sho",
+   "en": "chicken",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr04",
+   "unit": "s0",
+   "kind": "read",
+   "t": "cerveza",
+   "tr": "ser-VE-sa",
+   "en": "beer",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr05",
+   "unit": "s0",
+   "kind": "read",
+   "t": "hola",
+   "tr": "O-la",
+   "en": "hello",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr06",
+   "unit": "s0",
+   "kind": "read",
+   "t": "jugo",
+   "tr": "HU-go",
+   "en": "juice",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr07",
+   "unit": "s0",
+   "kind": "read",
+   "t": "mate",
+   "tr": "MA-te",
+   "en": "mate (the tea)",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr08",
+   "unit": "s0",
+   "kind": "read",
+   "t": "asado",
+   "tr": "a-SA-do",
+   "en": "barbecue",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr09",
+   "unit": "s0",
+   "kind": "read",
+   "t": "zapallo",
+   "tr": "sa-PA-sho",
+   "en": "squash (vegetable)",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr10",
+   "unit": "s0",
+   "kind": "read",
+   "t": "papá",
+   "tr": "pa-PA",
+   "en": "dad",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr11",
+   "unit": "s0",
+   "kind": "read",
+   "t": "gente",
+   "tr": "HEN-te",
+   "en": "people",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sr12",
+   "unit": "s0",
+   "kind": "read",
+   "t": "llueve",
+   "tr": "SHUE-ve",
+   "en": "it's raining",
+   "tags": [
+    "s-sounds"
+   ]
+  },
+  {
+   "id": "sa01",
+   "unit": "s1",
+   "t": "¡Hola! ¿Cómo andás?",
+   "en": "Hi! How are you doing?",
+   "lit": "how do-you(vos)-walk?",
+   "tags": [
+    "s-voseo"
+   ],
+   "note": "The everyday Argentinian greeting. Andar is ‘to walk’ or ‘to go about’.",
+   "variant": {
+    "t": "¿Cómo estás?",
+    "note": "Standard everywhere, including Argentina."
+   }
+  },
+  {
+   "id": "sa02",
+   "unit": "s1",
+   "t": "Bien, ¿y vos?",
+   "en": "Good, and you?",
+   "lit": "well, and you(vos)?",
+   "tags": [
+    "s-voseo"
+   ],
+   "variant": {
+    "t": "Bien, ¿y tú?",
+    "note": "Tú form, used outside Argentina."
+   }
+  },
+  {
+   "id": "sa03",
+   "unit": "s1",
+   "t": "Me llamo {me}.",
+   "en": "My name is {ME}.",
+   "lit": "myself I-call {ME}",
+   "tags": [
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "sa04",
+   "unit": "s1",
+   "t": "Encantada.",
+   "tm": "Encantado.",
+   "en": "Pleased to meet you.",
+   "lit": "enchanted",
+   "tags": [
+    "s-gender"
+   ],
+   "note": "It agrees with the speaker: a woman says encantada, a man encantado. Mucho gusto works for anyone."
+  },
+  {
+   "id": "sa05",
+   "unit": "s1",
+   "t": "Vivo en Londres.",
+   "en": "I live in London.",
+   "tags": [
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "sa06",
+   "unit": "s1",
+   "t": "Hablo un poco de castellano.",
+   "en": "I speak a little Spanish.",
+   "tags": [
+    "s-voseo"
+   ],
+   "note": "Argentinians often call Spanish castellano. Español is also fine."
+  },
+  {
+   "id": "sa07",
+   "unit": "s1",
+   "t": "No entiendo.",
+   "en": "I don't understand.",
+   "tags": []
+  },
+  {
+   "id": "sa08",
+   "unit": "s1",
+   "t": "¿Me lo repetís, por favor?",
+   "en": "Could you repeat that, please?",
+   "lit": "to-me it you(vos)-repeat, please?",
+   "tags": [
+    "s-voseo",
+    "s-pronouns"
+   ],
+   "variant": {
+    "t": "¿Me lo repites?",
+    "note": "Tú form."
+   }
+  },
+  {
+   "id": "sa09",
+   "unit": "s1",
+   "t": "Más despacio, por favor.",
+   "en": "Slower, please.",
+   "tags": [],
+   "note": "Argentinians speak fast. Use this freely."
+  },
+  {
+   "id": "sa10",
+   "unit": "s1",
+   "t": "¿Cómo se dice esto en castellano?",
+   "en": "How do you say this in Spanish?",
+   "tags": [],
+   "note": "Point and ask. Every visit becomes a lesson."
+  },
+  {
+   "id": "sa11",
+   "unit": "s1",
+   "t": "Estoy muy bien, gracias.",
+   "en": "I'm very well, thanks.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "sa12",
+   "unit": "s1",
+   "t": "¿Vos sos la hermana de {me}?",
+   "en": "Are you {ME}'s sister?",
+   "tags": [
+    "s-voseo",
+    "s-ser-estar"
+   ],
+   "note": "Sos is the vos form of ser. You'll hear it constantly.",
+   "variant": {
+    "t": "¿Tú eres…?",
+    "note": "Tú form."
+   }
+  },
+  {
+   "id": "sb01",
+   "unit": "s2",
+   "t": "¡Qué rico!",
+   "en": "How delicious!",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "sb02",
+   "unit": "s2",
+   "t": "Está buenísimo.",
+   "en": "It's really good.",
+   "lit": "it-is very-very-good",
+   "tags": [
+    "s-ser-estar"
+   ],
+   "note": "-ísimo intensifies: buenísimo, riquísimo, lindísimo."
+  },
+  {
+   "id": "sb03",
+   "unit": "s2",
+   "t": "¿Querés más?",
+   "en": "Do you want more?",
+   "tags": [
+    "s-voseo"
+   ],
+   "variant": {
+    "t": "¿Quieres más?",
+    "note": "Tú form."
+   }
+  },
+  {
+   "id": "sb04",
+   "unit": "s2",
+   "t": "Sí, un poquito, por favor.",
+   "en": "Yes, just a little, please.",
+   "tags": [],
+   "note": "-ito makes things small and friendly: un poquito, un ratito (a little while)."
+  },
+  {
+   "id": "sb05",
+   "unit": "s2",
+   "t": "No, gracias, estoy llena.",
+   "tm": "No, gracias, estoy lleno.",
+   "en": "No thanks, I'm full.",
+   "tags": [
+    "s-gender",
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "sb06",
+   "unit": "s2",
+   "t": "¿Me pasás el pan?",
+   "en": "Could you pass me the bread?",
+   "lit": "to-me you(vos)-pass the bread?",
+   "tags": [
+    "s-voseo",
+    "s-pronouns"
+   ],
+   "variant": {
+    "t": "¿Me pasas el pan?",
+    "note": "Tú form: same letters, stress on PA."
+   }
+  },
+  {
+   "id": "sb07",
+   "unit": "s2",
+   "t": "Me encanta el chimichurri.",
+   "en": "I love chimichurri.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "sb08",
+   "unit": "s2",
+   "t": "Me gustan mucho las empanadas.",
+   "en": "I really like empanadas.",
+   "tags": [
+    "s-gustar",
+    "s-gender"
+   ]
+  },
+  {
+   "id": "sb09",
+   "unit": "s2",
+   "t": "No me gusta el picante.",
+   "en": "I don't like spicy food.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "sb10",
+   "unit": "s2",
+   "t": "¿Tomás mate?",
+   "en": "Do you drink mate?",
+   "tags": [
+    "s-voseo"
+   ],
+   "note": "You'll be offered mate constantly. The shared gourd is passed back to the person serving; say gracias only when you don't want any more."
+  },
+  {
+   "id": "sb11",
+   "unit": "s2",
+   "t": "¡Un aplauso para el asador!",
+   "en": "A round of applause for the grill master!",
+   "tags": [
+    "s-gender"
+   ],
+   "note": "A real tradition: at an asado, everyone applauds the person who cooked the meat."
+  },
+  {
+   "id": "sb12",
+   "unit": "s2",
+   "t": "¡Salud!",
+   "en": "Cheers!",
+   "tags": []
+  },
+  {
+   "id": "sc01",
+   "unit": "s3",
+   "t": "Este es nuestro hijo.",
+   "en": "This is our son.",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "sc02",
+   "unit": "s3",
+   "t": "Se llama {child}.",
+   "en": "His name is {CHILD}.",
+   "lit": "himself he-calls {CHILD}",
+   "tags": [
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "sc03",
+   "unit": "s3",
+   "t": "Tiene seis meses.",
+   "en": "He's six months old.",
+   "lit": "he-has six months",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "sc04",
+   "unit": "s3",
+   "t": "Está durmiendo.",
+   "en": "He's sleeping.",
+   "tags": [
+    "s-estar-ando"
+   ]
+  },
+  {
+   "id": "sc05",
+   "unit": "s3",
+   "t": "Tiene hambre.",
+   "en": "He's hungry.",
+   "lit": "he-has hunger",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "sc06",
+   "unit": "s3",
+   "t": "Llora porque tiene sueño.",
+   "en": "He's crying because he's sleepy.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "sc07",
+   "unit": "s3",
+   "t": "¿Lo querés tener?",
+   "en": "Do you want to hold him?",
+   "lit": "him you(vos)-want to-have?",
+   "tags": [
+    "s-pronouns",
+    "s-voseo"
+   ],
+   "alt": [
+    "¿Querés tenerlo?"
+   ],
+   "note": "Tener here means to hold. Upa is what you say to a baby when you pick them up: ¡upa!"
+  },
+  {
+   "id": "sc08",
+   "unit": "s3",
+   "t": "Se parece a su papá.",
+   "en": "He looks like his dad.",
+   "tags": [
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "sc09",
+   "unit": "s3",
+   "t": "¡Qué bebé más lindo!",
+   "en": "What a lovely baby!",
+   "tags": [
+    "s-gender"
+   ],
+   "note": "Lindo is the Argentinian word for nice, lovely, cute: you'll hear it about everything."
+  },
+  {
+   "id": "sc10",
+   "unit": "s3",
+   "t": "Está comiendo mucho.",
+   "en": "He's eating a lot.",
+   "tags": [
+    "s-estar-ando"
+   ]
+  },
+  {
+   "id": "sc11",
+   "unit": "s3",
+   "t": "¿Tenés frío, mi amor?",
+   "en": "Are you cold, my love?",
+   "tags": [
+    "s-tener",
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "sc12",
+   "unit": "s3",
+   "t": "Ya viene la abuela.",
+   "en": "Grandma's coming.",
+   "lit": "already comes the grandma",
+   "tags": []
+  }
+ ],
+ "drills": [
+  {
+   "id": "sd01",
+   "unit": "s1",
+   "tag": "s-voseo",
+   "prompt": "¿Cómo and___?",
+   "hint": "‘How are you doing?’ to your sister-in-law.",
+   "options": [
+    {
+     "t": "ás",
+     "ok": true,
+     "why": "The vos form: drop the -r from andar, add -s, stress the end."
+    },
+    {
+     "t": "as",
+     "why": "The tú form, used outside Argentina. Understood, but it sounds foreign there."
+    },
+    {
+     "t": "a",
+     "why": "The él / ella / usted form: ‘How is he doing?’ or formal ‘How are you?’"
+    }
+   ]
+  },
+  {
+   "id": "sd02",
+   "unit": "s1",
+   "tag": "s-ser-estar",
+   "prompt": "___ muy bien, gracias.",
+   "hint": "‘I'm very well, thanks.’",
+   "options": [
+    {
+     "t": "Estoy",
+     "ok": true,
+     "why": "How you are right now is a state: estar."
+    },
+    {
+     "t": "Soy",
+     "why": "Ser is for identity: ‘soy muy bien’ sounds like ‘I am a very good person’ (and is ungrammatical)."
+    },
+    {
+     "t": "Tengo",
+     "why": "Tener is ‘have’: tengo hambre (I'm hungry), but not for ‘well’."
+    }
+   ]
+  },
+  {
+   "id": "sd03",
+   "unit": "s1",
+   "tag": "s-voseo",
+   "prompt": "¿Vos ___ la hermana de {me}?",
+   "hint": "‘Are you {ME}'s sister?’",
+   "options": [
+    {
+     "t": "sos",
+     "ok": true,
+     "why": "Sos is the vos form of ser, the one irregular vos verb."
+    },
+    {
+     "t": "eres",
+     "why": "The tú form. It doesn't go with vos."
+    },
+    {
+     "t": "estás",
+     "why": "Estar is for states and location, not identity."
+    }
+   ]
+  },
+  {
+   "id": "sd04",
+   "unit": "s1",
+   "tag": "s-ser-estar",
+   "prompt": "___ de Londres.",
+   "hint": "‘I'm from London.’",
+   "options": [
+    {
+     "t": "Soy",
+     "ok": true,
+     "why": "Origin is identity: ser."
+    },
+    {
+     "t": "Estoy",
+     "why": "Estar is for where you are now: Estoy en Londres (I'm in London)."
+    },
+    {
+     "t": "Vivo",
+     "why": "Vivo en Londres is ‘I live in London’, but ‘Vivo de Londres’ doesn't work."
+    }
+   ]
+  },
+  {
+   "id": "sd05",
+   "unit": "s2",
+   "tag": "s-gustar",
+   "prompt": "Me gust___ las empanadas.",
+   "hint": "‘I like empanadas.’",
+   "options": [
+    {
+     "t": "an",
+     "ok": true,
+     "why": "The verb agrees with the thing liked: empanadas is plural, so gustan."
+    },
+    {
+     "t": "a",
+     "why": "Gusta is for one thing: me gusta la empanada."
+    },
+    {
+     "t": "o",
+     "why": "Gusto is ‘I please’. The person liking is me, not the subject."
+    }
+   ]
+  },
+  {
+   "id": "sd06",
+   "unit": "s2",
+   "tag": "s-gustar",
+   "prompt": "___ gusta el chimichurri.",
+   "hint": "‘I like chimichurri.’",
+   "options": [
+    {
+     "t": "Me",
+     "ok": true,
+     "why": "‘To me’ chimichurri is pleasing."
+    },
+    {
+     "t": "Yo",
+     "why": "Yo is the subject ‘I’. With gustar the thing liked is the subject, and you are me."
+    },
+    {
+     "t": "Mi",
+     "why": "Mi means ‘my’ (mi casa). The pronoun is me."
+    }
+   ]
+  },
+  {
+   "id": "sd07",
+   "unit": "s2",
+   "tag": "s-gender",
+   "prompt": "No, gracias, estoy llen___.",
+   "hint": "A woman saying ‘I'm full’.",
+   "options": [
+    {
+     "t": "a",
+     "ok": true,
+     "why": "The adjective agrees with the speaker: a woman is llena."
+    },
+    {
+     "t": "o",
+     "why": "Lleno is what a man says."
+    },
+    {
+     "t": "os",
+     "why": "Plural: ‘we are full’ (estamos llenos)."
+    }
+   ]
+  },
+  {
+   "id": "sd08",
+   "unit": "s2",
+   "tag": "s-voseo",
+   "prompt": "¿Me pas___ el pan?",
+   "hint": "‘Could you pass me the bread?’ (vos)",
+   "options": [
+    {
+     "t": "ás",
+     "ok": true,
+     "why": "Vos form of pasar, stressed on the last syllable."
+    },
+    {
+     "t": "a",
+     "why": "Third person: ‘Does he pass me the bread?’ or formal usted."
+    },
+    {
+     "t": "o",
+     "why": "Paso is ‘I pass’."
+    }
+   ]
+  },
+  {
+   "id": "sd09",
+   "unit": "s3",
+   "tag": "s-tener",
+   "prompt": "El bebé ___ hambre.",
+   "hint": "‘The baby is hungry.’",
+   "options": [
+    {
+     "t": "tiene",
+     "ok": true,
+     "why": "Spanish ‘has’ hunger: tener hambre."
+    },
+    {
+     "t": "está",
+     "why": "‘Está hambre’ is a word-for-word copy of English. Hunger is something you have."
+    },
+    {
+     "t": "es",
+     "why": "Ser is for identity: ‘The baby is hunger’."
+    }
+   ]
+  },
+  {
+   "id": "sd10",
+   "unit": "s3",
+   "tag": "s-estar-ando",
+   "prompt": "Shh, está durm___.",
+   "hint": "‘Shh, he's sleeping.’",
+   "options": [
+    {
+     "t": "iendo",
+     "ok": true,
+     "why": "Dormir → durmiendo (the o becomes u in this form)."
+    },
+    {
+     "t": "e",
+     "why": "Duerme is ‘he sleeps’ (in general). For right now, use estar + durmiendo."
+    },
+    {
+     "t": "ido",
+     "why": "Dormido means ‘asleep’ (está dormido), a state, not the -ing form."
+    }
+   ]
+  },
+  {
+   "id": "sd11",
+   "unit": "s3",
+   "tag": "s-pronouns",
+   "prompt": "¿Querés tener___?",
+   "hint": "‘Do you want to hold him?’",
+   "options": [
+    {
+     "t": "lo",
+     "ok": true,
+     "why": "Lo (him) attaches to the end of the infinitive: tenerlo."
+    },
+    {
+     "t": "le",
+     "why": "Le is ‘to him’. Holding him is a direct object: lo."
+    },
+    {
+     "t": "la",
+     "why": "La is ‘her’."
+    }
+   ]
+  },
+  {
+   "id": "sd12",
+   "unit": "s3",
+   "tag": "s-tener",
+   "prompt": "Tiene seis ___.",
+   "hint": "‘He's six months old.’",
+   "options": [
+    {
+     "t": "meses",
+     "ok": true,
+     "why": "Age uses tener + number + time: tiene seis meses."
+    },
+    {
+     "t": "años",
+     "why": "Años means years: tiene seis años is ‘he's six years old’."
+    },
+    {
+     "t": "mes",
+     "why": "Mes is singular: un mes, dos meses."
+    }
+   ]
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "sdl1",
+   "unit": "s1",
+   "title": "The first video call",
+   "lines": [
+    {
+     "who": "Suegra",
+     "t": "¡Hola, querida! ¿Cómo andás?",
+     "en": "Hello, dear! How are you doing?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Hola! Bien, ¿y vos?",
+     "en": "Hi! Good, and you?"
+    },
+    {
+     "who": "Suegra",
+     "t": "Bien, bien. ¡Qué bien hablás castellano!",
+     "en": "Good, good. You speak Spanish so well!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Un poco. Más despacio, por favor.",
+     "en": "A little. Slower, please."
+    },
+    {
+     "who": "Suegra",
+     "t": "Perdón. ¿Cómo está el bebé?",
+     "en": "Sorry. How's the baby?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Está muy bien. Está durmiendo.",
+     "en": "He's very well. He's sleeping."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does the mother-in-law compliment?",
+     "options": [
+      "Your Spanish",
+      "Your cooking",
+      "The baby"
+     ],
+     "answer": 0,
+     "why": "¡Qué bien hablás castellano! = How well you speak Spanish!"
+    },
+    {
+     "q": "Why does she say hablás, not hablas?",
+     "options": [
+      "It's the vos form",
+      "It's the past tense",
+      "It's formal"
+     ],
+     "answer": 0,
+     "why": "Vos forms stress the last syllable: hablás, querés, tenés."
+    }
+   ]
+  },
+  {
+   "id": "sdl2",
+   "unit": "s2",
+   "title": "At the asado",
+   "lines": [
+    {
+     "who": "Suegro",
+     "t": "¿Querés un poco más de vacío?",
+     "en": "Do you want a bit more flank steak?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, un poquito, por favor. ¡Está buenísimo!",
+     "en": "Yes, just a little, please. It's really good!"
+    },
+    {
+     "who": "Suegro",
+     "t": "¿Y chorizo?",
+     "en": "And chorizo?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No, gracias, estoy llena.",
+     "en": "No thanks, I'm full."
+    },
+    {
+     "who": "Suegro",
+     "t": "¿Tomás mate después?",
+     "en": "Will you have mate afterwards?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Sí! Me encanta el mate.",
+     "en": "Yes! I love mate."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is she offered more of first?",
+     "options": [
+      "Vacío (flank steak)",
+      "Chorizo",
+      "Bread"
+     ],
+     "answer": 0,
+     "why": "Vacío is a classic asado cut, roughly flank."
+    },
+    {
+     "q": "Why does she say llena, not lleno?",
+     "options": [
+      "It agrees with her, a woman",
+      "It agrees with chorizo",
+      "It's the vos form"
+     ],
+     "answer": 0,
+     "why": "Adjectives about yourself match your gender."
+    }
+   ]
+  },
+  {
+   "id": "sdl3",
+   "unit": "s3",
+   "title": "Meeting the baby",
+   "lines": [
+    {
+     "who": "Abuela",
+     "t": "¡Ay, qué bebé más lindo! ¿Cómo se llama?",
+     "en": "Oh, what a lovely baby! What's his name?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Se llama {child}. Tiene seis meses.",
+     "en": "His name is {CHILD}. He's six months old."
+    },
+    {
+     "who": "Abuela",
+     "t": "¡Es divino! Se parece a su papá.",
+     "en": "He's gorgeous! He looks like his dad."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Lo querés tener?",
+     "en": "Do you want to hold him?"
+    },
+    {
+     "who": "Abuela",
+     "t": "¡Sí! Vení, mi amor. ¡Upa!",
+     "en": "Yes! Come here, my love. Up you come!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who does the baby look like, according to grandma?",
+     "options": [
+      "His dad",
+      "His mum",
+      "His grandma"
+     ],
+     "answer": 0,
+     "why": "Se parece a su papá."
+    },
+    {
+     "q": "What does vení mean?",
+     "options": [
+      "Come! (vos command)",
+      "I came",
+      "Sell!"
+     ],
+     "answer": 0,
+     "why": "Vos commands drop the -r and stress the end: venir → vení, decir → decí."
+    }
+   ]
+  }
+ ]
+}

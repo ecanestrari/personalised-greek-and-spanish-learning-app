@@ -1,0 +1,195 @@
+// Course model and the session builder. Pure functions: easy to test, no DOM.
+import { retrievability, review } from './srs.js';
+import { tiles as split } from './text.js';
+
+// Tiles are shown in lower case so the capital letter doesn't give away the first word.
+const tilesFor = (course, s) => split(s).map(w => course.proper?.has(w) ? w : w.toLocaleLowerCase(course.lang));
+
+export function indexCourse(c) {
+  const byId = Object.fromEntries(c.items.map(i => [i.id, i]));
+  const grammar = Object.fromEntries(c.grammar.map(g => [g.id, g]));
+  return { ...c, byId, grammarById: grammar };
+}
+
+const cardId = (item, skill) => `${item.id}:${skill}`;
+export const skillsFor = item => item.kind === 'read' ? ['read'] : ['rec', 'prod'];
+
+// --- Progress helpers ---
+export function unitProgress(course, p, unitId) {
+  const items = course.items.filter(i => i.unit === unitId);
+  const seen = items.filter(i => p.seen[i.id]).length;
+  const cards = items.flatMap(i => skillsFor(i).map(s => p.cards[cardId(i, s)])).filter(Boolean);
+  const solid = cards.filter(c => c.s >= 4).length;
+  const total = items.reduce((n, i) => n + skillsFor(i).length, 0);
+  return { seen, total: items.length, mastery: total ? solid / total : 0, introduced: seen === items.length };
+}
+
+export function currentUnit(course, p) {
+  return course.units.find(u => !unitProgress(course, p, u.id).introduced) || course.units[course.units.length - 1];
+}
+
+export function weakTags(p, n = 3) {
+  return Object.entries(p.tags)
+    .filter(([, t]) => t.n >= 3)
+    .map(([tag, t]) => [tag, (t.wrong + 1) / (t.n + 2)])
+    .filter(([, r]) => r > 0.25)
+    .sort((a, b) => b[1] - a[1]).slice(0, n).map(([t]) => t);
+}
+
+// --- Exercise generation ---
+const shuffle = (a, rnd) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pickN = (arr, n, rnd) => shuffle(arr, rnd).slice(0, n);
+
+function distractors(course, item, field, rnd, n = 3) {
+  const same = course.items.filter(i => i.id !== item.id && i.kind === item.kind && i[field] !== item[field]);
+  const near = same.filter(i => i.unit === item.unit);
+  const pool = near.length >= n ? near : same;
+  return pickN(pool, n, rnd).map(i => i[field]);
+}
+
+function makeExercise(course, item, skill, mode, p, rnd) {
+  const card = p.cards[cardId(item, skill)];
+  const base = { id: cardId(item, skill), item: item.id, skill, tags: item.tags || [] };
+  if (skill === 'read') {
+    return { ...base, type: 'read', prompt: item.t, answer: item.tr,
+      options: shuffle([item.tr, ...distractors(course, item, 'tr', rnd)], rnd) };
+  }
+  if (skill === 'rec') {
+    const listen = mode === 'audio' && rnd() < 0.5;
+    return { ...base, type: listen ? 'listen' : 'meaning', prompt: item.t, answer: item.en,
+      options: shuffle([item.en, ...distractors(course, item, 'en', rnd)], rnd) };
+  }
+  // production: tiles while fragile, typing once it is growing
+  if (!card || card.s < 3 || rnd() < 0.3) {
+    const t = tilesFor(course, item.t);
+    const extra = pickN(course.items.filter(i => i.id !== item.id && i.kind !== 'read').flatMap(i => tilesFor(course, i.t))
+      .filter(w => !t.includes(w)), Math.min(3, Math.max(2, t.length - 1)), rnd);
+    return { ...base, type: 'build', prompt: item.en, answer: item.t, tiles: shuffle([...t, ...extra], rnd) };
+  }
+  return { ...base, type: 'type', prompt: item.en, answer: item.t, accepted: [item.t, ...(item.alt || [])] };
+}
+
+function drillExercise(d, rnd) {
+  return { id: `drill:${d.id}`, type: 'drill', drill: d.id, tags: [d.tag], prompt: d.prompt, hint: d.hint,
+    options: shuffle(d.options, rnd) };
+}
+
+// Deterministic PRNG so tests are reproducible.
+export function rng(seed = Date.now()) {
+  let s = seed >>> 0;
+  return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+/**
+ * Build a session plan.
+ * minutes: 5 | 15 | 30   mode: 'audio' | 'silent'
+ * Returns an array of steps. Step kinds: lesson, intro, exercise, dialogue, mission, shadow.
+ */
+export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Date.now(), seed } = {}) {
+  const rnd = rng(seed ?? now);
+  const budget = minutes <= 5 ? 10 : minutes <= 15 ? 28 : 52;   // ~30 s per step
+  const steps = [];
+  const used = new Set();
+
+  // 1. Due reviews, weakest first.
+  const due = Object.entries(p.cards)
+    .filter(([id, c]) => c.due <= now && !id.startsWith('drill:'))
+    .map(([id, c]) => ({ id, r: retrievability(c, now) }))
+    .sort((a, b) => a.r - b.r)
+    .slice(0, Math.round(budget * 0.5));
+  const reviewSteps = [];
+  for (const { id } of due) {
+    const [itemId, skill] = id.split(':');
+    const item = course.byId[itemId];
+    if (!item) continue;
+    reviewSteps.push({ kind: 'exercise', ex: makeExercise(course, item, skill, mode, p, rnd) });
+    used.add(itemId);
+  }
+
+  // 2. New material from the current unit.
+  const unit = currentUnit(course, p);
+  const fresh = course.items.filter(i => i.unit === unit.id && !p.seen[i.id]);
+  const room = budget - reviewSteps.length;
+  const newCount = Math.max(0, Math.min(fresh.length, minutes <= 5 ? 2 : Math.floor(room / 4), 6));
+  const newItems = fresh.slice(0, newCount);
+  const newSteps = [];
+  const lessonsShown = new Set();
+  for (const item of newItems) {
+    for (const tag of item.tags || []) {
+      const g = course.grammarById[tag];
+      if (g && !p.seen[tag] && !lessonsShown.has(tag) && g.unit === item.unit) {
+        newSteps.push({ kind: 'lesson', lesson: tag });
+        lessonsShown.add(tag);
+      }
+    }
+    newSteps.push({ kind: 'intro', item: item.id });
+    newSteps.push({ kind: 'exercise', ex: makeExercise(course, item, skillsFor(item)[0], mode, p, rnd) });
+    used.add(item.id);
+  }
+  // Unit 0: first visit always opens with the sounds lesson.
+  const sl = course.soundsLesson;
+  if (sl && unit.id === course.units[0].id && !p.seen[sl] && !lessonsShown.has(sl)) newSteps.unshift({ kind: 'lesson', lesson: sl });
+
+  // Later in the session: produce what was just introduced.
+  const lateSteps = newItems.filter(i => i.kind !== 'read')
+    .map(i => ({ kind: 'exercise', ex: makeExercise(course, i, 'prod', mode, p, rnd) }));
+  if (mode === 'audio') {
+    const s = newItems.filter(i => i.kind !== 'read').slice(0, 2);
+    for (const i of s) lateSteps.push({ kind: 'shadow', item: i.id });
+  }
+
+  // 3. Grammar drills: tags in play now, plus the learner's weakest areas.
+  const activeTags = new Set([...newItems, ...[...used].map(id => course.byId[id])].flatMap(i => i?.tags || []));
+  for (const t of weakTags(p)) activeTags.add(t);
+  const unlockedUnits = new Set(course.units.slice(0, course.units.indexOf(unit) + 1).map(u => u.id));
+  const drills = course.drills.filter(d => activeTags.has(d.tag) && unlockedUnits.has(d.unit));
+  const drillDue = drills.filter(d => { const c = p.cards[`drill:${d.id}`]; return !c || c.due <= now; });
+  const nDrills = Math.min(drillDue.length, minutes <= 5 ? 1 : minutes <= 15 ? 4 : 7);
+  const drillSteps = pickN(drillDue, nDrills, rnd).map(d => ({ kind: 'exercise', ex: drillExercise(d, rnd) }));
+
+  // Assemble: new material first (teach, then check), reviews interleaved with drills,
+  // then production of today's new items, so recall is spaced within the session.
+  const mid = shuffle([...reviewSteps, ...drillSteps], rnd);
+  steps.push(...newSteps.slice(0, Math.ceil(newSteps.length)));
+  steps.push(...mid);
+  steps.push(...lateSteps);
+
+  // 4. Dialogue once the unit's phrases have all been met (including today's).
+  const allMet = course.items.filter(i => i.unit === unit.id).every(i => p.seen[i.id] || newItems.includes(i));
+  const dl = course.dialogues.find(d => d.unit === unit.id);
+  if (dl && allMet && !p.seen[dl.id]) steps.push({ kind: 'dialogue', dialogue: dl.id });
+  if (allMet && unit.mission && !p.missions[unit.id]) steps.push({ kind: 'mission', unit: unit.id });
+
+  // Trim to budget, never cutting an intro away from its exercise.
+  return trim(steps, budget + 6);
+}
+
+function trim(steps, max) {
+  if (steps.length <= max) return steps;
+  const out = [];
+  for (const s of steps) {
+    if (out.length >= max && s.kind !== 'dialogue' && s.kind !== 'mission') continue;
+    out.push(s);
+  }
+  return out;
+}
+
+/** Apply a graded answer to the profile (mutates). */
+export function recordAnswer(p, ex, grade, now = Date.now()) {
+  p.cards[ex.id] = review(p.cards[ex.id], grade, now);
+  for (const t of ex.tags || []) {
+    const s = (p.tags[t] ||= { n: 0, wrong: 0 });
+    s.n++; if (grade === 1) s.wrong++;
+    // keep the stats recent: halve old counts once they get large
+    if (s.n > 40) { s.n = Math.round(s.n / 2); s.wrong = Math.round(s.wrong / 2); }
+  }
+}
+
+/** Placement for unit 0: mark the reading items as known. */
+export function skipReading(course, p, now = Date.now()) {
+  for (const i of course.items.filter(i => i.unit === course.placement)) {
+    p.seen[i.id] ||= now;
+    p.cards[`${i.id}:read`] = review(review(undefined, 3, now - 5 * 86400000), 3, now);
+  }
+  p.seen[course.soundsLesson] ||= now;
+}

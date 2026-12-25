@@ -1,0 +1,123 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { checkTyped, tiles } from '../js/text.js';
+import { review, retrievability } from '../js/srs.js';
+import { indexCourse, buildSession, recordAnswer, currentUnit, skipReading } from '../js/course.js';
+import { personalise } from '../js/personalise.js';
+
+const raw = id => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url)));
+const course = indexCourse(personalise(raw('el'), { name: 'Sam', settings: { nameT: 'Σαμ' } }));
+const spanish = indexCourse(personalise(raw('es-AR'), { name: 'Jo', settings: { child: 'Leo', gender: 'm' } }));
+const blank = () => ({ cards: {}, seen: {}, tags: {}, missions: {}, log: [], settings: {} });
+
+for (const [label, C] of [['el', course], ['es-AR', spanish]]) test('content integrity ' + label, () => { const course = C;
+  const ids = new Set();
+  assert.ok(!JSON.stringify(course).match(/\{(me|ME|child|CHILD)\}/), 'unfilled placeholder');
+  for (const k of ['lang', 'speech', 'langName', 'compare', 'variants', 'greetings', 'praise', 'typeHint', 'defaults']) assert.ok(course[k], k);
+  for (const dl of course.dialogues) assert.ok(dl.lines.some(l => l.me), dl.id + ' needs a learner line');
+  for (const i of course.items) { assert.ok(!ids.has(i.id), 'dup ' + i.id); ids.add(i.id);
+    assert.ok(course.units.some(u => u.id === i.unit), 'unit ' + i.id);
+    for (const t of i.tags || []) assert.ok(course.grammarById[t], `tag ${t} on ${i.id}`); }
+  for (const d of course.drills) { assert.equal(d.options.filter(o => o.ok).length, 1, d.id); assert.ok(d.prompt.includes('___'), d.id);
+    for (const o of d.options) assert.ok(o.why, d.id + ' needs why'); }
+  for (const u of course.units) for (const g of u.grammar) assert.ok(course.grammarById[g], g);
+  for (const dl of course.dialogues) for (const q of dl.questions) assert.ok(q.answer < q.options.length);
+});
+
+test('typed answers: tolerance', () => {
+  const acc = ['Με λένε Εζεκιέλ.'];
+  assert.equal(checkTyped('Με λένε Εζεκιέλ', acc).verdict, 'exact');
+  assert.equal(checkTyped('με λενε εζεκιελ', acc).verdict, 'accents');
+  assert.equal(checkTyped('me lene ezekiel', acc).verdict, 'greeklish');
+  assert.equal(checkTyped('Λένε με Εζεκιέλ', acc).verdict, 'order');
+  assert.equal(checkTyped('Μου λένε Εζεκιέλ', acc).verdict, 'wrong');   // a real grammar error must not pass
+  assert.equal(checkTyped('Τι κάνετε;', ['Τι κάνετε;']).verdict, 'exact');
+  assert.equal(checkTyped('Τι κάνετε\u037e', ['Τι κάνετε;']).verdict, 'exact');  // Greek question mark
+  assert.equal(checkTyped('Ti kanete', ['Τι κάνετε;']).verdict, 'greeklish');
+  assert.equal(checkTyped('Τι κάνεις', ['Τι κάνετε;']).verdict, 'wrong');      // familiar vs polite matters
+});
+
+test('tiles strip punctuation', () => {
+  assert.deepEqual(tiles('Καλά, ευχαριστώ. Εσείς;'), ['Καλά', 'ευχαριστώ', 'Εσείς']);
+});
+
+test('FSRS: good grows, again shrinks', () => {
+  const t0 = Date.UTC(2026, 0, 1);
+  let c = review(undefined, 3, t0);
+  assert.ok(c.s > 3 && c.s < 4.5);
+  const later = c.due;
+  const c2 = review(c, 3, later);
+  assert.ok(c2.s > c.s * 1.8, 'stability should grow on a timely good review');
+  const c3 = review(c2, 1, c2.due);
+  assert.ok(c3.s < c2.s && c3.lapses === 1);
+  assert.ok(c3.due - c2.due <= 15 * 60000);
+  assert.ok(Math.abs(retrievability(c, c.due) - 0.9) < 0.05);
+});
+
+test('session: first session starts with sounds lesson and stays in budget', () => {
+  const p = blank();
+  const s = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 1 });
+  assert.equal(s[0].kind, 'lesson'); assert.equal(s[0].lesson, 'g-sounds');
+  assert.ok(s.length <= 34 && s.length >= 6, 'len ' + s.length);
+  // every intro is followed later by an exercise on that item
+  for (const [k, st] of s.entries()) if (st.kind === 'intro') assert.ok(s.slice(k).some(x => x.ex?.item === st.item));
+});
+
+test('session: silent mode never includes listening or shadowing', () => {
+  const p = blank(); skipReading(course, p);
+  for (let seed = 1; seed < 30; seed++) {
+    const s = buildSession(course, p, { minutes: 30, mode: 'silent', seed });
+    assert.ok(!s.some(x => x.kind === 'shadow' || x.ex?.type === 'listen'));
+  }
+});
+
+test('progression: placement skip moves to unit 1, weak tags get drills', () => {
+  const p = blank(); skipReading(course, p);
+  assert.equal(currentUnit(course, p).id, 'u1');
+  const s = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 3 });
+  assert.ok(s.some(x => x.kind === 'lesson' && x.lesson === 'g-formal'));
+  // simulate repeated errors on negation
+  for (let k = 0; k < 6; k++) recordAnswer(p, { id: 'drill:d03', tags: ['g-negation'] }, 1);
+  for (const i of course.items.filter(i => i.unit === 'u1')) p.seen[i.id] = 1;
+  const s2 = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 4, now: Date.now() + 86400000 });
+  assert.ok(s2.some(x => x.ex?.type === 'drill' && x.ex.tags.includes('g-negation')));
+});
+
+test('dialogue and mission appear when a unit is complete', () => {
+  const p = blank(); skipReading(course, p);
+  const u1 = course.items.filter(i => i.unit === 'u1');
+  u1.slice(0, -2).forEach(i => p.seen[i.id] = 1);
+  const s = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 5 });
+  assert.ok(s.some(x => x.kind === 'dialogue' && x.dialogue === 'dl1'));
+  assert.ok(s.some(x => x.kind === 'mission' && x.unit === 'u1'));
+});
+
+test('typo tolerance never forgives grammar', () => {
+  assert.equal(checkTyped('Τι κάνει', ['Τι κάνετε;']).verdict, 'wrong');
+  assert.equal(checkTyped('Τον λένε Αγοστίνο', ['Την λένε Αγοστίνο.']).verdict, 'wrong');
+  assert.equal(checkTyped('Δεν καταλαβένω', ['Δεν καταλαβαίνω.']).verdict, 'typo'); // αι/ε same sound
+  assert.equal(checkTyped('Δεν καταλβαίνω', ['Δεν καταλαβαίνω.']).verdict, 'typo');  // one stem slip
+});
+
+test('personalisation fills names and gender, leaves the raw course untouched', () => {
+  assert.ok(course.byId.a05.t.includes('Σαμ'));
+  assert.ok(course.byId.a05.t.startsWith('Με λένε'));
+  assert.equal(spanish.byId.sa04.t, 'Encantado.');
+  assert.equal(spanish.byId.sc02.en, 'His name is Leo.');
+  assert.ok(raw('es-AR').items.find(i => i.id === 'sa03').t.includes('{me}'));
+  // the learner's name keeps its capital in tiles
+  const p = blank(); skipReading(course, p);
+  const s = buildSession(course, p, { minutes: 30, mode: 'silent', seed: 9 });
+  for (const st of s) if (st.ex?.type === 'build' && st.ex.item === 'a05') assert.ok(st.ex.tiles.includes('Σαμ'));
+});
+
+test('Spanish: no placement, sessions start with sounds, typing tolerates missing accents', () => {
+  const p = blank();
+  assert.equal(spanish.placement, null);
+  const s = buildSession(spanish, p, { minutes: 15, mode: 'audio', seed: 2 });
+  assert.equal(s[0].lesson, 's-sounds');
+  assert.equal(checkTyped('queres mas', ['¿Querés más?']).verdict, 'accents');
+  assert.equal(checkTyped('¿Quieres más?', ['¿Querés más?'], { fuzzy: false }).verdict, 'wrong');   // tú form is not vos
+  assert.equal(checkTyped('estoy lleno', ['No, gracias, estoy llena.']).verdict, 'wrong');
+});
