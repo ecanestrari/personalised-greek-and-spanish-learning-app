@@ -111,6 +111,7 @@ function viewOnboard() {
       </details>
       <button class="primary" type="submit">Start</button>
     </form>
+    <button class="link center" data-act="import">Restore progress from a backup</button>
     ${st.profiles.length ? `<button class="link" data-act="cancel-onboard">Back to ${esc(P()?.name || 'app')}</button>` : ''}
     ${!store.storageWorks() ? `<p class="warn">This browser is not letting the app save progress. Add it to your home screen to keep your progress.</p>` : ''}
   </main>`;
@@ -749,7 +750,7 @@ async function handle(act, t = {}) {
     }
     case 'import': ui.modal = { kind: 'import' }; render(); break;
     case 'import-go':
-      try { store.importProfile(document.getElementById('imp').value); await loadCourse(P().course); ui.modal = null; render(); }
+      try { store.importProfile(document.getElementById('imp').value); await loadCourse(P().course); ui.modal = null; ui.screen = 'home'; ui.tab = 'home'; render(); }
       catch (err) { document.getElementById('imperr').textContent = err.message || 'Could not read that backup.'; }
       break;
     case 'reset': ui.modal = { kind: 'confirm', title: `Delete ${p.name}'s progress?`, text: 'This removes this learner and all their progress from this device. It cannot be undone unless you have a backup.', yes: 'Delete', danger: true, then: 'reset' }; render(); break;
