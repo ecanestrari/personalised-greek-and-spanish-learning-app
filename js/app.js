@@ -77,7 +77,8 @@ function render() {
 let lastWhere = '';
 
 function afterRender() {
-  if (ui.screen === 'home' && (ui.tab === 'me' || (P() && store.backupDue()))) prepareFiles();
+  const atSummary = ui.screen === 'session' && S && !S.steps[S.i];
+  if ((ui.screen === 'home' && (ui.tab === 'me' || (P() && store.backupDue()))) || (atSummary && store.backupDue())) prepareFiles();
   const ps = document.getElementById('persist');
   if (ps) (navigator.storage?.persisted?.() || Promise.resolve(undefined)).then(v => { ps.textContent = v === true ? 'storage protected from automatic clearing' : v === false ? 'storage not protected (add to home screen and use the app regularly)' : 'storage status unknown'; }).catch(() => {});
   const auto = $app.querySelector('[data-autoplay]');
@@ -152,7 +153,7 @@ function viewHome(p) {
     ${bl.paused ? `<p class="small">Catching up first: new phrases pause until fewer than ${bl.limit} reviews are waiting.</p>` : ''}
   </header>
   ${!store.storageWorks() ? `<section class="card warnbox"><b>Progress isn't being saved</b><p class="small">This phone refused to store data. Save a backup file now (Me → Backup), and open the app from the home-screen icon rather than Safari.</p></section>` : ''}
-  ${store.backupDue() ? `<section class="card backup-due"><b>Time for a backup</b><p class="small">${store.lastBackup() ? `Last backup ${fmtDay(store.lastBackup())}.` : 'No backup yet.'} One tap saves all progress and recordings to Files or iCloud Drive.</p>
+  ${store.backupDue() ? `<section class="card backup-due"><b>Time for a backup</b><p class="small">${store.lastBackup() ? `Last backup ${fmtDay(store.lastBackup())}.` : 'No backup yet.'} Tap, then Save to Files and Save. It holds all progress and recordings.</p>
     <button class="primary" data-act="backup-save">Save backup</button></section>`
     : familyDue(p) ? `<section class="card backup-due"><b>Time for a family check</b><p class="small">Five minutes of real conversation, scored by the family. It's the best measure of progress.</p>
     <button class="secondary" data-act="fc-open">Do it now</button></section>` : ''}
@@ -635,7 +636,16 @@ function viewSummary() {
     <h2>${esc(course.praise)}</h2>
     <div class="stats inline"><div><b>${mins}</b><span>min</span></div><div><b>${S.n}</b><span>answers</span></div><div><b>${S.n ? Math.round(S.right / S.n * 100) : 100}%</b><span>right first time</span></div></div>
     ${missed.length ? `<h3>Worth another look</h3><div class="chips">${missed.map(([t]) => course.grammarById[t] ? `<button class="chip warn" data-act="lesson-modal" data-id="${t}">${esc(course.grammarById[t].title)}</button>` : '').join('')}</div>` : ''}
-  </div></section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
+  </div>${backupPrompt()}</section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
+}
+
+// Weekly, at the end of a session: the backup file is already prepared, so one tap opens the share sheet.
+function backupPrompt() {
+  if (!store.backupDue()) return '';
+  const last = store.lastBackup();
+  return `<div class="card backup-due weekly"><b>Weekly backup</b>
+    <p class="small">${last ? `Last one ${esc(fmtDay(last))}.` : 'No backup yet on this phone.'} Tap below, then <b>Save to Files</b> and <b>Save</b>. The iPhone remembers the folder.</p>
+    <button class="primary" data-act="backup-save">Back up now</button></div>`;
 }
 
 const PASS = 0.8;
@@ -654,7 +664,7 @@ function viewCheckResult() {
     <h2>${S.right} of ${S.n} · ${pct}%</h2>
     <p class="lead">${score >= PASS ? 'Passed. You can produce this unit without help.' : 'Not yet. That\'s useful to know: keep doing daily sessions and try again in a few days.'}</p>
     ${missed.length ? `<h3>${score >= PASS ? 'Still worth a look' : 'Focus on'}</h3><div class="chips">${missed.map(([t]) => course.grammarById[t] ? `<button class="chip warn" data-act="lesson-modal" data-id="${t}">${esc(course.grammarById[t].title)}</button>` : '').join('')}</div>` : ''}
-  </div></section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
+  </div>${backupPrompt()}</section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
 }
 
 // ---------- family check ----------
@@ -720,8 +730,8 @@ async function saveBackupNow() {
   const ok = await backup.save(prep.backup);
   if (ok) {
     store.markBackup(); diag.log('backup', 'saved');
-    ui.modal = { kind: 'info', title: 'Backup saved', text: 'Keep the file somewhere safe, such as iCloud Drive. To restore: Me → Restore from file, or the welcome screen on a new phone.' };
-    render();
+    ui.modal = { kind: 'info', title: 'Backup saved', text: 'Next reminder in a week. To restore on a new phone: open the app and tap Restore from a backup file.' };
+    renderKeep();
   }
 }
 

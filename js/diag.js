@@ -1,6 +1,6 @@
 // On-device error log, so problems on a real iPhone can be reported without guesswork.
 // Holds no names, phrases or progress: only app events and error messages.
-export const VERSION = '0.6.1';
+export const VERSION = '0.6.2';
 const KEY = 'kouventa.diag', MAX = 80;
 
 function read() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }

@@ -116,10 +116,10 @@ export function putProfile(p) {
 // Backup bookkeeping (device-wide, not per learner)
 export function markBackup() { load().lastBackup = Date.now(); save(); }
 export const lastBackup = () => load().lastBackup || 0;
-export function backupDue(now = Date.now()) {
+export function backupDue(now = Date.now(), days = 7) {
   const st = load();
   const practised = st.profiles.reduce((n, p) => n + (p.log?.length || 0), 0);
-  return practised >= 2 && now - (st.lastBackup || 0) > 14 * 86400000;
+  return practised >= 1 && now - (st.lastBackup || 0) > days * 86400000;
 }
 
 export function exportProfile(p) {
