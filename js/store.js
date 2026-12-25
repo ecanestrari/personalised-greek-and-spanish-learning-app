@@ -3,6 +3,7 @@ const KEY = 'kouventa.v1';
 
 let mem = null;      // in-memory copy (also the fallback if storage is unavailable)
 let persistOK = true;
+let readFailed = false;   // if saved data couldn't be read, never overwrite it
 
 const blankProfile = (name, course) => ({
   id: 'p' + Math.random().toString(36).slice(2, 9),
@@ -26,10 +27,10 @@ export function load() {
     const raw = localStorage.getItem(KEY);
     mem = raw ? JSON.parse(raw) : defaults();
   } catch {
-    persistOK = false;
+    persistOK = false; readFailed = true;
     mem = defaults();
   }
-  if (!mem.profiles) mem = defaults();
+  if (!mem.profiles) { readFailed = true; mem = defaults(); }
   mem.profiles.forEach(migrate);
   return mem;
 }
@@ -51,6 +52,11 @@ export const revision = () => rev;
 export function save() {
   if (!mem) return;
   rev++;
+  if (readFailed) {
+    // Keep the unreadable original under a second key before anything is written over it.
+    try { const old = localStorage.getItem(KEY); if (old && !localStorage.getItem(KEY + '.rescue')) localStorage.setItem(KEY + '.rescue', old); } catch {}
+    readFailed = false;
+  }
   try { localStorage.setItem(KEY, JSON.stringify(mem)); persistOK = true; }
   catch { persistOK = false; }
 }
@@ -63,7 +69,9 @@ export function requestPersistence() {
 
 export function profile() {
   const st = load();
-  return st.profiles.find(p => p.id === st.active) || null;
+  const p = st.profiles.find(p => p.id === st.active) || st.profiles[0] || null;
+  if (p && st.active !== p.id) st.active = p.id;   // never show the welcome screen while a learner exists
+  return p;
 }
 
 export function addProfile(name, course) {

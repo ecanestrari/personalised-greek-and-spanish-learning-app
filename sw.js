@@ -1,5 +1,5 @@
 // Offline cache: app shell and course content are cached on install; audio is cached as played.
-const VERSION = 'kouventa-0.6.0';
+const VERSION = 'kouventa-0.6.1';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/audio.js', 'js/course.js', 'js/srs.js',
   'js/store.js', 'js/text.js', 'js/personalise.js', 'js/clips.js', 'js/diag.js', 'js/backup.js', 'content/el.json', 'content/es-AR.json', 'manifest.webmanifest', 'icon-180-v2.png', 'icon-192-v2.png', 'icon-512-v2.png', 'favicon-32-v2.png'];
 
