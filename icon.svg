@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+ <rect width="1024" height="1024" fill="#1c4f9c"/>
+ <path d="M150 230 h400 a80 80 0 0 1 80 80 v200 a80 80 0 0 1 -80 80 h-220 l-110 95 v-95 h-70 a80 80 0 0 1 -80 -80 v-200 a80 80 0 0 1 80 -80z" fill="#fff"/>
+ <text x="350" y="530" font-family="Georgia, 'Noto Serif', serif" font-size="300" font-weight="700" text-anchor="middle" fill="#1c4f9c">α</text>
+ <path d="M874 430 h-400 a80 80 0 0 0 -80 80 v200 a80 80 0 0 0 80 80 h220 l110 95 v-95 h70 a80 80 0 0 0 80 -80 v-200 a80 80 0 0 0 -80 -80z" fill="#f2b705"/>
+ <text x="674" y="732" font-family="Georgia, 'Noto Serif', serif" font-size="290" font-weight="700" text-anchor="middle" fill="#14213a">ñ</text>
+</svg>
