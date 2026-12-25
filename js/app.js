@@ -1,5 +1,6 @@
 import * as store from './store.js';
 import * as audio from './audio.js';
+import * as clips from './clips.js';
 import { personalise } from './personalise.js';
 import { indexCourse, buildSession, recordAnswer, unitProgress, currentUnit, weakTags, skipReading, skillsFor, rng } from './course.js';
 import { checkTyped, clean, stripAccents } from './text.js';
@@ -44,6 +45,7 @@ async function loadCourse(id) {
   course = indexCourse(personalise(rawCourse, P()));
   document.documentElement.lang = 'en';
   audio.setLang(course.speech);
+  audio.setLocalClips(await clips.urls(course.id));
 }
 // Re-personalise after a settings change (names, gender), keeping the session engine pure.
 function refreshCourse() { if (rawCourse) course = indexCourse(personalise(rawCourse, P())); }
@@ -57,6 +59,7 @@ function render() {
     case 'onboard': html = viewOnboard(); break;
     case 'session': html = viewSession(); break;
     case 'lesson': html = viewLessonPage(ui.lesson); break;
+    case 'studio': html = viewStudio(); break;
     default: html = shell(p);
   }
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
@@ -149,6 +152,7 @@ function viewHome(p) {
          <button class="secondary" data-act="start">Start from the sounds</button>`
       : `<button class="primary" data-act="start">Start session</button>`}
   </section>
+  ${accentBanner()}
   ${pendingMission ? missionDebrief(pendingMission[0]) : ''}
   <section class="card unit-now">
     <p class="eyebrow">Now learning</p>
@@ -292,6 +296,15 @@ function viewMe(p) {
       <p class="small">${esc(course.voiceTip)} Choose an “Enhanced” or “Premium” version if offered. The app picks the best installed voice automatically.</p></details>
   </section>
   <section class="card">
+    <h3>Native voice</h3>
+    <p class="small">Have a native speaker record the course phrases once. The app then plays their voice instead of the phone's. Recordings stay on this phone; you can send them to another phone as a file.</p>
+    ${bar(studioDone() / studioTexts().length)}
+    <p class="small">${studioDone()} of ${studioTexts().length} phrases recorded</p>
+    <button class="primary" data-act="studio">Record phrases</button>
+    <div class="row" style="margin-top:10px"><button class="secondary" data-act="voice-share" ${studioDone() ? '' : 'disabled'}>Send recordings</button>
+      <label class="secondary filebtn">Add recordings<input type="file" accept=".json,application/json" data-file="voicepack" hidden></label></div>
+  </section>
+  <section class="card">
     <h3>Learners on this device</h3>
     ${st.profiles.map(x => `<div class="prow"><span>${esc(x.name)} · ${esc(COURSES[x.course]?.label || x.course)}</span>
       ${x.id === p.id ? '<span class="tag">active</span>' : `<button class="link" data-act="switch" data-id="${x.id}">Switch</button>`}</div>`).join('')}
@@ -354,9 +367,9 @@ function stepIntro(step) {
   const audioOn = S.mode === 'audio';
   return { body: `<div class="ex intro">
       <p class="eyebrow">New ${it.kind === 'read' ? 'word' : 'phrase'}</p>
-      <div class="phrase" ${audioOn ? `data-autoplay="${esc(it.t)}"` : ''}>
+      <div class="phrase" ${audioOn && !(it.kind === 'read' && accentWrong() && !audio.hasRecording(it.t)) ? `data-autoplay="${esc(it.t)}"` : ''}>
         <p class="el big" lang="${course.lang}">${esc(it.t)}</p>${audioOn ? playBtn(it.t) : ''}</div>
-      ${it.tr ? `<p class="tr">${esc(it.tr)}</p>` : ''}
+      ${it.tr ? `<p class="tr">${esc(it.tr)}</p>${accentNote(it.t)}` : ''}
       <p class="en">${esc(it.en)}</p>
       ${it.lit ? `<p class="lit"><span>Word for word</span> ${esc(it.lit)}</p>` : ''}
       ${course.compare.item && it[course.compare.item] && p.settings.compare ? `<p class="es-line"><span>${esc(course.compare.itemLabel)}</span> ${esc(it[course.compare.item])}</p>` : ''}
@@ -389,7 +402,7 @@ function stepExercise(step) {
         ${opts(ex.options)}`; break;
     case 'read':
       body = `<p class="eyebrow">How is this pronounced?</p>
-        <div class="phrase"><p class="el big" lang="${course.lang}">${esc(ex.prompt)}</p></div>
+        <div class="phrase"><p class="el big" lang="${course.lang}">${esc(ex.prompt)}</p></div>${accentNote(ex.prompt)}
         ${opts(ex.options)}`; break;
     case 'drill': {
       const [a, b] = ex.prompt.split('___');
@@ -514,6 +527,57 @@ function viewSummary() {
   </div></section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
 }
 
+// ---------- native voice ----------
+function accentWrong() { return course.accentWarning && audio.voiceKnown() && !audio.voiceMatches(); }
+function accentNote(text) {
+  return accentWrong() && !audio.hasRecording(text) && S?.mode !== 'silent'
+    ? `<p class="small warnbox">${esc(course.accentWarning)}</p>` : '';
+}
+function accentBanner() {
+  if (!accentWrong() || audio.localCount() >= studioTexts().length * 0.8) return '';
+  return `<section class="card warnbox"><b>The phone's voice isn't ${esc(course.accentName || 'the right accent')}</b>
+    <p class="small">${esc(course.accentWarning)}</p><button class="link" data-act="studio">Record a native speaker</button></section>`;
+}
+// Every sentence the app can play: phrases, then dialogue lines.
+function studioTexts() {
+  const seen = new Set(), out = [];
+  const add = (t, en, unit) => { const k = t.trim(); if (!seen.has(k)) { seen.add(k); out.push({ t: k, en, unit }); } };
+  for (const u of course.units) {
+    for (const i of course.items.filter(i => i.unit === u.id)) add(i.t, i.kind === 'read' ? i.en + ' (' + i.tr + ')' : i.en, u.title);
+    for (const d of course.dialogues.filter(d => d.unit === u.id)) for (const l of d.lines) add(l.t, l.en, u.title + ' · conversation');
+  }
+  return out;
+}
+const studioDone = () => studioTexts().filter(x => audio.hasRecording(x.t)).length;
+
+function viewStudio() {
+  const list = studioTexts();
+  const st = ui.studio ||= { i: Math.max(0, list.findIndex(x => !audio.hasRecording(x.t))) };
+  if (st.i >= list.length) st.i = list.length - 1;
+  const x = list[st.i];
+  const saved = audio.hasRecording(x.t);
+  const canRec = audio.canRecord();
+  return `<main class="screen studio"><header class="top row"><button class="icon" data-act="studio-close" aria-label="Back">${icon('back')}</button><h1>Record phrases</h1></header>
+    ${bar(studioDone() / list.length)}<p class="small muted">${studioDone()} of ${list.length} recorded · phrase ${st.i + 1}</p>
+    <section class="card">
+      <p class="eyebrow">${esc(x.unit)}</p>
+      <p class="el big" lang="${course.lang}">${esc(x.t)}</p>
+      <p class="muted">${esc(x.en)}</p>
+      ${!canRec ? `<p class="warnbox small">Recording works in the app added to your home screen, not inside Claude.</p>` :
+        st.recording ? `<button class="rec on wide" data-act="studio-stop">${icon('stop')} Stop</button>` :
+        st.take ? `<div class="row"><button class="secondary" data-act="studio-play-take">${icon('play')} Listen</button><button class="secondary" data-act="studio-rec">Redo</button></div>
+                   <button class="primary wide" data-act="studio-keep">Keep and next</button>` :
+        `<button class="rec wide" data-act="studio-rec">${icon('mic')} ${saved ? 'Record again' : 'Record'}</button>
+         ${saved ? `<div class="row"><button class="secondary" data-act="play" data-text="${esc(x.t)}">${icon('play')} Play saved</button><button class="secondary" data-act="studio-del">Delete</button></div>` : ''}`}
+      <p class="small muted">Speak naturally, at normal speed. Leave a short pause before and after.</p>
+    </section>
+    <div class="row"><button class="secondary" data-act="studio-prev" ${st.i ? '' : 'disabled'}>Previous</button>
+      <button class="secondary" data-act="studio-next" ${st.i < list.length - 1 ? '' : 'disabled'}>${saved ? 'Next' : 'Skip'}</button></div>
+    <button class="link center" data-act="studio-next-missing">Jump to the next unrecorded phrase</button></main>`;
+}
+
+async function reloadClips() { audio.setLocalClips(await clips.urls(course.id)); }
+
 // ---------- modal ----------
 function modal(m) {
   let inner = '';
@@ -626,6 +690,15 @@ $app.addEventListener('input', e => {
 $app.addEventListener('change', e => {
   const k = e.target.dataset.set;
   if (k) { P().settings[k] = e.target.checked; store.save(); }
+  if (e.target.dataset.file === 'voicepack' && e.target.files?.[0]) {
+    e.target.files[0].text().then(clips.importPack).then(async r => {
+      if (r.course !== course.id) { ui.modal = { kind: 'info', title: 'Different course', text: `These recordings are for the ${COURSES[r.course]?.label || r.course} course. Switch to a learner on that course and add them again.` }; render(); return; }
+      await reloadClips();
+      ui.modal = { kind: 'info', title: 'Recordings added', text: `${r.n} recordings are now used for this course on this phone.` }; render();
+    }).catch(err => { ui.modal = { kind: 'info', title: 'Could not add recordings', text: err.message }; render(); });
+    e.target.value = '';
+    return;
+  }
   const ps = e.target.dataset.pset;
   if (ps) { const v = e.target.value.trim(); if (v) P().settings[ps] = v; else delete P().settings[ps]; store.save(); refreshCourse(); }
 });
@@ -665,7 +738,9 @@ async function handle(act, t = {}) {
       grade(ex, ok ? 3 : 1);
       if (ex.item) p.seen[ex.item] ||= Date.now();
       render();
-      if (S.mode === 'audio' && ex.item && ex.type !== 'listen') audio.play(course.byId[ex.item].t, { rate: p.settings.rate });
+      const said = ex.item && course.byId[ex.item].t;
+      const misleading = ex.type === 'read' && accentWrong() && !audio.hasRecording(said);
+      if (S.mode === 'audio' && ex.item && ex.type !== 'listen' && !misleading) audio.play(said, { rate: p.settings.rate });
       break;
     }
     case 'tile': (S.state.chosen ||= []).push(+d.k); render(); break;
@@ -703,7 +778,7 @@ async function handle(act, t = {}) {
       try { S.rec = await audio.record(); S.state.recording = true; render(); }
       catch { ui.modal = { kind: 'info', title: 'Microphone not available', text: 'Allow microphone access for this app to record yourself, or just say it aloud.' }; render(); }
       break;
-    case 'rec-stop': if (S.rec) { S.state.mine = await S.rec.stop(); S.rec = null; } S.state.recording = false; render(); audio.playUrl(S.state.mine); break;
+    case 'rec-stop': if (S.rec) { S.state.mine = (await S.rec.stop()).url; S.rec = null; } S.state.recording = false; render(); audio.playUrl(S.state.mine); break;
     case 'play-mine': if (S.state.mine) audio.playUrl(S.state.mine); break;
     case 'line-next': S.state.shown++; render(); if (d.text) audio.play(d.text, { rate: p.settings.rate }); break;
     case 'line-en': (S.state.en ||= {})[d.k] = true; render(); break;
@@ -755,6 +830,35 @@ async function handle(act, t = {}) {
       break;
     case 'reset': ui.modal = { kind: 'confirm', title: `Delete ${p.name}'s progress?`, text: 'This removes this learner and all their progress from this device. It cannot be undone unless you have a backup.', yes: 'Delete', danger: true, then: 'reset' }; render(); break;
     case 'libunit': ui.libUnit = d.u; render(); break;
+    case 'studio': ui.screen = 'studio'; ui.studio = null; render(); break;
+    case 'studio-close': if (ui.studio?.rec) await ui.studio.rec.stop(); ui.studio = null; ui.screen = 'home'; ui.tab = 'me'; render(); break;
+    case 'studio-rec':
+      try { audio.stop(); ui.studio.take = null; ui.studio.rec = await audio.record(); ui.studio.recording = true; renderKeep(); }
+      catch { ui.modal = { kind: 'info', title: 'Microphone not available', text: 'Allow microphone access for this app in Settings, then try again.' }; renderKeep(); }
+      break;
+    case 'studio-stop': { const r = await ui.studio.rec.stop(); ui.studio.rec = null; ui.studio.recording = false; ui.studio.take = r; renderKeep(); audio.playUrl(r.url); break; }
+    case 'studio-play-take': audio.playUrl(ui.studio.take.url); break;
+    case 'studio-keep': {
+      const list = studioTexts();
+      await clips.put(course.id, list[ui.studio.i].t, ui.studio.take.blob);
+      await reloadClips();
+      ui.studio.take = null;
+      const nxt = list.findIndex((x, k) => k > ui.studio.i && !audio.hasRecording(x.t));
+      ui.studio.i = nxt >= 0 ? nxt : Math.min(list.length - 1, ui.studio.i + 1);
+      render(); break;
+    }
+    case 'studio-del': await clips.remove(course.id, studioTexts()[ui.studio.i].t); await reloadClips(); renderKeep(); break;
+    case 'studio-prev': ui.studio = { i: ui.studio.i - 1 }; render(); break;
+    case 'studio-next': ui.studio = { i: ui.studio.i + 1 }; render(); break;
+    case 'studio-next-missing': { const list = studioTexts(); const n = list.findIndex((x, k) => k > ui.studio.i && !audio.hasRecording(x.t)); const m = n >= 0 ? n : list.findIndex(x => !audio.hasRecording(x.t)); if (m >= 0) ui.studio = { i: m }; render(); break; }
+    case 'voice-share': {
+      const file = await clips.exportPack(course.id);
+      try {
+        if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'Kouventa voices' }); break; }
+      } catch (err) { if (err?.name === 'AbortError') break; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+      break;
+    }
     case 'gender': p.settings.gender = d.g; store.save(); refreshCourse(); render(); break;
   }
 }
@@ -763,7 +867,7 @@ async function handle(act, t = {}) {
 function renderKeep() {
   const y = window.scrollY;
   const p = P();
-  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
+  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'studio' ? viewStudio() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
   window.scrollTo(0, y);
 }

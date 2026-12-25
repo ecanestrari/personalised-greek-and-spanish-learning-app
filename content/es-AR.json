@@ -1439,5 +1439,7 @@
     }
    ]
   }
- ]
+ ],
+ "accentName": "Argentinian",
+ "accentWarning": "Your phone's Spanish voice isn't Argentinian, so ll and y will sound like ‘y’, not ‘sh’. Trust the written guide until a native speaker records the phrases (Me → Native voice)."
 }

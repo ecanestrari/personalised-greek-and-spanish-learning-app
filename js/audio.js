@@ -6,7 +6,8 @@
 //   2. The device's own voice for the course language via speechSynthesis, guarded by a watchdog because
 //      iOS sometimes never fires `onend`.
 
-let index = {};          // text -> url
+let index = {};          // text -> url (files shipped with the app)
+let local = new Map();   // text -> object URL (native-speaker recordings on this device)
 let el = null;           // single reused <audio>
 let token = 0;           // increments on every play/stop; stale callbacks check it
 let listeners = new Set();
@@ -51,7 +52,12 @@ function loadVoices() {
 }
 const score = v => (v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase() ? 5 : 0) + (/premium/i.test(v.name) ? 3 : 0) + (/enhanced|βελτιωμ/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
 
-export const hasRecording = text => !!index[norm(text)];
+export const hasRecording = text => local.has(norm(text)) || !!index[norm(text)];
+export function setLocalClips(map) { for (const u of local.values()) URL.revokeObjectURL(u); local = map; }
+export const localCount = () => local.size;
+// Does the device voice actually match the course's accent (e.g. es-AR, not es-ES)?
+export const voiceKnown = () => voicesLoaded;
+export const voiceMatches = () => !!voice && voice.lang.replace('_', '-').toLowerCase() === lang.toLowerCase();
 const norm = t => t.trim();
 
 export function onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -71,7 +77,7 @@ export async function play(text, { rate = 1 } = {}) {
   emit(true, text);
   const finish = ok => { if (my === token) emit(false, null); return ok; };
 
-  const url = index[norm(text)];
+  const url = local.get(norm(text)) || index[norm(text)];
   if (url) {
     try {
       el ||= new Audio();
@@ -111,9 +117,9 @@ async function speak(text, rate, my) {
 }
 
 export async function voiceStatus() {
-  if (Object.keys(index).length) return { kind: 'recordings', label: 'Natural recordings' };
   await voicesReady;
-  if (voice) return { kind: 'device', label: `Device voice: ${voice.name}` };
+  const rec = local.size ? `${local.size} native recordings, otherwise ` : '';
+  if (voice) return { kind: 'device', label: `${rec}device voice: ${voice.name} (${voice.lang})${voiceMatches() ? '' : ' (not the course accent)'}` };
   if (globalThis.speechSynthesis) return { kind: 'none', label: 'No voice for this language found on this device' };
   return { kind: 'none', label: 'Audio not available here' };
 }
@@ -123,7 +129,7 @@ export async function voiceStatus() {
 export const canRecord = () =>
   !!(navigator.mediaDevices?.getUserMedia && globalThis.MediaRecorder) && window.top === window.self;
 
-export async function record(maxMs = 8000) {
+export async function record(maxMs = 12000) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const type = ['audio/mp4', 'audio/webm', ''].find(t => !t || MediaRecorder.isTypeSupported?.(t));
   const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
@@ -138,7 +144,8 @@ export async function record(maxMs = 8000) {
       if (rec.state !== 'inactive') rec.stop();
       await stopped;
       stream.getTracks().forEach(t => t.stop());   // release the microphone immediately
-      return URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || 'audio/mp4' }));
+      const blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' });
+      return { url: URL.createObjectURL(blob), blob };
     }
   };
 }

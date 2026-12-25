@@ -224,3 +224,7 @@ u.right { color: var(--ok); text-decoration-thickness: 3px } u.wrong { color: va
 .modal { background: var(--card); width: 100%; max-width: 620px; max-height: 88dvh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 22px 18px calc(18px + var(--safe-b)); animation: rise .2s }
 .modal .row { margin-top: 10px }
 .modal textarea { font-size: 13px }
+.warnbox { background: light-dark(#fff8e1, #2b2410); border-radius: 12px; padding: 10px 12px; }
+.studio .el.big { margin: 6px 0 8px }
+.studio .rec.wide, .studio .primary.wide { width: 100%; margin: 14px 0 }
+.filebtn { cursor: pointer }
