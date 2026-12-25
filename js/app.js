@@ -476,7 +476,8 @@ function stepShadow(step) {
     <div class="phrase" data-autoplay="${esc(it.t)}"><p class="el big" lang="${course.lang}">${esc(it.t)}</p>${playBtn(it.t)}</div>
     <p class="en">${esc(it.en)}</p>
     ${rec ? `<div class="recrow">
-      ${st.recording ? `<button class="rec on" data-act="rec-stop">${icon('stop')} Stop</button>`
+      ${st.recording === 'starting' ? `<button class="rec" disabled>Starting microphone…</button>`
+        : st.recording ? `<button class="rec on" data-act="rec-stop">${icon('stop')} Stop</button>`
         : `<button class="rec" data-act="rec-start">${icon('mic')} ${st.mine ? 'Record again' : 'Record yourself'}</button>`}
       ${st.mine ? `<button class="secondary" data-act="play-mine">${icon('play')} Play yours</button>` : ''}
     </div><p class="small muted center">The microphone is on only while you record. Nothing leaves your phone.</p>` : ''}
@@ -564,6 +565,7 @@ function viewStudio() {
       <p class="el big" lang="${course.lang}">${esc(x.t)}</p>
       <p class="muted">${esc(x.en)}</p>
       ${!canRec ? `<p class="warnbox small">Recording works in the app added to your home screen, not inside Claude.</p>` :
+        st.recording === 'starting' ? `<button class="rec wide" disabled>Starting microphone…</button>` :
         st.recording ? `<button class="rec on wide" data-act="studio-stop">${icon('stop')} Stop</button>` :
         st.take ? `<div class="row"><button class="secondary" data-act="studio-play-take">${icon('play')} Listen</button><button class="secondary" data-act="studio-rec">Redo</button></div>
                    <button class="primary wide" data-act="studio-keep">Keep and next</button>` :
@@ -574,6 +576,22 @@ function viewStudio() {
     <div class="row"><button class="secondary" data-act="studio-prev" ${st.i ? '' : 'disabled'}>Previous</button>
       <button class="secondary" data-act="studio-next" ${st.i < list.length - 1 ? '' : 'disabled'}>${saved ? 'Next' : 'Skip'}</button></div>
     <button class="link center" data-act="studio-next-missing">Jump to the next unrecorded phrase</button></main>`;
+}
+
+function micError(err) {
+  const denied = /NotAllowed|Permission/i.test(err?.name + ' ' + err?.message);
+  ui.modal = { kind: 'info', title: denied ? 'Microphone not allowed' : 'Recording didn\'t work',
+    text: denied ? 'Allow the microphone for this app: iPhone Settings → Apps → Safari → Microphone, or remove and re-add the app to be asked again.'
+      : (err?.message || 'Something went wrong.') + ' Nothing is stuck: just try again.' };
+  renderKeep();
+}
+// Last line of defence: an unexpected error leaves the app usable, never frozen.
+function recover(err) {
+  console.error(err);
+  if (ui.studio) { ui.studio.rec = null; ui.studio.recording = false; }
+  if (S?.state) S.state.recording = false;
+  ui.modal = { kind: 'info', title: 'Something went wrong', text: (err?.message || 'Unexpected error') + '. You can carry on.' };
+  try { renderKeep(); } catch {}
 }
 
 async function reloadClips() { audio.setLocalClips(await clips.urls(course.id)); }
@@ -656,7 +674,10 @@ $app.addEventListener('click', async e => {
   const act = t.dataset.act;
   if (act === 'close-modal-bg' && e.target !== t) return;
   busy = true;
-  try { await handle(act, t); } finally { busy = false; }
+  const guard = setTimeout(() => { busy = false; }, 6000);   // a stuck await can never lock the screen
+  try { await handle(act, t); }
+  catch (err) { recover(err); }
+  finally { clearTimeout(guard); busy = false; }
 });
 
 $app.addEventListener('submit', async e => {
@@ -774,11 +795,20 @@ async function handle(act, t = {}) {
       if (at > 0) S.steps.splice(at, 1);
       render(); break;
     }
-    case 'rec-start':
-      try { S.rec = await audio.record(); S.state.recording = true; render(); }
-      catch { ui.modal = { kind: 'info', title: 'Microphone not available', text: 'Allow microphone access for this app to record yourself, or just say it aloud.' }; render(); }
+    case 'rec-start': {
+      S.state.recording = 'starting'; renderKeep();
+      try {
+        S.rec = await audio.record({ onAutoStop: r => { if (S?.rec) { S.rec = null; S.state.recording = false; if (r) S.state.mine = r.url; renderKeep(); } } });
+        S.state.recording = true; renderKeep();
+      } catch (err) { S.rec = null; S.state.recording = false; micError(err); }
       break;
-    case 'rec-stop': if (S.rec) { S.state.mine = (await S.rec.stop()).url; S.rec = null; } S.state.recording = false; render(); audio.playUrl(S.state.mine); break;
+    }
+    case 'rec-stop': {
+      const r = S.rec; S.rec = null; S.state.recording = false;
+      try { if (r) { S.state.mine = (await r.stop()).url; } renderKeep(); if (S.state.mine) audio.playUrl(S.state.mine); }
+      catch (err) { micError(err); }
+      break;
+    }
     case 'play-mine': if (S.state.mine) audio.playUrl(S.state.mine); break;
     case 'line-next': S.state.shown++; render(); if (d.text) audio.play(d.text, { rate: p.settings.rate }); break;
     case 'line-en': (S.state.en ||= {})[d.k] = true; render(); break;
@@ -831,14 +861,24 @@ async function handle(act, t = {}) {
     case 'reset': ui.modal = { kind: 'confirm', title: `Delete ${p.name}'s progress?`, text: 'This removes this learner and all their progress from this device. It cannot be undone unless you have a backup.', yes: 'Delete', danger: true, then: 'reset' }; render(); break;
     case 'libunit': ui.libUnit = d.u; render(); break;
     case 'studio': ui.screen = 'studio'; ui.studio = null; render(); break;
-    case 'studio-close': if (ui.studio?.rec) await ui.studio.rec.stop(); ui.studio = null; ui.screen = 'home'; ui.tab = 'me'; render(); break;
-    case 'studio-rec':
-      try { audio.stop(); ui.studio.take = null; ui.studio.rec = await audio.record(); ui.studio.recording = true; renderKeep(); }
-      catch { ui.modal = { kind: 'info', title: 'Microphone not available', text: 'Allow microphone access for this app in Settings, then try again.' }; renderKeep(); }
+    case 'studio-close': ui.studio?.rec?.stop().catch(() => {}); ui.studio = null; ui.screen = 'home'; ui.tab = 'me'; render(); break;
+    case 'studio-rec': {
+      const st = ui.studio; st.take = null; st.recording = 'starting'; renderKeep();
+      try {
+        st.rec = await audio.record({ onAutoStop: r => { if (ui.studio === st && st.rec) { st.rec = null; st.recording = false; st.take = r; renderKeep(); } } });
+        st.recording = true; renderKeep();
+      } catch (err) { st.rec = null; st.recording = false; micError(err); }
       break;
-    case 'studio-stop': { const r = await ui.studio.rec.stop(); ui.studio.rec = null; ui.studio.recording = false; ui.studio.take = r; renderKeep(); audio.playUrl(r.url); break; }
+    }
+    case 'studio-stop': {
+      const st = ui.studio, r = st.rec; st.rec = null; st.recording = false;
+      try { if (r) { st.take = await r.stop(); renderKeep(); audio.playUrl(st.take.url); } else renderKeep(); }
+      catch (err) { st.take = null; micError(err); }
+      break;
+    }
     case 'studio-play-take': audio.playUrl(ui.studio.take.url); break;
     case 'studio-keep': {
+      if (!ui.studio?.take) break;
       const list = studioTexts();
       await clips.put(course.id, list[ui.studio.i].t, ui.studio.take.blob);
       await reloadClips();

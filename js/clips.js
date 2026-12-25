@@ -11,7 +11,7 @@ function open() {
   });
 }
 async function tx(mode, fn) {
-  const db = await open();
+  const db = await Promise.race([open(), new Promise((_, rej) => setTimeout(() => rej(new Error('Storage did not respond.')), 5000))]);
   return new Promise((res, rej) => {
     const t = db.transaction(STORE, mode), st = t.objectStore(STORE);
     let out; const r = fn(st); if (r) r.onsuccess = () => { out = r.result; };

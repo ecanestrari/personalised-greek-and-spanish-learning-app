@@ -129,25 +129,40 @@ export async function voiceStatus() {
 export const canRecord = () =>
   !!(navigator.mediaDevices?.getUserMedia && globalThis.MediaRecorder) && window.top === window.self;
 
-export async function record(maxMs = 12000) {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  const type = ['audio/mp4', 'audio/webm', ''].find(t => !t || MediaRecorder.isTypeSupported?.(t));
-  const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+// Recording is defensive because iOS can (a) take a long time to open the microphone,
+// (b) never fire MediaRecorder's "stop" event. Every wait has a time limit, the microphone
+// is always released, and the caller is told if the recording auto-stopped.
+const within = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg)), ms))]);
+const MIME = () => ['audio/mp4', 'audio/webm', ''].find(t => !t || MediaRecorder.isTypeSupported?.(t));
+
+export async function record({ maxMs = 12000, onAutoStop } = {}) {
+  stop();                                   // never record over our own playback
+  const stream = await within(navigator.mediaDevices.getUserMedia({ audio: true }), 30000, 'The microphone did not start.');
+  const release = () => stream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+  let rec;
+  try {
+    const type = MIME();
+    rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+  } catch (e) { release(); throw e; }
   const chunks = [];
-  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
-  const stopped = new Promise(res => (rec.onstop = res));
-  rec.start();
-  const timer = setTimeout(() => rec.state !== 'inactive' && rec.stop(), maxMs);
-  return {
-    stop: async () => {
+  rec.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+  const stopped = new Promise(res => { rec.onstop = res; rec.onerror = res; });
+  rec.start(250);                           // collect data as we go, so a lost "stop" event loses nothing
+  let finished = null;
+  const finish = async () => {
+    finished ||= (async () => {
       clearTimeout(timer);
-      if (rec.state !== 'inactive') rec.stop();
-      await stopped;
-      stream.getTracks().forEach(t => t.stop());   // release the microphone immediately
-      const blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' });
+      try { if (rec.state !== 'inactive') { rec.requestData?.(); rec.stop(); } } catch {}
+      await Promise.race([stopped, new Promise(r => setTimeout(r, 2500))]);
+      release();                            // microphone off immediately
+      if (!chunks.length) throw new Error('Nothing was recorded. Try again.');
+      const blob = new Blob(chunks, { type: rec.mimeType || chunks[0].type || 'audio/mp4' });
       return { url: URL.createObjectURL(blob), blob };
-    }
+    })();
+    return finished;
   };
+  const timer = setTimeout(() => { finish().then(r => onAutoStop?.(r), e => onAutoStop?.(null, e)); }, maxMs);
+  return { stop: finish };
 }
 
 export async function playUrl(url) {
@@ -158,7 +173,7 @@ export async function playUrl(url) {
     el ||= new Audio();
     el.src = url; el.playbackRate = 1;
     await el.play();
-    await new Promise(res => { el.onended = el.onerror = el.onpause = () => res(); });
+    await new Promise(res => { el.onended = el.onerror = el.onpause = () => res(); setTimeout(res, 15000); });
   } catch {}
   if (my === token) emit(false, null);
 }
