@@ -243,3 +243,15 @@ u.right { color: var(--ok); text-decoration-thickness: 3px } u.wrong { color: va
   th, td { padding: 7px 5px }
   th { font-size: 12px }
 }
+.checkrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px }
+.checkrow .secondary { width: auto; min-height: 44px; padding: 0 16px }
+.checkrow .pass { color: var(--ok); font-weight: 700 }
+fieldset.rate { border: 0; padding: 0; margin: 14px 0 4px }
+fieldset.rate legend { font-weight: 600; margin-bottom: 6px }
+fieldset.rate .seg button { min-height: 44px; font-weight: 700 }
+.rate-ends { display: flex; justify-content: space-between; margin: 4px 2px 0 }
+.fc-list { list-style: none; padding: 0; margin: 8px 0 }
+.fc-list li { display: grid; grid-template-columns: 1fr 90px 32px; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 15px }
+.fc-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden }
+.fc-bar i { display: block; height: 100%; background: var(--sea) }
+.family h2 { margin-top: 0 }

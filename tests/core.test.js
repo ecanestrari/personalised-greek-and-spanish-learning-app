@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkTyped, tiles } from '../js/text.js';
 import { review, retrievability } from '../js/srs.js';
-import { indexCourse, buildSession, recordAnswer, currentUnit, skipReading } from '../js/course.js';
+import { indexCourse, buildSession, recordAnswer, currentUnit, skipReading, rng } from '../js/course.js';
 import { personalise } from '../js/personalise.js';
 
 const raw = id => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url)));
@@ -157,4 +157,38 @@ test('own phrases join reviews and only their own course', async () => {
   const s = buildSession(c, p, { minutes: 5, mode: 'silent', seed: 3, now });
   const mine = s.filter(x => x.ex?.item === 'mx1').map(x => x.ex.type);
   assert.ok(mine.includes('build') && mine.includes('meaning'), mine.join());
+});
+
+test('verb tables and generated verb drills are well formed', async () => {
+  const { verbDrill, rng } = await import('../js/course.js');
+  for (const C of [course, spanish]) {
+    assert.ok(C.verbs.length >= 10 && C.persons.length >= 5);
+    for (const v of C.verbs) {
+      assert.equal(v.forms.length, C.persons.length, v.id);
+      assert.ok(C.grammarById[v.tag] && C.units.some(u => u.id === v.unit), v.id);
+      for (let seed = 1; seed < 8; seed++) {
+        const d = verbDrill(C, v, rng(seed));
+        assert.equal(d.options.filter(o => o.ok).length, 1, v.id);
+        assert.equal(new Set(d.options.map(o => o.t)).size, d.options.length, v.id + ' duplicate options');
+        assert.ok(d.options.length >= 3 && d.options.every(o => o.why) && d.prompt.includes('___'));
+      }
+    }
+  }
+});
+
+test('dictation only in audio mode, only for well-known phrases; unit check shape', async () => {
+  const { unitCheck, canCheck } = await import('../js/course.js');
+  const p = blank(); skipReading(course, p);
+  const u1 = course.items.filter(i => i.unit === 'u1');
+  const now = Date.now();
+  for (const i of u1) { p.seen[i.id] = 1; p.cards[`${i.id}:rec`] = { s: 10, d: 4, last: now - 20 * 864e5, due: now - 1, reps: 3, lapses: 0 }; }
+  const types = mode => [1, 2, 3, 4, 5, 6].flatMap(seed => buildSession(course, p, { minutes: 30, mode, seed, now })).map(x => x.ex?.type);
+  assert.ok(types('audio').includes('dictation'));
+  assert.ok(!types('silent').includes('dictation'));
+  assert.ok(canCheck(course, p, 'u1') && !canCheck(course, p, 'u2') && !canCheck(course, p, 'u0'));
+  const chk = unitCheck(course, p, 'u1', 'audio', rng(9));
+  assert.equal(chk.length, 11);
+  assert.equal(chk.filter(x => x.ex.type === 'dictation').length, 2);
+  assert.equal(chk.filter(x => x.ex.type === 'drill').length, 3);
+  assert.equal(unitCheck(course, p, 'u1', 'silent', rng(9)).filter(x => x.ex.type === 'dictation').length, 0);
 });

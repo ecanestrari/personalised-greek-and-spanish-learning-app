@@ -55,6 +55,9 @@ function makeExercise(course, item, skill, mode, p, rnd) {
       options: shuffle([item.tr, ...distractors(course, item, 'tr', rnd)], rnd) };
   }
   if (skill === 'rec') {
+    // Once a phrase is well known, sometimes ask for it by ear: listen and write it down.
+    if (mode === 'audio' && card && card.s >= 3 && rnd() < 0.35)
+      return { ...base, type: 'dictation', prompt: item.t, answer: item.t, accepted: [item.t, ...(item.alt || [])] };
     const listen = mode === 'audio' && rnd() < 0.5;
     return { ...base, type: listen ? 'listen' : 'meaning', prompt: item.t, answer: item.en,
       options: shuffle([item.en, ...distractors(course, item, 'en', rnd)], rnd) };
@@ -69,7 +72,54 @@ function makeExercise(course, item, skill, mode, p, rnd) {
   return { ...base, type: 'type', prompt: item.en, answer: item.t, accepted: [item.t, ...(item.alt || [])] };
 }
 
-function drillExercise(d, rnd) {
+/**
+ * A verb-form drill, generated from a verb table: pick a person, offer that form
+ * and three other forms of the same verb. Every wrong option explains itself.
+ */
+export function verbDrill(course, v, rnd) {
+  const P = course.persons;
+  const k = Math.floor(rnd() * v.forms.length);
+  const right = v.forms[k];
+  const others = [...new Set(v.forms.filter(f => f !== right))];
+  const who = f => { const j = v.forms.indexOf(f); return `${P[j].t} (${P[j].en})`; };
+  return { id: v.id, unit: v.unit, tag: v.tag, prompt: `${P[k].t} ___`,
+    hint: `${v.verb} (${v.en}), ${v.tense}: ‘${P[k].en}’`,
+    options: [{ t: right, ok: true, why: `${P[k].t}: ${right}. The full set: ${v.forms.join(', ')}.` },
+      ...pickN(others, 3, rnd).map(f => ({ t: f, why: `That's the form for ${who(f)}.` }))] };
+}
+
+/** Hand-written drills plus generated verb drills, for the given tags and units. */
+export function drillPool(course, tags, units, rnd) {
+  return [...course.drills.filter(d => tags.has(d.tag) && units.has(d.unit)),
+    ...(course.verbs || []).filter(v => tags.has(v.tag) && units.has(v.unit)).map(v => verbDrill(course, v, rnd))];
+}
+
+/**
+ * End-of-unit check: production without hints or tiles, some by ear, plus grammar.
+ * No second tries; the score is what you can do now.
+ */
+export function unitCheck(course, p, unitId, mode, rnd = rng()) {
+  const items = shuffle(course.items.filter(i => i.unit === unitId && i.kind !== 'read' && !i.custom), rnd);
+  const steps = [];
+  const nEar = mode === 'audio' ? 2 : 0;
+  for (const i of items.slice(0, 8)) {
+    const ear = steps.length < nEar;
+    steps.push({ kind: 'exercise', ex: ear
+      ? { id: `${i.id}:rec`, item: i.id, skill: 'rec', tags: i.tags || [], type: 'dictation', prompt: i.t, answer: i.t, accepted: [i.t, ...(i.alt || [])] }
+      : { id: `${i.id}:prod`, item: i.id, skill: 'prod', tags: i.tags || [], type: 'type', prompt: i.en, answer: i.t, accepted: [i.t, ...(i.alt || [])] } });
+  }
+  const u = course.units.find(x => x.id === unitId);
+  const drills = drillPool(course, new Set(u.grammar), new Set([unitId]), rnd);
+  for (const d of pickN(drills, 3, rnd)) steps.push({ kind: 'exercise', ex: drillExercise(d, rnd) });
+  return shuffle(steps, rnd);
+}
+
+export const canCheck = (course, p, unitId) => {
+  const items = course.items.filter(i => i.unit === unitId);
+  return items.some(i => i.kind !== 'read') && items.every(i => p.seen[i.id]);
+};
+
+export function drillExercise(d, rnd) {
   return { id: `drill:${d.id}`, type: 'drill', drill: d.id, tags: [d.tag], prompt: d.prompt, hint: d.hint,
     options: shuffle(d.options, rnd) };
 }
@@ -146,10 +196,14 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   const activeTags = new Set([...newItems, ...[...used].map(id => course.byId[id])].flatMap(i => i?.tags || []));
   for (const t of weakTags(p)) activeTags.add(t);
   const unlockedUnits = new Set(course.units.slice(0, course.units.indexOf(unit) + 1).map(u => u.id));
-  const drills = course.drills.filter(d => activeTags.has(d.tag) && unlockedUnits.has(d.unit));
+  const drills = drillPool(course, activeTags, unlockedUnits, rnd);
   const drillDue = drills.filter(d => { const c = p.cards[`drill:${d.id}`]; return !c || c.due <= now; });
   const nDrills = Math.min(drillDue.length, minutes <= 5 ? 1 : minutes <= 15 ? 4 : 7);
-  const drillSteps = pickN(drillDue, nDrills, rnd).map(d => ({ kind: 'exercise', ex: drillExercise(d, rnd) }));
+  // Weak areas first (one drill each), then the rest at random.
+  const weak = weakTags(p), first = [];
+  for (const t of weak) { const d = shuffle(drillDue.filter(x => x.tag === t && !first.includes(x)), rnd)[0]; if (d) first.push(d); }
+  const chosen = [...first, ...shuffle(drillDue.filter(d => !first.includes(d)), rnd)].slice(0, nDrills);
+  const drillSteps = chosen.map(d => ({ kind: 'exercise', ex: drillExercise(d, rnd) }));
 
   // Assemble: new material first (teach, then check), reviews interleaved with drills,
   // then production of today's new items, so recall is spaced within the session.

@@ -4,7 +4,7 @@ import * as clips from './clips.js';
 import * as diag from './diag.js';
 import * as backup from './backup.js';
 import { personalise } from './personalise.js';
-import { backlogInfo } from './course.js';
+import { backlogInfo, unitCheck, canCheck, drillPool } from './course.js';
 import { indexCourse, buildSession, recordAnswer, unitProgress, currentUnit, weakTags, skipReading, skillsFor, rng } from './course.js';
 import { checkTyped, clean, stripAccents } from './text.js';
 import { strength, isDue } from './srs.js';
@@ -65,6 +65,7 @@ function render() {
     case 'lesson': html = viewLessonPage(ui.lesson); break;
     case 'studio': html = viewStudio(); break;
     case 'phrase': html = viewPhrase(); break;
+    case 'family': html = viewFamily(); break;
     default: html = shell(p);
   }
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
@@ -152,7 +153,9 @@ function viewHome(p) {
   </header>
   ${!store.storageWorks() ? `<section class="card warnbox"><b>Progress isn't being saved</b><p class="small">This phone refused to store data. Save a backup file now (Me → Backup), and open the app from the home-screen icon rather than Safari.</p></section>` : ''}
   ${store.backupDue() ? `<section class="card backup-due"><b>Time for a backup</b><p class="small">${store.lastBackup() ? `Last backup ${fmtDay(store.lastBackup())}.` : 'No backup yet.'} One tap saves all progress and recordings to Files or iCloud Drive.</p>
-    <button class="primary" data-act="backup-save">Save backup</button></section>` : ''}
+    <button class="primary" data-act="backup-save">Save backup</button></section>`
+    : familyDue(p) ? `<section class="card backup-due"><b>Time for a family check</b><p class="small">Five minutes of real conversation, scored by the family. It's the best measure of progress.</p>
+    <button class="secondary" data-act="fc-open">Do it now</button></section>` : ''}
   <section class="card start">
     <div class="seg" role="group" aria-label="Session length">
       ${[5, 15, 30].map(m => `<button data-act="len" data-len="${m}" class="${len === m ? 'on' : ''}">${m} min</button>`).join('')}
@@ -224,9 +227,13 @@ function viewCourse(p) {
       <p class="small">${up.seen}/${up.total} met · ${Math.round(up.mastery * 100)}% solid${m ? ` · mission: ${{ planned: 'planned', done: 'done', hard: 'tried', later: 'not yet' }[m.status]}` : ''}</p>
       <ul class="goals">${u.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
       <div class="chips">${u.grammar.map(g => `<button class="chip" data-act="lesson" data-id="${g}">${esc(course.grammarById[g].title)}</button>`).join('')}</div>
+      ${canCheck(course, p, u.id) ? (() => { const c = p.checks[u.id]; return `<div class="checkrow">
+        ${c ? `<span class="small ${c.best >= PASS ? 'pass' : ''}">Unit check: best ${Math.round(c.best * 100)}%${c.best >= PASS ? ' · passed' : ''}</span>` : '<span class="small muted">Ready for the unit check</span>'}
+        <button class="secondary" data-act="unit-check" data-u="${u.id}">${c ? 'Retake' : 'Take the check'}</button></div>`; })() : ''}
     </section>`;
   }).join('')}
-  <p class="small center muted">More units follow: past tense, asking about family, plans, Cyprus travel.</p>`;
+  ${familyCard(p)}
+  <p class="small center muted">More units follow: questions, family, plans, numbers and time.</p>`;
 }
 
 // ---------- library ----------
@@ -286,6 +293,10 @@ function viewPhrase() {
   </form></main>`;
 }
 
+function keepFc() {
+  const f = ui.fc; if (!f) return;
+  for (const [k, id] of [['who', 'fc-who'], ['note', 'fc-note']]) { const el = document.getElementById(id); if (el) f[k] = el.value; }
+}
 // Re-rendering rebuilds the form, so copy what was typed into state first.
 function keepPhraseFields() {
   const f = ui.phrase; if (!f) return;
@@ -414,7 +425,7 @@ function startSession(opts = {}) {
   let steps = opts.steps || buildSession(course, p, { minutes: ui.len || 15, mode });
   if (!steps.length) steps = [{ kind: 'empty' }];
   diag.log('session', `start ${mode} ${ui.len || 15}min ${steps.length} steps${steps.info?.newPaused ? ' (new paused)' : ''}`);
-  S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, retried: new Set(), state: {}, placement: !!opts.placement };
+  S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, retried: new Set(), state: {}, placement: !!opts.placement, check: opts.check || null };
   ui.screen = 'session';
   render();
 }
@@ -508,6 +519,14 @@ function stepExercise(step) {
       if (!st.done) foot = `<button class="primary" data-act="check-build" ${chosen.length ? '' : 'disabled'}>Check</button>`;
       break;
     }
+    case 'dictation':
+      body = `<p class="eyebrow">Listen and write what you hear</p>
+        <div class="phrase listen" ${st.done ? '' : `data-autoplay="${esc(ex.prompt)}"`}>${playBtn(ex.prompt, true)}
+        <button class="link" data-act="play-slow" data-text="${esc(ex.prompt)}">Slower</button></div>
+        <form data-form="typed"><input id="typed" lang="${course.lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+          value="${esc(st.input || '')}" ${st.done ? 'disabled' : 'data-focus'} placeholder="${esc(course.typeHint)}"></form>`;
+      if (!st.done) foot = `<button class="primary" data-act="check-typed">Check</button>`;
+      break;
     case 'type':
       body = `<p class="eyebrow">Write it in ${esc(course.langName)}</p><p class="prompt">${esc(ex.prompt)}</p>
         <form data-form="typed"><input id="typed" lang="${course.lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
@@ -541,6 +560,7 @@ function feedback(ex, st) {
         lines.push(`<button class="link" data-act="lesson-modal" data-id="${course.soundsLesson}">Review the sounds table</button>`);
       } else {
         lines.push(`<p class="el" lang="${course.lang}">${esc(it.t)}</p>`);
+        if (ex.type === 'dictation') lines.push(`<p class="small">${esc(it.en)}</p>`);
         if (st.detail) lines.push(`<p class="small">${esc(st.detail)}</p>`);
       }
       if (it.lit) lines.push(`<p class="small"><span class="muted">Word for word:</span> ${esc(it.lit)}</p>`);
@@ -608,6 +628,7 @@ function stepMission(step) {
 }
 
 function viewSummary() {
+  if (S.check) return viewCheckResult();
   const mins = Math.max(1, Math.round((Date.now() - S.started) / 60000));
   const missed = Object.entries(S.missed).sort((a, b) => b[1] - a[1]).slice(0, 3);
   return `<section class="sbody"><div class="ex summary">${heroArt()}
@@ -615,6 +636,61 @@ function viewSummary() {
     <div class="stats inline"><div><b>${mins}</b><span>min</span></div><div><b>${S.n}</b><span>answers</span></div><div><b>${S.n ? Math.round(S.right / S.n * 100) : 100}%</b><span>right first time</span></div></div>
     ${missed.length ? `<h3>Worth another look</h3><div class="chips">${missed.map(([t]) => course.grammarById[t] ? `<button class="chip warn" data-act="lesson-modal" data-id="${t}">${esc(course.grammarById[t].title)}</button>` : '').join('')}</div>` : ''}
   </div></section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
+}
+
+const PASS = 0.8;
+function viewCheckResult() {
+  const p = P(), u = course.units.find(x => x.id === S.check);
+  const score = S.n ? S.right / S.n : 0, pct = Math.round(score * 100);
+  if (!S.checkSaved) {
+    S.checkSaved = true;
+    const c = (p.checks[u.id] ||= { best: 0, history: [] });
+    c.best = Math.max(c.best, score); c.history.push({ at: Date.now(), score }); c.history = c.history.slice(-10);
+    store.save(); diag.log('check', `${u.id} ${pct}%`);
+  }
+  const missed = Object.entries(S.missed).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return `<section class="sbody"><div class="ex summary">
+    <p class="eyebrow">Unit check · ${esc(u.title)}</p>
+    <h2>${S.right} of ${S.n} · ${pct}%</h2>
+    <p class="lead">${score >= PASS ? 'Passed. You can produce this unit without help.' : 'Not yet. That\'s useful to know: keep doing daily sessions and try again in a few days.'}</p>
+    ${missed.length ? `<h3>${score >= PASS ? 'Still worth a look' : 'Focus on'}</h3><div class="chips">${missed.map(([t]) => course.grammarById[t] ? `<button class="chip warn" data-act="lesson-modal" data-id="${t}">${esc(course.grammarById[t].title)}</button>` : '').join('')}</div>` : ''}
+  </div></section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
+}
+
+// ---------- family check ----------
+const FC_QS = ['I understood what they said', 'They understood me', 'I kept going without switching to English'];
+const fcAvg = c => c.r.reduce((a, b) => a + b, 0) / c.r.length;
+function familyDue(p) {
+  const days = p.log?.length || 0, last = p.familyChecks.at(-1)?.at || 0;
+  return days >= 7 && Date.now() - last > 30 * 86400000;
+}
+function viewFamily() {
+  const p = P(), f = ui.fc || {};
+  return `<main class="screen"><header class="top row"><button class="icon" data-act="fc-close" aria-label="Back">${icon('back')}</button><h1>Family check</h1></header>
+  <section class="card">
+    <p>Talk for five minutes with someone in the family, only in ${esc(course.langName)}, about anything from your current unit. Then ask them to score you honestly. Hand them the phone if that's easier.</p>
+  </section>
+  <form class="card" data-form="fc">
+    <label for="fc-who">Who did you talk to? (optional)</label>
+    <input id="fc-who" maxlength="60" autocomplete="off" value="${esc(f.who || '')}">
+    ${FC_QS.map((q, k) => `<fieldset class="rate"><legend>${esc(q)}</legend><div class="seg">${[1, 2, 3, 4, 5].map(n =>
+      `<button type="button" data-act="fc-rate" data-q="${k}" data-n="${n}" class="${f.r?.[k] === n ? 'on' : ''}" aria-label="${n} of 5">${n}</button>`).join('')}</div>
+      <p class="small muted rate-ends"><span>Hardly</span><span>Easily</span></p></fieldset>`).join('')}
+    <label for="fc-note">What was hard? (optional)</label>
+    <input id="fc-note" maxlength="200" autocomplete="off" value="${esc(f.note || '')}">
+    <button class="primary wide" type="submit" ${f.r && f.r.filter(Boolean).length === 3 ? '' : 'disabled'}>Save</button>
+  </form></main>`;
+}
+function familyCard(p) {
+  const list = p.familyChecks.filter(c => c.course === course.id);
+  return `<section class="card family">
+    <h2>Family check</h2>
+    <p class="small">Once a month: five minutes of real conversation, scored by the family. This is the number that matters.</p>
+    ${list.length ? `<ul class="fc-list">${list.slice(-6).reverse().map(c => `<li><span>${esc(fmtDay(c.at))}${c.who ? ` · ${esc(c.who)}` : ''}</span>
+      <span class="fc-bar"><i style="width:${fcAvg(c) / 5 * 100}%"></i></span><b>${fcAvg(c).toFixed(1)}</b></li>`).join('')}</ul>
+      <p class="small muted">Out of 5: understanding them, being understood, and keeping going.</p>` : ''}
+    <button class="secondary" data-act="fc-open">Do a family check</button>
+  </section>`;
 }
 
 const fmtDay = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
@@ -752,7 +828,7 @@ function grade(ex, g) {
   if (g === 1) {
     for (const t of ex.tags || []) S.missed[t] = (S.missed[t] || 0) + 1;
     // Re-ask once, a few steps later, in a fresh form.
-    if (!S.retried.has(ex.id)) {
+    if (!S.retried.has(ex.id) && !S.check) {
       S.retried.add(ex.id);
       const at = Math.min(S.steps.length, S.i + 4);
       const retry = ex.type === 'drill' ? { ...ex, options: [...ex.options].reverse() }
@@ -823,6 +899,16 @@ $app.addEventListener('submit', async e => {
     store.save();
     await loadCourse(P().course);
     ui.screen = 'home'; ui.tab = 'home'; render();
+  } else if (f.dataset.form === 'fc') {
+    keepFc();
+    const fc = ui.fc;
+    if (fc.r.filter(Boolean).length === 3) {
+      P().familyChecks.push({ at: Date.now(), course: course.id, who: fc.who.trim(), r: fc.r, note: fc.note.trim() });
+      store.save(); diag.log('family', 'check saved');
+      ui.fc = null; ui.screen = 'home'; ui.tab = 'course';
+      ui.modal = { kind: 'info', title: 'Saved', text: 'Do another in about a month. If something was hard, note it under Phrases → I wanted to say, and turn it into a phrase.' };
+      render();
+    }
   } else if (f.dataset.form === 'phrase') {
     savePhrase();
   } else if (f.dataset.form === 'gap') {
@@ -880,9 +966,9 @@ async function handle(act, t = {}) {
     case 'start': startSession(); break;
     case 'placement': startSession({ steps: placementSteps(), placement: true }); break;
     case 'practise-tag': {
-      const drills = course.drills.filter(x => x.tag === d.tag);
-      const items = course.items.filter(i => (i.tags || []).includes(d.tag) && p.seen[i.id]).slice(0, 4);
       const r = rng();
+      const drills = drillPool(course, new Set([d.tag]), new Set(course.units.map(u => u.id)), r).slice(0, 8);
+      const items = course.items.filter(i => (i.tags || []).includes(d.tag) && p.seen[i.id]).slice(0, 4);
       const steps = [...drills.map(x => ({ kind: 'exercise', ex: { id: `drill:${x.id}`, type: 'drill', drill: x.id, tags: [x.tag], prompt: x.prompt, hint: x.hint, options: [...x.options].sort(() => r() - 0.5) } })),
         ...buildSession(course, p, { minutes: 5, mode: ui.mode || 'audio' }).filter(s => s.kind === 'exercise' && items.some(i => i.id === s.ex.item))];
       startSession({ steps: steps.length ? steps : undefined });
@@ -1036,6 +1122,10 @@ async function handle(act, t = {}) {
       break;
     case 'reset': ui.modal = { kind: 'confirm', title: `Delete ${p.name}'s progress?`, text: 'This removes this learner and all their progress from this device. It cannot be undone unless you have a backup.', yes: 'Delete', danger: true, then: 'reset' }; render(); break;
     case 'libunit': ui.libUnit = d.u; render(); break;
+    case 'unit-check': startSession({ steps: unitCheck(course, p, d.u, ui.mode || 'audio'), check: d.u }); break;
+    case 'fc-open': ui.fc = { r: [] }; ui.screen = 'family'; render(); break;
+    case 'fc-close': ui.fc = null; ui.screen = 'home'; ui.tab = 'course'; render(); break;
+    case 'fc-rate': keepFc(); ui.fc.r[+d.q] = +d.n; renderKeep(); break;
     case 'phrase-new': {
       const g = d.gap && p.gaps.find(x => x.id === d.gap);
       ui.phrase = { t: '', en: g ? g.text : '', note: '', gap: g?.id }; ui.screen = 'phrase'; render(); break;
@@ -1110,7 +1200,7 @@ async function handle(act, t = {}) {
 function renderKeep() {
   const y = window.scrollY;
   const p = P();
-  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'studio' ? viewStudio() : ui.screen === 'phrase' ? viewPhrase() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
+  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'studio' ? viewStudio() : ui.screen === 'phrase' ? viewPhrase() : ui.screen === 'family' ? viewFamily() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
   window.scrollTo(0, y);
 }

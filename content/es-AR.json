@@ -1954,5 +1954,209 @@
   }
  ],
  "accentName": "Argentinian",
- "accentWarning": "Your phone's Spanish voice isn't Argentinian, so ll and y will sound like ‘y’, not ‘sh’. Trust the written guide until a native speaker records the phrases (Me → Native voice)."
+ "accentWarning": "Your phone's Spanish voice isn't Argentinian, so ll and y will sound like ‘y’, not ‘sh’. Trust the written guide until a native speaker records the phrases (Me → Native voice).",
+ "persons": [
+  {
+   "t": "yo",
+   "en": "I"
+  },
+  {
+   "t": "vos",
+   "en": "you"
+  },
+  {
+   "t": "él / ella / usted",
+   "en": "he / she (or usted)"
+  },
+  {
+   "t": "nosotros",
+   "en": "we"
+  },
+  {
+   "t": "ustedes / ellos",
+   "en": "you all / they"
+  }
+ ],
+ "verbs": [
+  {
+   "id": "v-hablar",
+   "unit": "s1",
+   "tag": "s-voseo",
+   "verb": "hablar",
+   "en": "speak",
+   "tense": "present",
+   "forms": [
+    "hablo",
+    "hablás",
+    "habla",
+    "hablamos",
+    "hablan"
+   ]
+  },
+  {
+   "id": "v-querer",
+   "unit": "s1",
+   "tag": "s-voseo",
+   "verb": "querer",
+   "en": "want",
+   "tense": "present",
+   "forms": [
+    "quiero",
+    "querés",
+    "quiere",
+    "queremos",
+    "quieren"
+   ]
+  },
+  {
+   "id": "v-vivir",
+   "unit": "s1",
+   "tag": "s-voseo",
+   "verb": "vivir",
+   "en": "live",
+   "tense": "present",
+   "forms": [
+    "vivo",
+    "vivís",
+    "vive",
+    "vivimos",
+    "viven"
+   ]
+  },
+  {
+   "id": "v-ser",
+   "unit": "s1",
+   "tag": "s-ser-estar",
+   "verb": "ser",
+   "en": "be",
+   "tense": "present",
+   "forms": [
+    "soy",
+    "sos",
+    "es",
+    "somos",
+    "son"
+   ]
+  },
+  {
+   "id": "v-estar",
+   "unit": "s1",
+   "tag": "s-ser-estar",
+   "verb": "estar",
+   "en": "be",
+   "tense": "present",
+   "forms": [
+    "estoy",
+    "estás",
+    "está",
+    "estamos",
+    "están"
+   ]
+  },
+  {
+   "id": "v-tener",
+   "unit": "s3",
+   "tag": "s-tener",
+   "verb": "tener",
+   "en": "have",
+   "tense": "present",
+   "forms": [
+    "tengo",
+    "tenés",
+    "tiene",
+    "tenemos",
+    "tienen"
+   ]
+  },
+  {
+   "id": "v-trabajar-p",
+   "unit": "s4",
+   "tag": "s-preterite",
+   "verb": "trabajar",
+   "en": "work",
+   "tense": "past",
+   "forms": [
+    "trabajé",
+    "trabajaste",
+    "trabajó",
+    "trabajamos",
+    "trabajaron"
+   ]
+  },
+  {
+   "id": "v-comer-p",
+   "unit": "s4",
+   "tag": "s-preterite",
+   "verb": "comer",
+   "en": "eat",
+   "tense": "past",
+   "forms": [
+    "comí",
+    "comiste",
+    "comió",
+    "comimos",
+    "comieron"
+   ]
+  },
+  {
+   "id": "v-ir-p",
+   "unit": "s4",
+   "tag": "s-preterite-irr",
+   "verb": "ir",
+   "en": "go",
+   "tense": "past",
+   "forms": [
+    "fui",
+    "fuiste",
+    "fue",
+    "fuimos",
+    "fueron"
+   ]
+  },
+  {
+   "id": "v-hacer-p",
+   "unit": "s4",
+   "tag": "s-preterite-irr",
+   "verb": "hacer",
+   "en": "do, make",
+   "tense": "past",
+   "forms": [
+    "hice",
+    "hiciste",
+    "hizo",
+    "hicimos",
+    "hicieron"
+   ]
+  },
+  {
+   "id": "v-estar-p",
+   "unit": "s4",
+   "tag": "s-preterite-irr",
+   "verb": "estar",
+   "en": "be",
+   "tense": "past",
+   "forms": [
+    "estuve",
+    "estuviste",
+    "estuvo",
+    "estuvimos",
+    "estuvieron"
+   ]
+  },
+  {
+   "id": "v-tener-p",
+   "unit": "s4",
+   "tag": "s-preterite-irr",
+   "verb": "tener",
+   "en": "have",
+   "tense": "past",
+   "forms": [
+    "tuve",
+    "tuviste",
+    "tuvo",
+    "tuvimos",
+    "tuvieron"
+   ]
+  }
+ ]
 }
