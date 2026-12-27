@@ -320,7 +320,7 @@ function viewLibrary(p) {
   return `<header class="top"><h1>Phrases</h1><p class="muted">${total} phrase${total === 1 ? '' : 's'} so far</p></header>
   <section class="card mine">
     <button class="primary" data-act="phrase-new">Add my own phrase</button>
-    <p class="small muted">Something yiayia always says, or something you wanted to say. It joins your reviews like any course phrase.</p>
+    <p class="small muted">Something the family always says, or something you wanted to say. It joins your reviews like any course phrase.</p>
     <form data-form="gap" class="gapform"><input id="gapin" placeholder="I wanted to say…" maxlength="160" autocomplete="off"><button class="secondary" type="submit">Note it</button></form>
     ${gaps.length ? `<p class="small"><b>Wanted to say</b>. Ask a native speaker how, then make it a phrase:</p>
       <ul class="gaps">${gaps.map(g => `<li><span>${esc(g.text)}</span><button class="link" data-act="phrase-new" data-gap="${g.id}">Make phrase</button><button class="link danger" data-act="gap-del" data-id="${g.id}" aria-label="Remove">✕</button></li>`).join('')}</ul>` : ''}
@@ -500,7 +500,7 @@ function startSession(opts = {}) {
   let steps = opts.steps || buildSession(course, p, { minutes: ui.len || 15, mode });
   if (!steps.length) steps = [{ kind: 'empty' }];
   diag.log('session', `start ${mode} ${ui.len || 15}min ${steps.length} steps${steps.info?.newPaused ? ' (new paused)' : ''}`);
-  S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, retried: new Set(), state: {}, hist: {}, placement: !!opts.placement, check: opts.check || null };
+  S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, nailed: [], retried: new Set(), state: {}, hist: {}, placement: !!opts.placement, check: opts.check || null };
   ui.screen = 'session';
   render();
 }
@@ -511,7 +511,7 @@ function viewSession() {
   const head = `<header class="shead"><button class="icon" data-act="${step ? 'quit' : 'finish'}" aria-label="End session">${icon('close')}</button>
     ${step ? `<button class="icon" data-act="step-back" aria-label="Previous step" ${S.i ? '' : 'disabled'}>${icon('back')}</button>` : ''}
     ${bar(step ? prog : 1)}<span class="small">${step ? `${S.i + 1}/${S.steps.length}` : ''}</span></header>`;
-  if (!step) return head + viewSummary();
+  if (!step) return `<main class="session enter">${head}${viewSummary()}</main>`;
   let body = '', foot = '';
   switch (step.kind) {
     case 'lesson': ({ body, foot } = stepLesson(step)); break;
@@ -747,8 +747,10 @@ function viewSummary() {
   const mins = Math.max(1, Math.round((Date.now() - S.started) / 60000));
   const missed = Object.entries(S.missed).sort((a, b) => b[1] - a[1]).slice(0, 3);
   return `<section class="sbody"><div class="ex summary">${heroArt()}
-    <h2>${esc(course.praise)}</h2>
+    <h2>${S.n && S.right / S.n < 0.6 ? 'A tough one, and useful' : esc(course.praise)}</h2>
+    ${S.n && S.right / S.n < 0.6 ? '<p class="lead">What you missed comes back soon. Struggling to remember is what builds memory.</p>' : ''}
     <div class="stats inline"><div><b>${mins}</b><span>min</span></div><div><b>${S.n}</b><span>answers</span></div><div><b>${S.n ? Math.round(S.right / S.n * 100) : 100}%</b><span>right first time</span></div></div>
+    ${S.nailed.length ? `<h3>You produced these yourself</h3><ul class="nailed">${S.nailed.slice(-4).map(id => course.byId[id]).map(i => `<li>${playBtn(i.t)}<div><p class="el" lang="${course.lang}">${esc(i.t)}</p><p class="small muted">${esc(i.en)}</p></div></li>`).join('')}</ul>` : ''}
     ${missed.length ? `<h3>Worth another look</h3><div class="chips">${missed.map(([t]) => course.grammarById[t] ? `<button class="chip warn" data-act="lesson-modal" data-id="${t}">${esc(course.grammarById[t].title)}</button>` : '').join('')}</div>` : ''}
   </div>${backupPrompt()}</section><footer class="sfoot"><button class="primary" data-act="finish">Done</button></footer>`;
 }
@@ -953,6 +955,7 @@ function grade(ex, g) {
   recordAnswer(p, ex, g);
   S.n++;
   if (g >= 2 && !S.retried.has(ex.id)) S.right++;
+  if (g === 3 && !S.retried.has(ex.id) && ['say', 'type', 'dictation', 'build'].includes(ex.type) && course.byId[ex.item] && !S.nailed.includes(ex.item)) S.nailed.push(ex.item);
   if (g === 1) {
     for (const t of ex.tags || []) S.missed[t] = (S.missed[t] || 0) + 1;
     // Re-ask once, a few steps later, in a fresh form.

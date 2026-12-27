@@ -270,3 +270,7 @@ fieldset.rate .seg button { min-height: 44px; font-weight: 700 }
 .cheat-g { margin-top: 14px }
 .news { list-style: none; padding: 0; margin: 12px 0 18px } .news li { margin: 0 0 12px } .news p { margin: 2px 0 0 }
 .filebtn { text-align: center; justify-content: center }
+.band .art .house, .band .art .door, .band .art .roof { display: none }
+.stats.inline { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.nailed { list-style: none; padding: 0; margin: 8px 0 18px } .nailed li { display: flex; gap: 12px; align-items: center; margin: 0 0 10px } .nailed p { margin: 0 } .nailed .play { width: 40px; height: 40px }
+.summary h2 { text-align: center } .summary .lead { text-align: center }
