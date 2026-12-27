@@ -877,7 +877,10 @@
     "g-formal"
    ],
    "note": "Use with yiayia and anyone older. Also works as goodbye.",
-   "t": "Γεια σας."
+   "t": "Γεια σας.",
+   "alt": [
+    "Χαίρετε."
+   ]
   },
   {
    "id": "a02",
@@ -888,7 +891,10 @@
    "tags": [
     "g-formal"
    ],
-   "t": "Γεια σου."
+   "t": "Γεια σου.",
+   "alt": [
+    "Γεια."
+   ]
   },
   {
    "id": "a03",
@@ -905,7 +911,10 @@
    "variant": {
     "t": "Ίντα κάμνετε;",
     "note": "Cypriot: ίντα = τι, κάμνω = κάνω."
-   }
+   },
+   "alt": [
+    "Πώς είστε;"
+   ]
   },
   {
    "id": "a04",
@@ -916,7 +925,11 @@
    "tags": [
     "g-formal"
    ],
-   "t": "Καλά, ευχαριστώ. Εσείς;"
+   "t": "Καλά, ευχαριστώ. Εσείς;",
+   "alt": [
+    "Καλά είμαι, ευχαριστώ. Εσείς;",
+    "Καλά, ευχαριστώ. Και εσείς;"
+   ]
   },
   {
    "id": "a05",
@@ -928,7 +941,12 @@
     "g-clitic",
     "g-present"
    ],
-   "t": "Με λένε {me}."
+   "t": "Με λένε {me}.",
+   "alt": [
+    "Είμαι ο {me}.",
+    "Είμαι η {me}.",
+    "Το όνομά μου είναι {me}."
+   ]
   },
   {
    "id": "a06",
@@ -937,7 +955,11 @@
    "es": "Mucho gusto.",
    "lit": "I-rejoice much",
    "tags": [],
-   "t": "Χαίρω πολύ."
+   "t": "Χαίρω πολύ.",
+   "alt": [
+    "Χάρηκα.",
+    "Χάρηκα πολύ."
+   ]
   },
   {
    "id": "a07",
@@ -949,7 +971,8 @@
     "g-present"
    ],
    "alt": [
-    "Μιλώ λίγα ελληνικά."
+    "Μιλώ λίγα ελληνικά.",
+    "Ξέρω λίγα ελληνικά."
    ],
    "note": "‘Greek’ as a language is plural in Greek: τα ελληνικά, so it's λίγα, not λίγο.",
    "t": "Μιλάω λίγα ελληνικά."
@@ -978,7 +1001,12 @@
    "lit": "more slowly, please",
    "tags": [],
    "note": "Probably the most useful phrase in this unit. Use it without embarrassment.",
-   "t": "Πιο σιγά, παρακαλώ."
+   "t": "Πιο σιγά, παρακαλώ.",
+   "alt": [
+    "Πιο αργά, παρακαλώ.",
+    "Λίγο πιο σιγά, παρακαλώ.",
+    "Λίγο πιο αργά, παρακαλώ."
+   ]
   },
   {
    "id": "a10",
@@ -990,7 +1018,10 @@
     "g-clitic"
    ],
    "note": "Point at anything and ask. It turns every visit into a lesson, and yiayia will enjoy it.",
-   "t": "Πώς το λένε αυτό στα ελληνικά;"
+   "t": "Πώς το λένε αυτό στα ελληνικά;",
+   "alt": [
+    "Πώς λέγεται αυτό στα ελληνικά;"
+   ]
   },
   {
    "id": "a11",
@@ -1002,7 +1033,10 @@
     "g-present"
    ],
    "note": "στο = σε + το (in the). Cities take the article in Greek: το Λονδίνο, η Λευκωσία.",
-   "t": "Μένω στο Λονδίνο."
+   "t": "Μένω στο Λονδίνο.",
+   "alt": [
+    "Ζω στο Λονδίνο."
+   ]
   },
   {
    "id": "a12",
@@ -1012,7 +1046,12 @@
    "lit": "yes, certainly",
    "tags": [],
    "note": "Ναι sounds like ‘ne’ and means YES.",
-   "t": "Ναι, βέβαια."
+   "t": "Ναι, βέβαια.",
+   "alt": [
+    "Ναι, φυσικά.",
+    "Βέβαια.",
+    "Φυσικά."
+   ]
   },
   {
    "id": "b01",
@@ -1035,7 +1074,11 @@
     "g-gender"
    ],
    "note": "Neuter νόστιμο because you mean ‘it’, the food in general.",
-   "t": "Είναι πολύ νόστιμο!"
+   "t": "Είναι πολύ νόστιμο!",
+   "alt": [
+    "Είναι νοστιμότατο!",
+    "Πολύ νόστιμο!"
+   ]
   },
   {
    "id": "b03",
@@ -1052,7 +1095,12 @@
    "variant": {
     "t": "Θέλεις τζι άλλο;",
     "note": "Cypriot softens κ before e or i to τζ: κι → τζι, και → τζαι."
-   }
+   },
+   "alt": [
+    "Θέλεις λίγο ακόμα;",
+    "Θες κι άλλο;",
+    "Θέλεις άλλο;"
+   ]
   },
   {
    "id": "b04",
@@ -1061,7 +1109,10 @@
    "es": "Sí, un poquito, por favor.",
    "lit": "yes, a-little, please",
    "tags": [],
-   "t": "Ναι, λίγο, παρακαλώ."
+   "t": "Ναι, λίγο, παρακαλώ.",
+   "alt": [
+    "Ναι, λίγο ακόμα, παρακαλώ."
+   ]
   },
   {
    "id": "b05",
@@ -1073,7 +1124,11 @@
     "g-negation"
    ],
    "note": "χόρτασα is past tense: ‘I have become full’. Expect it to be ignored the first time.",
-   "t": "Όχι, ευχαριστώ, χόρτασα."
+   "t": "Όχι, ευχαριστώ, χόρτασα.",
+   "alt": [
+    "Όχι ευχαριστώ, είμαι χορτάτος.",
+    "Όχι ευχαριστώ, είμαι χορτάτη."
+   ]
   },
   {
    "id": "b06",
@@ -1096,7 +1151,10 @@
     "g-present"
    ],
    "note": "No ‘de’: λίγο ψωμί, a little bread.",
-   "t": "Μου δίνεις λίγο ψωμί;"
+   "t": "Μου δίνεις λίγο ψωμί;",
+   "alt": [
+    "Μου δίνετε λίγο ψωμί;"
+   ]
   },
   {
    "id": "b08",
@@ -1133,7 +1191,11 @@
     "g-formal"
    ],
    "note": "Ask this and then listen. It is the best listening practice you'll get.",
-   "t": "Πώς το φτιάχνετε;"
+   "t": "Πώς το φτιάχνετε;",
+   "alt": [
+    "Πώς το κάνετε;",
+    "Πώς το φτιάχνεις;"
+   ]
   },
   {
    "id": "b11",
@@ -1144,7 +1206,10 @@
    "tags": [
     "g-gender"
    ],
-   "t": "Το φαγητό είναι υπέροχο."
+   "t": "Το φαγητό είναι υπέροχο.",
+   "alt": [
+    "Το φαγητό είναι καταπληκτικό."
+   ]
   },
   {
    "id": "b12",
@@ -1155,7 +1220,11 @@
    "tags": [
     "g-possessive"
    ],
-   "t": "Στην υγειά μας!"
+   "t": "Στην υγειά μας!",
+   "alt": [
+    "Γεια μας!",
+    "Στην υγεία μας!"
+   ]
   },
   {
    "id": "c01",
@@ -1202,7 +1271,10 @@
    "tags": [
     "g-middle"
    ],
-   "t": "Κοιμάται τώρα."
+   "t": "Κοιμάται τώρα.",
+   "alt": [
+    "Τώρα κοιμάται."
+   ]
   },
   {
    "id": "c05",
@@ -1214,7 +1286,10 @@
     "g-present"
    ],
    "note": "Greek uses a verb, πεινάω, where Spanish uses ‘tener hambre’. Same for διψάω (be thirsty).",
-   "t": "Πεινάει."
+   "t": "Πεινάει.",
+   "alt": [
+    "Πεινά."
+   ]
   },
   {
    "id": "c06",
@@ -1250,7 +1325,11 @@
    "tags": [
     "g-possessive"
    ],
-   "t": "Μοιάζει στη μαμά του."
+   "t": "Μοιάζει στη μαμά του.",
+   "alt": [
+    "Μοιάζει με τη μαμά του.",
+    "Μοιάζει της μαμάς του."
+   ]
   },
   {
    "id": "c09",
@@ -1296,7 +1375,10 @@
    "tags": [
     "g-present"
    ],
-   "t": "Ευχαριστούμε!"
+   "t": "Ευχαριστούμε!",
+   "alt": [
+    "Σας ευχαριστούμε!"
+   ]
   },
   {
    "id": "p01",
@@ -1323,7 +1405,8 @@
    ],
    "es": "¿Qué hiciste ayer?",
    "alt": [
-    "Τι έκανες χτες;"
+    "Τι έκανες χτες;",
+    "Τι έκανες εχθές;"
    ],
    "note": "χθες and χτες are both correct."
   },
@@ -1348,7 +1431,8 @@
    ],
    "es": "Ayer trabajé mucho.",
    "alt": [
-    "Χτες δούλεψα πολύ."
+    "Χτες δούλεψα πολύ.",
+    "Εχθές δούλεψα πολύ."
    ]
   },
   {
@@ -1379,7 +1463,10 @@
    "tags": [
     "g-past-be"
    ],
-   "es": "La comida estuvo riquísima."
+   "es": "La comida estuvo riquísima.",
+   "alt": [
+    "Το φαγητό ήταν νοστιμότατο."
+   ]
   },
   {
    "id": "p08",
@@ -1404,7 +1491,10 @@
     "g-negation"
    ],
    "es": "El nene no durmió bien.",
-   "note": "-μαι verbs take -θηκα in the past: κοιμάμαι → κοιμήθηκα."
+   "note": "-μαι verbs take -θηκα in the past: κοιμάμαι → κοιμήθηκα.",
+   "alt": [
+    "Το μωρό δεν κοιμήθηκε καλά."
+   ]
   },
   {
    "id": "p10",
@@ -1425,7 +1515,10 @@
     "g-aorist-irr"
    ],
    "es": "¿Cuándo llegaron?",
-   "lit": "when did-you-come"
+   "lit": "when did-you-come",
+   "alt": [
+    "Πότε φτάσατε;"
+   ]
   },
   {
    "id": "p12",
@@ -1439,7 +1532,10 @@
    "variant": {
     "t": "Ήρταμεν το Σάββατο.",
     "note": "Cypriot: ήρτα = ήρθα, and the final -ν stays."
-   }
+   },
+   "alt": [
+    "Φτάσαμε το Σάββατο."
+   ]
   },
   {
    "id": "p13",
@@ -1473,7 +1569,11 @@
    ],
    "es": "La pasamos muy bien.",
    "lit": "we-passed very nicely",
-   "note": "Say it as you leave. περνάω = pasar, as in pasarla bien."
+   "note": "Say it as you leave. περνάω = pasar, as in pasarla bien.",
+   "alt": [
+    "Περάσαμε πολύ καλά.",
+    "Περάσαμε υπέροχα."
+   ]
   },
   {
    "id": "p16",
@@ -1482,7 +1582,10 @@
    "en": "Speak soon! / See you!",
    "tags": [],
    "es": "¡Nos vemos!",
-   "lit": "them we-say"
+   "lit": "them we-say",
+   "alt": [
+    "Θα τα πούμε!"
+   ]
   }
  ],
  "drills": [
@@ -2147,6 +2250,275 @@
      "why": "περιμένω is present. Greek uses the present for arrangements, like Spanish ‘los espero el domingo’."
     }
    ]
+  },
+  {
+   "id": "dl1b",
+   "unit": "u1",
+   "title": "On the phone with an uncle",
+   "lines": [
+    {
+     "who": "Θείος",
+     "t": "Γεια σου! Τι κάνεις;",
+     "en": "Hi! How are you?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Καλά, ευχαριστώ. Εσείς;",
+     "en": "Fine, thanks. And you?"
+    },
+    {
+     "who": "Θείος",
+     "t": "Πολύ καλά! Πού μένεις;",
+     "en": "Very well! Where do you live?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δεν καταλαβαίνω. Πιο σιγά, παρακαλώ.",
+     "en": "I don't understand. Slower, please."
+    },
+    {
+     "who": "Θείος",
+     "t": "Πού… μένεις;",
+     "en": "Where… do you live?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Μένω στο Λονδίνο.",
+     "en": "I live in London."
+    },
+    {
+     "who": "Θείος",
+     "t": "Α, στο Λονδίνο! Μπράβο!",
+     "en": "Ah, in London! Well done!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What did the uncle ask twice?",
+     "options": [
+      "Where you live",
+      "How old you are",
+      "What your name is"
+     ],
+     "answer": 0,
+     "why": "Πού = where, μένεις = you live."
+    },
+    {
+     "q": "What do you do when it's too fast?",
+     "options": [
+      "Say you don't understand and ask for slower",
+      "Switch to English",
+      "Say yes and hope"
+     ],
+     "answer": 0,
+     "why": "Δεν καταλαβαίνω, then Πιο σιγά, παρακαλώ. Those two keep any conversation alive."
+    }
+   ]
+  },
+  {
+   "id": "dl2b",
+   "unit": "u2",
+   "title": "Refusing food, and failing",
+   "lines": [
+    {
+     "who": "Θεία",
+     "t": "Θέλεις κι άλλο;",
+     "en": "Do you want some more?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Όχι, ευχαριστώ, χόρτασα.",
+     "en": "No thanks, I'm full."
+    },
+    {
+     "who": "Θεία",
+     "t": "Λίγο! Φάε, φάε!",
+     "en": "Just a little! Eat, eat!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, λίγο, παρακαλώ.",
+     "en": "Yes, a little, please."
+    },
+    {
+     "who": "Θεία",
+     "t": "Σου αρέσει;",
+     "en": "Do you like it?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Μου αρέσει πολύ! Πώς το φτιάχνετε;",
+     "en": "I like it a lot! How do you make it?"
+    },
+    {
+     "who": "Θεία",
+     "t": "Με λεμόνι και πολλή αγάπη!",
+     "en": "With lemon and a lot of love!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who does Σου αρέσει; ask about?",
+     "options": [
+      "You",
+      "Her",
+      "The food's maker"
+     ],
+     "answer": 0,
+     "why": "σου = to you: does it please you? You answer with μου."
+    },
+    {
+     "q": "What's in the recipe?",
+     "options": [
+      "Lemon and love",
+      "Rice and mince",
+      "Bread and halloumi"
+     ],
+     "answer": 0,
+     "why": "λεμόνι = lemon, αγάπη = love."
+    }
+   ]
+  },
+  {
+   "id": "dl3b",
+   "unit": "u3",
+   "title": "Why is he crying?",
+   "lines": [
+    {
+     "who": "Γιαγιά",
+     "t": "Γιατί κλαίει ο μικρός;",
+     "en": "Why is the little one crying?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Κλαίει γιατί είναι κουρασμένος.",
+     "en": "He's crying because he's tired."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Μήπως πεινάει;",
+     "en": "Maybe he's hungry?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Όχι, δεν πεινάει. Θέλετε να τον κρατήσετε;",
+     "en": "No, he isn't hungry. Would you like to hold him?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Βέβαια! Έλα, αγάπη μου. Α, κοιμάται!",
+     "en": "Of course! Come here, my love. Ah, he's asleep!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, κοιμάται τώρα. Ευχαριστούμε!",
+     "en": "Yes, he's sleeping now. Thank you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why is he crying?",
+     "options": [
+      "He's tired",
+      "He's hungry",
+      "He wants grandma"
+     ],
+     "answer": 0,
+     "why": "κουρασμένος = tired. Yiayia guesses hunger (πεινάει), and you say no."
+    },
+    {
+     "q": "γιατί appears twice. What does it mean?",
+     "options": [
+      "First ‘why’, then ‘because’",
+      "‘Why’ both times",
+      "‘Because’ both times"
+     ],
+     "answer": 0,
+     "why": "Same word for both, like por qué / porque said aloud."
+    }
+   ]
+  },
+  {
+   "id": "dl4b",
+   "unit": "u4",
+   "title": "We came on Saturday",
+   "lines": [
+    {
+     "who": "Θεία",
+     "t": "Καλώς ήρθατε! Πότε ήρθατε;",
+     "en": "Welcome! When did you get here?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ήρθαμε το Σάββατο.",
+     "en": "We came on Saturday."
+    },
+    {
+     "who": "Θεία",
+     "t": "Και τι κάνατε χθες;",
+     "en": "And what did you do yesterday?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είδαμε τους φίλους μας. Φάγαμε πολύ καλά!",
+     "en": "We saw our friends. We ate really well!"
+    },
+    {
+     "who": "Θεία",
+     "t": "Κοιμήθηκε καλά ο μικρός;",
+     "en": "Did the little one sleep well?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Όχι, δεν κοιμήθηκε καλά. Ήμασταν κουρασμένοι.",
+     "en": "No, he didn't sleep well. We were tired."
+    },
+    {
+     "who": "Θεία",
+     "t": "Καθίστε, καθίστε! Θέλετε καφέ;",
+     "en": "Sit, sit! Would you like coffee?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, ευχαριστούμε! Φέραμε γλυκά.",
+     "en": "Yes, thank you! We brought sweets."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What did you do yesterday?",
+     "options": [
+      "Saw friends and ate well",
+      "Went to the park",
+      "Slept"
+     ],
+     "answer": 0,
+     "why": "Είδαμε τους φίλους μας (we saw our friends), φάγαμε (we ate)."
+    },
+    {
+     "q": "What does Καθίστε mean here?",
+     "options": [
+      "Sit down",
+      "Eat",
+      "Come in the car"
+     ],
+     "answer": 0,
+     "why": "Καθίστε = sit, said to several people or politely."
+    }
+   ]
   }
  ],
  "lang": "el",
@@ -2431,6 +2803,329 @@
     "ήμασταν",
     "ήσασταν",
     "ήταν"
+   ]
+  }
+ ],
+ "mix": [
+  {
+   "id": "mx-u1-1",
+   "unit": "u1",
+   "t": "Μιλάτε ελληνικά;",
+   "en": "Do you speak Greek? (polite)",
+   "tags": [
+    "g-present",
+    "g-formal"
+   ]
+  },
+  {
+   "id": "mx-u1-2",
+   "unit": "u1",
+   "t": "Δεν μιλάω πολύ καλά ελληνικά.",
+   "en": "I don't speak Greek very well.",
+   "tags": [
+    "g-negation",
+    "g-present"
+   ],
+   "alt": [
+    "Δεν μιλάω ελληνικά πολύ καλά.",
+    "Δεν μιλώ πολύ καλά ελληνικά."
+   ]
+  },
+  {
+   "id": "mx-u1-3",
+   "unit": "u1",
+   "t": "Μένουμε στο Λονδίνο.",
+   "en": "We live in London.",
+   "tags": [
+    "g-present"
+   ],
+   "alt": [
+    "Ζούμε στο Λονδίνο."
+   ]
+  },
+  {
+   "id": "mx-u1-4",
+   "unit": "u1",
+   "t": "Θέλω νερό, παρακαλώ.",
+   "en": "I want water, please.",
+   "tags": [
+    "g-present"
+   ],
+   "alt": [
+    "Θέλω λίγο νερό, παρακαλώ."
+   ]
+  },
+  {
+   "id": "mx-u1-5",
+   "unit": "u1",
+   "t": "Τι κάνεις, γιαγιά;",
+   "en": "How are you, grandma? (familiar)",
+   "tags": [
+    "g-formal"
+   ]
+  },
+  {
+   "id": "mx-u1-6",
+   "unit": "u1",
+   "t": "Δεν θέλω ψωμί, ευχαριστώ.",
+   "en": "I don't want bread, thanks.",
+   "tags": [
+    "g-negation",
+    "g-present"
+   ]
+  },
+  {
+   "id": "mx-u1-7",
+   "unit": "u1",
+   "t": "Πώς σε λένε;",
+   "en": "What's your name? (familiar)",
+   "tags": [
+    "g-clitic"
+   ]
+  },
+  {
+   "id": "mx-u1-8",
+   "unit": "u1",
+   "t": "Θέλετε νερό;",
+   "en": "Do you want water? (polite)",
+   "tags": [
+    "g-formal",
+    "g-present"
+   ],
+   "alt": [
+    "Θέλετε λίγο νερό;"
+   ]
+  },
+  {
+   "id": "mx-u2-1",
+   "unit": "u2",
+   "t": "Θέλετε κι άλλο ψωμί;",
+   "en": "Do you want more bread? (polite)",
+   "tags": [
+    "g-formal"
+   ],
+   "alt": [
+    "Θέλετε άλλο ψωμί;",
+    "Θέλετε λίγο ψωμί ακόμα;"
+   ]
+  },
+  {
+   "id": "mx-u2-2",
+   "unit": "u2",
+   "t": "Δεν μου αρέσει ο καφές.",
+   "en": "I don't like coffee.",
+   "tags": [
+    "g-aresei",
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u2-3",
+   "unit": "u2",
+   "t": "Μου αρέσει πολύ το χαλλούμι.",
+   "en": "I really like halloumi.",
+   "tags": [
+    "g-aresei",
+    "g-gender"
+   ]
+  },
+  {
+   "id": "mx-u2-4",
+   "unit": "u2",
+   "t": "Το ψωμί είναι πολύ νόστιμο.",
+   "en": "The bread is very tasty.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "mx-u2-5",
+   "unit": "u2",
+   "t": "Μου δίνεις λίγο νερό;",
+   "en": "Could you pass me some water? (familiar)",
+   "tags": [
+    "g-aresei"
+   ]
+  },
+  {
+   "id": "mx-u2-6",
+   "unit": "u2",
+   "t": "Σου αρέσει το φαγητό;",
+   "en": "Do you like the food? (familiar)",
+   "tags": [
+    "g-aresei"
+   ]
+  },
+  {
+   "id": "mx-u2-7",
+   "unit": "u2",
+   "t": "Πώς φτιάχνετε τα κουπέπια;",
+   "en": "How do you make koupepia? (polite)",
+   "tags": [
+    "g-formal"
+   ]
+  },
+  {
+   "id": "mx-u2-8",
+   "unit": "u2",
+   "t": "Η σούπα είναι πολύ νόστιμη.",
+   "en": "The soup is very tasty.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "mx-u3-1",
+   "unit": "u3",
+   "t": "Το μωρό κοιμάται τώρα.",
+   "en": "The baby is sleeping now.",
+   "tags": [
+    "g-middle"
+   ]
+  },
+  {
+   "id": "mx-u3-2",
+   "unit": "u3",
+   "t": "Δεν κοιμάται, κλαίει.",
+   "en": "He isn't sleeping, he's crying.",
+   "tags": [
+    "g-negation",
+    "g-middle"
+   ]
+  },
+  {
+   "id": "mx-u3-3",
+   "unit": "u3",
+   "t": "Θέλεις να φας;",
+   "en": "Do you want to eat? (familiar)",
+   "tags": [
+    "g-na"
+   ]
+  },
+  {
+   "id": "mx-u3-4",
+   "unit": "u3",
+   "t": "Πώς λένε το μωρό;",
+   "en": "What's the baby called?",
+   "tags": [
+    "g-clitic"
+   ],
+   "alt": [
+    "Πώς το λένε το μωρό;"
+   ]
+  },
+  {
+   "id": "mx-u3-5",
+   "unit": "u3",
+   "t": "Μοιάζει στη γιαγιά του.",
+   "en": "He looks like his grandma.",
+   "tags": [
+    "g-possessive"
+   ],
+   "alt": [
+    "Μοιάζει με τη γιαγιά του.",
+    "Μοιάζει της γιαγιάς του."
+   ]
+  },
+  {
+   "id": "mx-u3-6",
+   "unit": "u3",
+   "t": "Αυτή είναι η μαμά μου.",
+   "en": "This is my mum.",
+   "tags": [
+    "g-possessive"
+   ]
+  },
+  {
+   "id": "mx-u3-7",
+   "unit": "u3",
+   "t": "Ο γιος μας είναι κουρασμένος.",
+   "en": "Our son is tired.",
+   "tags": [
+    "g-possessive",
+    "g-gender"
+   ]
+  },
+  {
+   "id": "mx-u3-8",
+   "unit": "u3",
+   "t": "Το μωρό δεν πεινάει τώρα.",
+   "en": "The baby isn't hungry now.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u4-1",
+   "unit": "u4",
+   "t": "Χθες φάγαμε πολύ καλά.",
+   "en": "Yesterday we ate really well.",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "mx-u4-2",
+   "unit": "u4",
+   "t": "Πήγατε στο πάρκο;",
+   "en": "Did you go to the park? (to several people)",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "mx-u4-3",
+   "unit": "u4",
+   "t": "Χθες δεν δούλεψα.",
+   "en": "I didn't work yesterday.",
+   "tags": [
+    "g-aorist",
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u4-4",
+   "unit": "u4",
+   "t": "Το μωρό κοιμήθηκε καλά.",
+   "en": "The baby slept well.",
+   "tags": [
+    "g-middle"
+   ]
+  },
+  {
+   "id": "mx-u4-5",
+   "unit": "u4",
+   "t": "Μίλησα με τη γιαγιά.",
+   "en": "I spoke to grandma.",
+   "tags": [
+    "g-aorist"
+   ]
+  },
+  {
+   "id": "mx-u4-6",
+   "unit": "u4",
+   "t": "Είδαμε τη γιαγιά το Σάββατο.",
+   "en": "We saw grandma on Saturday.",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "mx-u4-7",
+   "unit": "u4",
+   "t": "Τι έκανες το Σαββατοκύριακο;",
+   "en": "What did you do at the weekend? (to one friend)",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "mx-u4-8",
+   "unit": "u4",
+   "t": "Ο μικρός ήταν κουρασμένος.",
+   "en": "The little one was tired.",
+   "tags": [
+    "g-past-be"
    ]
   }
  ]

@@ -255,3 +255,16 @@ fieldset.rate .seg button { min-height: 44px; font-weight: 700 }
 .fc-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden }
 .fc-bar i { display: block; height: 100%; background: var(--sea) }
 .family h2 { margin-top: 0 }
+.shead .icon { flex: none } .shead .icon:disabled { opacity: .3 }
+.big-prompt { font-size: 24px; line-height: 1.3 }
+.newmix { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 999px; background: var(--sea-2); font-size: 13px; font-weight: 600 }
+.nudge { background: light-dark(#fff3d1, #3a2f0c); border-radius: 12px; padding: 10px 12px; font-size: 15px }
+.keys { display: flex; gap: 6px; margin: 10px 0 }
+.keys button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 19px; color: inherit }
+.rate3 > * { flex: 1; padding-left: 6px; padding-right: 6px }
+.chat .turn { display: block; font-size: 16px; font-weight: 600 }
+.cheat-link { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; border: 0; color: inherit; font: inherit }
+.cheat-link p { margin: 2px 0 0 } .cheat-link .i { width: 24px; height: 24px; color: var(--sea) }
+.cheat { margin-top: 14px } .cheat .el { font-size: 17px }
+.cover { color: var(--muted); font-weight: 400; font-style: italic; font-size: 15px }
+.cheat-g { margin-top: 14px }

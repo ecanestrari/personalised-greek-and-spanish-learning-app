@@ -6,9 +6,11 @@ import { tiles as split } from './text.js';
 const tilesFor = (course, s) => split(s).map(w => course.proper?.has(w) ? w : w.toLocaleLowerCase(course.lang));
 
 export function indexCourse(c) {
-  const byId = Object.fromEntries(c.items.map(i => [i.id, i]));
+  // "mix" sentences recombine known words. They are never introduced, only met cold.
+  const mix = (c.mix || []).map(m => ({ ...m, kind: 'mix' }));
+  const byId = Object.fromEntries([...c.items, ...mix].map(i => [i.id, i]));
   const grammar = Object.fromEntries(c.grammar.map(g => [g.id, g]));
-  return { ...c, byId, grammarById: grammar };
+  return { ...c, mix, byId, grammarById: grammar };
 }
 
 const cardId = (item, skill) => `${item.id}:${skill}`;
@@ -40,12 +42,20 @@ export function weakTags(p, n = 3) {
 const shuffle = (a, rnd) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pickN = (arr, n, rnd) => shuffle(arr, rnd).slice(0, n);
 
+// Wrong options that look like the right one (shared words, same unit), so an answer
+// can't be picked by elimination.
 function distractors(course, item, field, rnd, n = 3) {
-  const same = course.items.filter(i => i.id !== item.id && i.kind === item.kind && i[field] !== item[field]);
-  const near = same.filter(i => i.unit === item.unit);
-  const pool = near.length >= n ? near : same;
-  return pickN(pool, n, rnd).map(i => i[field]);
+  const isRead = i => i.kind === 'read';
+  const w = i => new Set(tilesFor(course, i.t));
+  const mine = w(item), taken = new Set([item[field]]);
+  const pool = shuffle(course.items.filter(i => i.id !== item.id && isRead(i) === isRead(item) && i[field]), rnd)
+    .filter(i => !taken.has(i[field]) && taken.add(i[field]))
+    .map(i => ({ v: i[field], s: [...w(i)].filter(x => mine.has(x)).length + (i.unit === item.unit ? 0.5 : 0) }))
+    .sort((a, b) => b.s - a.s);
+  return pickN(pool.slice(0, Math.max(n * 2, 6)), n, rnd).map(x => x.v);
 }
+
+const sayExercise = (item, base) => ({ ...base, type: 'say', prompt: item.en, answer: item.t });
 
 function makeExercise(course, item, skill, mode, p, rnd) {
   const card = p.cards[cardId(item, skill)];
@@ -57,17 +67,18 @@ function makeExercise(course, item, skill, mode, p, rnd) {
   if (skill === 'rec') {
     // Once a phrase is well known, sometimes ask for it by ear: listen and write it down.
     if (mode === 'audio' && card && card.s >= 3 && rnd() < 0.35)
-      return { ...base, type: 'dictation', prompt: item.t, answer: item.t, accepted: [item.t, ...(item.alt || [])] };
+      return { ...base, type: 'dictation', prompt: item.t, answer: item.t, accepted: [item.t] };
     const listen = mode === 'audio' && rnd() < 0.5;
     return { ...base, type: listen ? 'listen' : 'meaning', prompt: item.t, answer: item.en,
       options: shuffle([item.en, ...distractors(course, item, 'en', rnd)], rnd) };
   }
-  // production: tiles while fragile, typing once it is growing
+  // production: tiles while fragile, then from memory, aloud or typed
+  if (mode === 'audio' && (card ? rnd() < 0.5 : item.kind === 'mix')) return sayExercise(item, base);
   if (!card || card.s < 3 || rnd() < 0.3) {
     const t = tilesFor(course, item.t);
     const extra = pickN(course.items.filter(i => i.id !== item.id && i.kind !== 'read').flatMap(i => tilesFor(course, i.t))
       .filter(w => !t.includes(w)), Math.min(3, Math.max(2, t.length - 1)), rnd);
-    return { ...base, type: 'build', prompt: item.en, answer: item.t, tiles: shuffle([...t, ...extra], rnd) };
+    return { ...base, type: 'build', prompt: item.en, answer: item.t, accepted: [item.t, ...(item.alt || [])], tiles: shuffle([...t, ...extra], rnd) };
   }
   return { ...base, type: 'type', prompt: item.en, answer: item.t, accepted: [item.t, ...(item.alt || [])] };
 }
@@ -99,13 +110,15 @@ export function drillPool(course, tags, units, rnd) {
  * No second tries; the score is what you can do now.
  */
 export function unitCheck(course, p, unitId, mode, rnd = rng()) {
-  const items = shuffle(course.items.filter(i => i.unit === unitId && i.kind !== 'read' && !i.custom), rnd);
+  // Half new combinations of known words, so memorising the phrase list isn't enough.
+  const mixes = shuffle(course.mix.filter(i => i.unit === unitId), rnd).sort((a, b) => !!p.seen[a.id] - !!p.seen[b.id]).slice(0, 4);
+  const items = shuffle([...mixes, ...pickN(course.items.filter(i => i.unit === unitId && i.kind !== 'read' && !i.custom), 8 - mixes.length, rnd)], rnd);
   const steps = [];
   const nEar = mode === 'audio' ? 2 : 0;
   for (const i of items.slice(0, 8)) {
     const ear = steps.length < nEar;
     steps.push({ kind: 'exercise', ex: ear
-      ? { id: `${i.id}:rec`, item: i.id, skill: 'rec', tags: i.tags || [], type: 'dictation', prompt: i.t, answer: i.t, accepted: [i.t, ...(i.alt || [])] }
+      ? { id: `${i.id}:rec`, item: i.id, skill: 'rec', tags: i.tags || [], type: 'dictation', prompt: i.t, answer: i.t, accepted: [i.t] }
       : { id: `${i.id}:prod`, item: i.id, skill: 'prod', tags: i.tags || [], type: 'type', prompt: i.en, answer: i.t, accepted: [i.t, ...(i.alt || [])] } });
   }
   const u = course.units.find(x => x.id === unitId);
@@ -113,6 +126,10 @@ export function unitCheck(course, p, unitId, mode, rnd = rng()) {
   for (const d of pickN(drills, 3, rnd)) steps.push({ kind: 'exercise', ex: drillExercise(d, rnd) });
   return shuffle(steps, rnd);
 }
+
+/** Speak-from-memory steps for the cheat sheet's "Rehearse". */
+export const rehearseSteps = items => items.filter(i => i.kind !== 'read').map(i => ({ kind: 'exercise',
+  ex: sayExercise(i, { id: `${i.id}:prod`, item: i.id, skill: 'prod', tags: i.tags || [] }) }));
 
 export const canCheck = (course, p, unitId) => {
   const items = course.items.filter(i => i.unit === unitId);
@@ -159,6 +176,10 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
     used.add(itemId);
   }
 
+  // Phrases met in a session that was cut short, and so never produced: pick them up now.
+  const orphans = course.items.filter(i => i.kind !== 'read' && p.seen[i.id] && !used.has(i.id) && !p.cards[cardId(i, 'prod')]).slice(0, 6);
+  for (const i of orphans) { reviewSteps.push({ kind: 'exercise', ex: makeExercise(course, i, 'prod', mode, p, rnd) }); used.add(i.id); }
+
   // 2. New material from the current unit.
   const unit = currentUnit(course, p);
   const fresh = course.items.filter(i => i.unit === unit.id && !p.seen[i.id]);
@@ -195,7 +216,7 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   // 3. Grammar drills: tags in play now, plus the learner's weakest areas.
   const activeTags = new Set([...newItems, ...[...used].map(id => course.byId[id])].flatMap(i => i?.tags || []));
   for (const t of weakTags(p)) activeTags.add(t);
-  const unlockedUnits = new Set(course.units.slice(0, course.units.indexOf(unit) + 1).map(u => u.id));
+  const unlockedUnits = new Set(course.units.filter(u => u.id === unit.id || course.items.some(i => i.unit === u.id && p.seen[i.id])).map(u => u.id));
   const drills = drillPool(course, activeTags, unlockedUnits, rnd);
   const drillDue = drills.filter(d => { const c = p.cards[`drill:${d.id}`]; return !c || c.due <= now; });
   const nDrills = Math.min(drillDue.length, minutes <= 5 ? 1 : minutes <= 15 ? 4 : 7);
@@ -205,18 +226,42 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   const chosen = [...first, ...shuffle(drillDue.filter(d => !first.includes(d)), rnd)].slice(0, nDrills);
   const drillSteps = chosen.map(d => ({ kind: 'exercise', ex: drillExercise(d, rnd) }));
 
-  // Assemble: new material first (teach, then check), reviews interleaved with drills,
-  // then production of today's new items, so recall is spaced within the session.
-  const mid = shuffle([...reviewSteps, ...drillSteps], rnd);
-  steps.push(...newSteps.slice(0, Math.ceil(newSteps.length)));
-  steps.push(...mid);
-  steps.push(...lateSteps);
+  // 4. Units whose phrases have all been met (including today's) unlock three things:
+  //    new combinations of known words, conversations and a family mission. These are looked
+  //    up across all units, so leaving a session early never loses them.
+  const met = i => p.seen[i.id] || newItems.includes(i);
+  const done = course.units.filter(u => { const its = course.items.filter(i => i.unit === u.id); return its.some(i => i.kind !== 'read') && its.every(met); });
+  const doneIds = new Set(done.map(u => u.id));
+  const freshMix = shuffle(course.mix.filter(m => doneIds.has(m.unit) && !p.seen[m.id]), rnd)
+    .slice(0, pauseNew ? 0 : minutes <= 5 ? 1 : minutes <= 15 ? 4 : 7);
+  const mixSteps = freshMix.map(m => ({ kind: 'exercise', ex: makeExercise(course, m, rnd() < 0.4 ? 'rec' : 'prod', mode, p, rnd) }));
 
-  // 4. Dialogue once the unit's phrases have all been met (including today's).
-  const allMet = course.items.filter(i => i.unit === unit.id).every(i => p.seen[i.id] || newItems.includes(i));
-  const dl = course.dialogues.find(d => d.unit === unit.id);
-  if (dl && allMet && !p.seen[dl.id]) steps.push({ kind: 'dialogue', dialogue: dl.id });
-  if (allMet && unit.mission && !p.missions[unit.id]) steps.push({ kind: 'mission', unit: unit.id });
+  const talks = course.dialogues.filter(d => doneIds.has(d.unit));
+  const talkDue = talks.map(d => ({ d, c: p.cards[`dlg:${d.id}`] })).filter(x => x.c && x.c.due <= now).sort((a, b) => a.c.due - b.c.due)[0]?.d;
+  const talk = talks.find(d => !p.seen[d.id]) || talkDue;
+
+  // Assemble: new material first (teach, then check), reviews interleaved with drills and
+  // new combinations, then production of today's new items, so recall is spaced within the session.
+  const mid = shuffle([...reviewSteps, ...drillSteps, ...mixSteps], rnd);
+  // Quiet day? Top up with the phrases closest to being forgotten, said or built from memory.
+  const low = Math.round(budget * 0.5) - newSteps.length - mid.length - lateSteps.length;
+  if (low > 0) {
+    const inUse = new Set([...mid, ...lateSteps].map(x => x.ex?.id));
+    const extra = Object.entries(p.cards)
+      .filter(([id, c]) => id.endsWith(':prod') && course.byId[id.slice(0, -5)] && !inUse.has(id) && c.due > now && now - c.last > 12 * 3600000)
+      .map(([id, c]) => ({ id, r: retrievability(c, now) })).sort((a, b) => a.r - b.r).slice(0, low);
+    mid.push(...extra.map(x => ({ kind: 'exercise', ex: makeExercise(course, course.byId[x.id.slice(0, -5)], 'prod', mode, p, rnd) })));
+  }
+
+  const planned = Object.values(p.missions).some(m => m.status === 'planned');
+  const mu = course.units.find(u => u.mission && !p.missions[u.id] && (doneIds.has(u.id)
+    || (u.id === unit.id && u.id !== course.placement && course.items.filter(i => i.unit === u.id).every(met))));
+  // The conversation sits mid-session, not last, so it isn't what gets skipped on a busy day.
+  const half = Math.ceil(mid.length / 2), centre = [];
+  if (talk) centre.push({ kind: 'dialogue', dialogue: talk.id, review: !!p.seen[talk.id] });
+  if (mu && !planned) centre.push({ kind: 'mission', unit: mu.id });
+  // A conversation that uses a phrase introduced today must wait until it has been introduced: newSteps come first.
+  steps.push(...newSteps, ...mid.slice(0, half), ...centre, ...mid.slice(half), ...lateSteps);
 
   // Trim to budget, never cutting an intro away from its exercise.
   const out = trim(steps, budget + 6);
@@ -243,6 +288,8 @@ function trim(steps, max) {
 
 /** Apply a graded answer to the profile (mutates). */
 export function recordAnswer(p, ex, grade, now = Date.now()) {
+  // Right answers minutes after first seeing a phrase prove little: bring it back tomorrow.
+  if (grade > 2 && !p.cards[ex.id] && ex.item && now - (p.seen[ex.item] || 0) < 12 * 3600000) grade = 2;
   p.cards[ex.id] = review(p.cards[ex.id], grade, now);
   for (const t of ex.tags || []) {
     const s = (p.tags[t] ||= { n: 0, wrong: 0 });

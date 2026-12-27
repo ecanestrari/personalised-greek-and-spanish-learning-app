@@ -4,7 +4,7 @@ import * as clips from './clips.js';
 import * as diag from './diag.js';
 import * as backup from './backup.js';
 import { personalise } from './personalise.js';
-import { backlogInfo, unitCheck, canCheck, drillPool } from './course.js';
+import { backlogInfo, unitCheck, canCheck, drillPool, rehearseSteps } from './course.js';
 import { indexCourse, buildSession, recordAnswer, unitProgress, currentUnit, weakTags, skipReading, skillsFor, rng } from './course.js';
 import { checkTyped, clean, stripAccents } from './text.js';
 import { strength, isDue } from './srs.js';
@@ -35,6 +35,11 @@ async function boot() {
   await loadCourse(p.course);
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
+    // A new version was downloaded in the background: switch to it at once if nothing is in progress.
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (had && ui.screen === 'home' && !ui.modal && !document.activeElement?.matches('input, textarea')) location.reload();
+    });
     navigator.serviceWorker.register('sw.js').catch(err => diag.log('error', 'offline cache: ' + err.message));
   }
 }
@@ -66,6 +71,7 @@ function render() {
     case 'studio': html = viewStudio(); break;
     case 'phrase': html = viewPhrase(); break;
     case 'family': html = viewFamily(); break;
+    case 'cheat': html = viewCheat(p); break;
     default: html = shell(p);
   }
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
@@ -76,11 +82,18 @@ function render() {
 }
 let lastWhere = '';
 
-function afterRender() {
+// Runs after every draw, including redraws that keep the scroll position.
+function settle() {
   const atSummary = ui.screen === 'session' && S && !S.steps[S.i];
   if ((ui.screen === 'home' && (ui.tab === 'me' || (P() && store.backupDue()))) || (atSummary && store.backupDue())) prepareFiles();
   const ps = document.getElementById('persist');
   if (ps) (navigator.storage?.persisted?.() || Promise.resolve(undefined)).then(v => { ps.textContent = v === true ? 'storage protected from automatic clearing' : v === false ? 'storage not protected (add to home screen and use the app regularly)' : 'storage status unknown'; }).catch(() => {});
+  const v = document.getElementById('voice');
+  if (v && ui.tab === 'me') audio.voiceStatus().then(x => { v.textContent = x.label; }).catch(() => {});
+}
+
+function afterRender() {
+  settle();
   const auto = $app.querySelector('[data-autoplay]');
   if (auto && S?.mode === 'audio' && ui.screen === 'session' && S.autoplayed !== S.i) {
     S.autoplayed = S.i;
@@ -142,7 +155,7 @@ function viewHome(p) {
   const up = unitProgress(course, p, unit.id);
   const last7 = lastDays(p, 7);
   const mins = Math.round(last7.reduce((a, d) => a + d.ms, 0) / 60000);
-  const pendingMission = Object.entries(p.missions).find(([, m]) => m.status === 'planned');
+  const pendingMission = Object.entries(p.missions).find(([, m]) => m.status === 'planned' && Date.now() - (m.snoozed || 0) > 3 * 86400000);
   const firstRun = !Object.keys(p.seen).length;
   const len = ui.len || 15, mode = ui.mode || 'audio';
   return `
@@ -170,6 +183,7 @@ function viewHome(p) {
          <button class="secondary" data-act="start">Start from the sounds</button>`
       : `<button class="primary" data-act="start">Start session</button>`}
   </section>
+  ${firstRun ? '' : `<button class="card cheat-link" data-act="cheat"><span>${icon('book')}</span><div><b>Cheat sheet</b><p class="small muted">Last week's phrases and grammar on one page, to look over or rehearse</p></div></button>`}
   ${accentBanner()}
   ${pendingMission ? missionDebrief(pendingMission[0]) : ''}
   <section class="card unit-now">
@@ -235,6 +249,60 @@ function viewCourse(p) {
   }).join('')}
   ${familyCard(p)}
   <p class="small center muted">More units follow: questions, family, plans, numbers and time.</p>`;
+}
+
+// ---------- cheat sheet ----------
+function cheatData(p) {
+  const c = ui.cheat, day = 86400000, now = Date.now();
+  const met = course.items.filter(i => p.seen[i.id]);
+  const within = (ts, a, b) => ts && now - ts >= a * day && now - ts < b * day;
+  const weakest = i => Math.min(...skillsFor(i).map(s => p.cards[`${i.id}:${s}`]?.s ?? 99));
+  if (c.range === 'week' || c.range === 'last') {
+    const [a, b] = c.range === 'week' ? [0, 7] : [7, 14];
+    return { items: met.filter(i => within(p.seen[i.id], a, b)), grammar: course.grammar.filter(g => within(p.seen[g.id], a, b)) };
+  }
+  if (c.range === 'hard') return { items: met.filter(i => weakest(i) < 4).sort((x, y) => weakest(x) - weakest(y)).slice(0, 20), grammar: weakTags(p).map(t => course.grammarById[t]).filter(Boolean) };
+  return { items: met.filter(i => i.unit === c.range), grammar: course.grammar.filter(g => g.unit === c.range && p.seen[g.id]) };
+}
+function openCheat(p) {
+  ui.cheat = { range: 'last', hide: '', open: {} };
+  if (!cheatData(p).items.length) ui.cheat.range = 'week';
+  if (!cheatData(p).items.length) ui.cheat.range = currentUnit(course, p).id;
+}
+function viewCheat(p) {
+  const c = ui.cheat, { items, grammar } = cheatData(p);
+  const ranges = [['last', 'Last week'], ['week', 'This week'], ['hard', 'Trickiest'], ...course.units.map((u, i) => [u.id, 'Unit ' + i])];
+  const hides = [['', 'Show both'], ['t', `Hide ${course.langName === 'Greek' ? 'Greek' : 'Spanish'}`], ['en', 'Hide English']];
+  const sayable = items.filter(i => i.kind !== 'read');
+  return `<main class="screen"><header class="top row"><button class="icon" data-act="cheat-close" aria-label="Back">${icon('back')}</button><h1>Cheat sheet</h1></header>
+  <div class="filters"><div class="seg small">${ranges.map(([id, l]) => `<button data-act="cheat-range" data-r="${id}" class="${c.range === id ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="seg small" role="group" aria-label="Hide one side">${hides.map(([id, l]) => `<button data-act="cheat-hide" data-h="${id}" class="${c.hide === id ? 'on' : ''}">${esc(l)}</button>`).join('')}</div></div>
+  ${items.length ? `<div class="row">${sayable.length ? `<button class="primary" data-act="cheat-rehearse">Rehearse ${Math.min(20, sayable.length)}</button>` : ''}
+    <button class="secondary" data-act="cheat-play">${icon(c.playing ? 'stop' : 'play')} ${c.playing ? 'Stop' : 'Play all'}</button></div>` : ''}
+  ${grammar.length ? `<section class="card cheat-g"><h3>Grammar to remember</h3>${grammar.map(g => `<button class="gitem" data-act="lesson-modal" data-id="${g.id}"><div><b>${esc(g.title)}</b><p class="muted">${esc(g.summary)}</p></div></button>`).join('')}</section>` : ''}
+  ${items.length ? `<ul class="lib cheat">${items.map(i => {
+    const hid = c.hide && !c.open[i.id];
+    const t = hid && c.hide === 't' ? '<span class="cover">Tap to check</span>' : esc(i.t);
+    const en = i.kind === 'read' ? i.tr + ' · ' + i.en : i.en;
+    return `<li><button class="play-s" data-act="play" data-text="${esc(i.t)}" aria-label="Play">${icon('play')}</button>
+      <div ${c.hide ? `data-act="cheat-open" data-id="${i.id}" role="button" tabindex="0"` : ''}><p class="el" lang="${course.lang}">${t}</p>
+      <p class="muted">${hid && c.hide === 'en' ? '<span class="cover">Tap to check</span>' : esc(en)}</p></div></li>`; }).join('')}</ul>`
+    : `<p class="empty">${{ week: 'Nothing new in the last seven days.', last: 'Nothing new the week before.', hard: 'Nothing shaky right now.' }[c.range] || "You haven't met any phrases from this unit yet."}</p>`}
+  </main>`;
+}
+// Plays the list with a gap after each phrase to repeat it. Any other tap stops it.
+let playRun = 0;
+async function playAll(texts, rate) {
+  const run = ++playRun;
+  let lock = null;
+  navigator.wakeLock?.request('screen').then(l => { if (run === playRun) lock = l; else l.release(); }).catch(() => {});
+  for (const t of texts) {
+    if (run !== playRun) break;
+    await audio.play(t, { rate });
+    await new Promise(r => setTimeout(r, 1200 + t.length * 60));
+  }
+  lock?.release().catch(() => {});
+  if (run === playRun && ui.cheat) { ui.cheat.playing = false; if (ui.screen === 'cheat') renderKeep(); }
 }
 
 // ---------- library ----------
@@ -426,7 +494,7 @@ function startSession(opts = {}) {
   let steps = opts.steps || buildSession(course, p, { minutes: ui.len || 15, mode });
   if (!steps.length) steps = [{ kind: 'empty' }];
   diag.log('session', `start ${mode} ${ui.len || 15}min ${steps.length} steps${steps.info?.newPaused ? ' (new paused)' : ''}`);
-  S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, retried: new Set(), state: {}, placement: !!opts.placement, check: opts.check || null };
+  S = { steps, i: 0, mode, started: Date.now(), n: 0, right: 0, missed: {}, retried: new Set(), state: {}, hist: {}, placement: !!opts.placement, check: opts.check || null };
   ui.screen = 'session';
   render();
 }
@@ -435,6 +503,7 @@ function viewSession() {
   const step = S.steps[S.i];
   const prog = S.i / S.steps.length;
   const head = `<header class="shead"><button class="icon" data-act="${step ? 'quit' : 'finish'}" aria-label="End session">${icon('close')}</button>
+    ${step ? `<button class="icon" data-act="step-back" aria-label="Previous step" ${S.i ? '' : 'disabled'}>${icon('back')}</button>` : ''}
     ${bar(step ? prog : 1)}<span class="small">${step ? `${S.i + 1}/${S.steps.length}` : ''}</span></header>`;
   if (!step) return head + viewSummary();
   let body = '', foot = '';
@@ -525,20 +594,50 @@ function stepExercise(step) {
         <div class="phrase listen" ${st.done ? '' : `data-autoplay="${esc(ex.prompt)}"`}>${playBtn(ex.prompt, true)}
         <button class="link" data-act="play-slow" data-text="${esc(ex.prompt)}">Slower</button></div>
         <form data-form="typed"><input id="typed" lang="${course.lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-          value="${esc(st.input || '')}" ${st.done ? 'disabled' : 'data-focus'} placeholder="${esc(course.typeHint)}"></form>`;
+          value="${esc(st.input || '')}" ${st.done ? 'disabled' : 'data-focus'} placeholder="${esc(course.typeHint)}"></form>${typeHelp(st)}`;
       if (!st.done) foot = `<button class="primary" data-act="check-typed">Check</button>`;
       break;
     case 'type':
       body = `<p class="eyebrow">Write it in ${esc(course.langName)}</p><p class="prompt">${esc(ex.prompt)}</p>
         <form data-form="typed"><input id="typed" lang="${course.lang}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-          value="${esc(st.input || '')}" ${st.done ? 'disabled' : 'data-focus'} placeholder="${esc(course.typeHint)}"></form>
+          value="${esc(st.input || '')}" ${st.done ? 'disabled' : 'data-focus'} placeholder="${esc(course.typeHint)}"></form>${typeHelp(st)}
         <p class="small muted">${esc(course.typeNote)}</p>`;
       if (!st.done) foot = `<button class="primary" data-act="check-typed">Check</button>`;
       break;
   }
-  if (st.done) foot = feedback(ex, st);
+  if (ex.type === 'say') ({ body, foot } = saySteps(ex, st, audioOn));
+  else if (st.done) foot = feedback(ex, st);
+  if (course.byId[ex.item]?.kind === 'mix') body = `<p class="newmix">New sentence, words you know</p>${body}`;
   return { body: `<div class="ex">${body}</div>`, foot };
 }
+
+const typeHelp = st => (st.nudge && !st.done ? `<p class="nudge" role="alert">Nearly. ${esc(st.nudge)} Fix it and check again.</p>` : '')
+  + (course.accentKeys && !st.done ? `<div class="keys">${[...course.accentKeys].map(c => `<button type="button" data-act="ins" data-ch="${c}" aria-label="Insert ${c}">${c}</button>`).join('')}</div>` : '');
+
+// Speaking from memory: say it first, then see and hear it, then mark yourself.
+function saySteps(ex, st, audioOn) {
+  const it = course.byId[ex.item];
+  const rec = audioOn && audio.canRecord();
+  let body = `<p class="eyebrow">${audioOn ? `Say it out loud in ${esc(course.langName)}` : `Say it in your head, in ${esc(course.langName)}`}</p><p class="prompt big-prompt">${esc(ex.prompt)}</p>`;
+  if (!st.reveal) {
+    body += `<p class="small muted">Say the whole thing before you look. Getting stuck and then seeing it is what makes it stick.</p>`;
+    if (rec) body += `<div class="recrow">${recButton(st)}</div>`;
+    return { body, foot: `<button class="primary" data-act="say-reveal">Show me</button>` };
+  }
+  body += `<div class="phrase"><p class="el big" lang="${course.lang}">${esc(ex.answer)}</p>${playBtn(ex.answer)}</div>
+    ${st.mine ? `<button class="secondary" data-act="play-mine">${icon('play')} Play yours</button>` : ''}
+    ${it?.alt?.length ? `<p class="small">Also fine: ${it.alt.map(a => `<span lang="${course.lang}">${esc(a)}</span>`).join(' · ')}</p>` : ''}
+    ${it?.lit ? `<p class="small"><span class="muted">Word for word:</span> ${esc(it.lit)}</p>` : ''}
+    ${it?.note ? `<p class="note">${esc(it.note)}</p>` : ''}`;
+  if (st.done) return { body, foot: `<button class="primary" data-act="next">Continue</button>` };
+  return { body, foot: `<p class="small center muted">How close were you?</p><div class="row rate3">
+    <button class="secondary" data-act="say-rate" data-g="1">Not yet</button>
+    <button class="secondary" data-act="say-rate" data-g="2">Nearly</button>
+    <button class="primary" data-act="say-rate" data-g="3">Got it</button></div>` };
+}
+const recButton = st => st.recording === 'starting' ? `<button class="rec" disabled>Starting microphone…</button>`
+  : st.recording ? `<button class="rec on" data-act="rec-stop">${icon('stop')} Stop</button>`
+  : `<button class="rec" data-act="rec-start">${icon('mic')} ${st.mine ? 'Record again' : 'Record yourself (optional)'}</button>`;
 
 function feedback(ex, st) {
   const p = P();
@@ -600,15 +699,24 @@ function stepDialogue(step) {
   st.shown ??= 1;
   const qi = st.q ?? -1;
   if (qi < 0) {
-    const lines = d.lines.slice(0, st.shown);
+    const audioOn = S.mode === 'audio';
+    const lines = d.lines.slice(0, st.shown), last = st.shown - 1;
+    const told = k => !d.lines[k].me || k < last || st.told === k;
+    // Second time round, in audio mode, the other person's lines are heard rather than read.
+    const hide = k => step.review && audioOn && !d.lines[k].me && !st.txt?.[k];
+    const waiting = !told(last);
     return { body: `<div class="ex dialogue"><p class="eyebrow">Conversation</p><h2>${esc(d.title)}</h2>
-      <ol class="chat">${lines.map((l, k) => `<li class="${l.me ? 'me' : ''}">
+      ${st.shown === 1 ? `<p class="small muted">You play ${esc(P().name)}. When it's your turn, say your line before you look.${step.review ? ' This time, listen rather than read.' : ''}</p>` : ''}
+      <ol class="chat" ${audioOn && st.shown === 1 && !d.lines[0].me ? `data-autoplay="${esc(d.lines[0].t)}"` : ''}>${lines.map((l, k) => `<li class="${l.me ? 'me' : ''}">
         <span class="who" lang="${course.lang}">${esc(l.who)}</span>
-        <p lang="${course.lang}">${esc(l.t)} ${S.mode === 'audio' ? playBtn(l.t) : ''}</p>
-        ${st.en?.[k] ? `<p class="small muted">${esc(l.en)}</p>` : `<button class="link small" data-act="line-en" data-k="${k}">Translate</button>`}
+        ${!told(k) ? `<p class="turn">Your turn. Say: “${esc(l.en)}”</p>`
+          : hide(k) ? `<p>${playBtn(l.t)}<button class="link small" data-act="line-txt" data-k="${k}">Show the words</button></p>`
+          : `<p lang="${course.lang}">${esc(l.t)} ${audioOn ? playBtn(l.t) : ''}</p>
+        ${st.en?.[k] || l.me ? `<p class="small muted">${esc(l.en)}</p>` : `<button class="link small" data-act="line-en" data-k="${k}">Translate</button>`}`}
       </li>`).join('')}</ol></div>`,
-      foot: st.shown < d.lines.length
-        ? `<button class="primary" data-act="line-next" ${S.mode === 'audio' ? `data-text="${esc(d.lines[st.shown].t)}"` : ''}>Next line</button>`
+      foot: waiting ? `<button class="primary" data-act="line-tell" data-k="${last}">Show my line</button>`
+        : st.shown < d.lines.length
+        ? `<button class="primary" data-act="line-next" ${audioOn && !d.lines[st.shown].me ? `data-text="${esc(d.lines[st.shown].t)}"` : ''}>Next line</button>`
         : `<button class="primary" data-act="dl-questions">Questions</button>` };
   }
   const q = d.questions[qi];
@@ -750,10 +858,10 @@ function accentBanner() {
 function studioTexts() {
   const seen = new Set(), out = [];
   const add = (t, en, unit) => { const k = t.trim(); if (!seen.has(k)) { seen.add(k); out.push({ t: k, en, unit }); } };
-  for (const u of course.units) {
-    for (const i of course.items.filter(i => i.unit === u.id)) add(i.t, i.kind === 'read' ? i.en + ' (' + i.tr + ')' : i.en, u.title);
-    for (const d of course.dialogues.filter(d => d.unit === u.id)) for (const l of d.lines) add(l.t, l.en, u.title + ' · conversation');
-  }
+  for (const u of course.units) for (const i of course.items.filter(i => i.unit === u.id)) add(i.t, i.kind === 'read' ? i.en + ' (' + i.tr + ')' : i.en, u.title);
+  const title = id => course.units.find(u => u.id === id)?.title || '';
+  for (const d of course.dialogues) for (const l of d.lines) add(l.t, l.en, title(d.unit) + ' · conversation');
+  for (const m of course.mix) add(m.t, m.en, title(m.unit) + ' · extra sentence');
   return out;
 }
 const studioDone = () => studioTexts().filter(x => audio.hasRecording(x.t)).length;
@@ -832,6 +940,7 @@ function modal(m) {
 // ---------- answer handling ----------
 function grade(ex, g) {
   const p = P();
+  if (course.byId[ex.item]?.kind === 'mix') p.seen[ex.item] ||= Date.now();
   recordAnswer(p, ex, g);
   S.n++;
   if (g >= 2 && !S.retried.has(ex.id)) S.right++;
@@ -849,9 +958,17 @@ function grade(ex, g) {
   store.save();
 }
 
-function next() {
+// Each step keeps its state, so going back shows it exactly as you left it
+// (answered questions stay answered and are never marked twice).
+function goTo(i) {
   audio.stop();
-  S.i++; S.state = {};
+  if (S.rec) { S.rec.stop().catch(() => {}); S.rec = null; S.state.recording = false; }
+  S.hist[S.i] = S.state;
+  S.i = i; S.state = S.hist[i] || {};
+}
+const toEnd = () => window.scrollTo(0, document.body.scrollHeight);
+function next() {
+  goTo(S.i + 1);
   if (S.i >= S.steps.length && !S.logged) {
     S.logged = true;
     store.logSession(P(), Date.now() - S.started, S.n, S.right);
@@ -895,6 +1012,9 @@ $app.addEventListener('click', async e => {
   catch (err) { recover(err); }
   finally { clearTimeout(guard); busy = false; }
 });
+
+// Tapping an accent key must not close the keyboard.
+$app.addEventListener('mousedown', e => { if (e.target.closest?.('[data-act=ins]')) e.preventDefault(); });
 
 $app.addEventListener('submit', async e => {
   e.preventDefault();
@@ -967,7 +1087,18 @@ async function handle(act, t = {}) {
   const p = P();
   const d = t.dataset || {};
   const ex = S?.steps[S.i]?.ex;
+  if (ui.cheat?.playing) { playRun++; audio.stop(); ui.cheat.playing = false; if (act === 'cheat-play') { renderKeep(); return; } }
   switch (act) {
+    case 'cheat': openCheat(p); ui.screen = 'cheat'; render(); window.scrollTo(0, 0); break;
+    case 'cheat-close': ui.screen = 'home'; render(); break;
+    case 'cheat-range': ui.cheat.range = d.r; ui.cheat.open = {}; renderKeep(); break;
+    case 'cheat-hide': ui.cheat.hide = d.h; ui.cheat.open = {}; renderKeep(); break;
+    case 'cheat-open': ui.cheat.open[d.id] = !ui.cheat.open[d.id]; renderKeep(); break;
+    case 'cheat-play': ui.cheat.playing = true; renderKeep(); playAll(cheatData(p).items.map(i => i.t), p.settings.rate); break;
+    case 'cheat-rehearse': {
+      const list = cheatData(p).items.filter(i => i.kind !== 'read').sort(() => Math.random() - 0.5).slice(0, 20);
+      startSession({ steps: rehearseSteps(list) }); break;
+    }
     case 'tab': ui.tab = d.tab; ui.screen = 'home'; render(); window.scrollTo(0, 0);
       if (d.tab === 'me') audio.voiceStatus().then(v => { const el = document.getElementById('voice'); if (el) el.textContent = v.label; });
       break;
@@ -987,8 +1118,18 @@ async function handle(act, t = {}) {
     case 'play': audio.play(d.text, { rate: p.settings.rate }); break;
     case 'play-slow': audio.play(d.text, { rate: 0.7 }); break;
     case 'reveal': S.state.reveal = true; render(); break;
+    case 'say-reveal':
+      if (S.rec) { const st = S.state, r = S.rec; S.rec = null; st.recording = false; r.stop().then(x => { st.mine = x.url; if (S?.state === st) renderKeep(); }).catch(() => {}); }
+      S.state.reveal = true; render();
+      if (S.mode === 'audio') audio.play(ex.answer, { rate: p.settings.rate });
+      break;
+    case 'say-rate':
+      if (S.state.done) break;
+      S.state.done = true; S.state.ok = +d.g > 1;
+      grade(ex, +d.g); next(); break;
     case 'seen-next': p.seen[d.id] ||= Date.now(); store.save(); next(); break;
     case 'next': next(); break;
+    case 'step-back': if (S && S.i > 0 && S.i < S.steps.length) { goTo(S.i - 1); render(); } break;
     case 'choose': {
       if (S.state.done) break;
       const k = +d.k;
@@ -1007,8 +1148,8 @@ async function handle(act, t = {}) {
     case 'untile': S.state.chosen.splice(+d.k, 1); render(); break;
     case 'check-build': {
       const ans = (S.state.chosen || []).map(k => ex.tiles[k]).join(' ');
-      const res = checkTyped(ans, [ex.answer], { fuzzy: false });
-      const ok = res.verdict !== 'wrong';
+      const res = checkTyped(ans, ex.accepted || [ex.answer], { fuzzy: false });
+      const ok = res.verdict !== 'wrong' && res.verdict !== 'accent-key';
       S.state = { ...S.state, done: true, ok, partial: ok && res.verdict !== 'exact' && res.verdict !== 'accents', detail: res.detail };
       grade(ex, res.verdict === 'exact' ? 3 : ok ? 2 : 1);
       render();
@@ -1019,12 +1160,22 @@ async function handle(act, t = {}) {
       if (S.state.done) break;
       const input = document.getElementById('typed')?.value || '';
       const res = checkTyped(input, ex.accepted, { fuzzy: course.fuzzy !== false });
-      const ok = res.verdict !== 'wrong';
-      const g = { exact: 3, accents: 3, greeklish: 2, typo: 2, order: 2, wrong: 1 }[res.verdict];
-      S.state = { done: true, ok, input, partial: ok && res.verdict !== 'exact', detail: res.detail };
+      const ok = res.verdict !== 'wrong' && res.verdict !== 'accent-key';
+      if (res.verdict === 'accent-key' && !S.state.nudge && !S.check) {
+        S.state = { ...S.state, input, nudge: res.detail };
+        renderKeep(); document.getElementById('typed')?.focus({ preventScroll: true });
+        break;
+      }
+      const g = S.state.nudge && ok ? 2 : { exact: 3, accents: 3, greeklish: 2, typo: 2, order: 2, wrong: 1, 'accent-key': 1 }[res.verdict];
+      S.state = { ...S.state, done: true, ok, input, partial: ok && res.verdict !== 'exact', detail: res.detail };
       grade(ex, g);
       render();
       if (S.mode === 'audio') audio.play(ex.answer, { rate: p.settings.rate });
+      break;
+    }
+    case 'ins': {
+      const inp = document.getElementById('typed'); if (!inp || inp.disabled) break;
+      inp.setRangeText(d.ch, inp.selectionStart, inp.selectionEnd, 'end'); inp.focus({ preventScroll: true });
       break;
     }
     case 'override': {
@@ -1049,19 +1200,33 @@ async function handle(act, t = {}) {
       break;
     }
     case 'play-mine': if (S.state.mine) audio.playUrl(S.state.mine); break;
-    case 'line-next': S.state.shown++; render(); if (d.text) audio.play(d.text, { rate: p.settings.rate }); break;
+    case 'line-next': S.state.shown++; render(); toEnd(); if (d.text) audio.play(d.text, { rate: p.settings.rate }); break;
+    case 'line-tell': {
+      const l = course.dialogues.find(x => x.id === S.steps[S.i].dialogue).lines[+d.k];
+      S.state.told = +d.k; renderKeep(); toEnd();
+      if (S.mode === 'audio') audio.play(l.t, { rate: p.settings.rate });
+      break;
+    }
+    case 'line-txt': (S.state.txt ||= {})[d.k] = true; renderKeep(); break;
     case 'line-en': (S.state.en ||= {})[d.k] = true; render(); break;
-    case 'dl-questions': S.state = { q: 0, shown: 99 }; render(); break;
+    case 'dl-questions': S.dlWrong = false; S.state = { q: 0, shown: 99 }; render(); break;
     case 'dl-choose': {
       const dl = course.dialogues.find(x => x.id === S.steps[S.i].dialogue);
       const q = dl.questions[S.state.q];
-      S.state.done = true; S.state.chosen = +d.k; S.n++; if (+d.k === q.answer) S.right++;
+      S.state.done = true; S.state.chosen = +d.k; S.n++; if (+d.k === q.answer) S.right++; else S.dlWrong = true;
       render(); break;
     }
     case 'dl-next': {
       const dl = course.dialogues.find(x => x.id === S.steps[S.i].dialogue);
       if (S.state.q + 1 < dl.questions.length) { S.state = { q: S.state.q + 1, shown: 99 }; render(); }
-      else { p.seen[dl.id] = Date.now(); store.save(); next(); }
+      else {
+        if (!S.steps[S.i].counted) {        // conversations come back for review like phrases do
+          S.steps[S.i].counted = true;
+          recordAnswer(p, { id: `dlg:${dl.id}`, tags: [] }, S.dlWrong ? 1 : 2);
+          S.dlWrong = false;
+        }
+        p.seen[dl.id] = Date.now(); store.save(); next();
+      }
       break;
     }
     case 'mission-plan': p.missions[d.unit] = { status: 'planned', at: Date.now() }; store.save(); next(); break;
@@ -1210,9 +1375,10 @@ async function handle(act, t = {}) {
 function renderKeep() {
   const y = window.scrollY;
   const p = P();
-  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'studio' ? viewStudio() : ui.screen === 'phrase' ? viewPhrase() : ui.screen === 'family' ? viewFamily() : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
+  const html = ui.screen === 'session' ? viewSession() : ui.screen === 'studio' ? viewStudio() : ui.screen === 'phrase' ? viewPhrase() : ui.screen === 'family' ? viewFamily() : ui.screen === 'cheat' ? viewCheat(p) : ui.screen === 'lesson' ? viewLessonPage(ui.lesson) : ui.screen === 'onboard' ? viewOnboard() : shell(p);
   $app.innerHTML = html + (ui.modal ? modal(ui.modal) : '');
   window.scrollTo(0, y);
+  settle();
 }
 
 function heroArt() {

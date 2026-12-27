@@ -22,7 +22,7 @@
   "verify": null
  },
  "typeHint": "Type in Spanish",
- "typeNote": "Accents (á, é) are optional; you'll be shown where they go.",
+ "typeNote": "Most missing accents are fine, but on a last letter they change the meaning: trabajo (I work), trabajó (he worked). Tap a letter to add it.",
  "greetings": [
   "Buen día",
   "Buenas tardes",
@@ -802,7 +802,12 @@
    "variant": {
     "t": "¿Cómo estás?",
     "note": "Standard everywhere, including Argentina."
-   }
+   },
+   "alt": [
+    "¡Hola! ¿Cómo estás?",
+    "¡Hola! ¿Cómo va?",
+    "¡Hola! ¿Qué tal?"
+   ]
   },
   {
    "id": "sa02",
@@ -816,7 +821,11 @@
    "variant": {
     "t": "Bien, ¿y tú?",
     "note": "Tú form, used outside Argentina."
-   }
+   },
+   "alt": [
+    "Muy bien, ¿y vos?",
+    "Todo bien, ¿y vos?"
+   ]
   },
   {
    "id": "sa03",
@@ -826,6 +835,10 @@
    "lit": "myself I-call {ME}",
    "tags": [
     "s-pronouns"
+   ],
+   "alt": [
+    "Soy {me}.",
+    "Mi nombre es {me}."
    ]
   },
   {
@@ -838,7 +851,11 @@
    "tags": [
     "s-gender"
    ],
-   "note": "It agrees with the speaker: a woman says encantada, a man encantado. Mucho gusto works for anyone."
+   "note": "It agrees with the speaker: a woman says encantada, a man encantado. Mucho gusto works for anyone.",
+   "alt": [
+    "Mucho gusto.",
+    "Un gusto."
+   ]
   },
   {
    "id": "sa05",
@@ -857,7 +874,11 @@
    "tags": [
     "s-voseo"
    ],
-   "note": "Argentinians often call Spanish castellano. Español is also fine."
+   "note": "Argentinians often call Spanish castellano. Español is also fine.",
+   "alt": [
+    "Hablo un poco de español.",
+    "Hablo un poquito de castellano."
+   ]
   },
   {
    "id": "sa07",
@@ -879,7 +900,12 @@
    "variant": {
     "t": "¿Me lo repites?",
     "note": "Tú form."
-   }
+   },
+   "alt": [
+    "¿Podés repetir, por favor?",
+    "¿Lo repetís, por favor?",
+    "¿Me lo podés repetir, por favor?"
+   ]
   },
   {
    "id": "sa09",
@@ -887,7 +913,10 @@
    "t": "Más despacio, por favor.",
    "en": "Slower, please.",
    "tags": [],
-   "note": "Argentinians speak fast. Use this freely."
+   "note": "Argentinians speak fast. Use this freely.",
+   "alt": [
+    "Más lento, por favor."
+   ]
   },
   {
    "id": "sa10",
@@ -895,7 +924,11 @@
    "t": "¿Cómo se dice esto en castellano?",
    "en": "How do you say this in Spanish?",
    "tags": [],
-   "note": "Point and ask. Every visit becomes a lesson."
+   "note": "Point and ask. Every visit becomes a lesson.",
+   "alt": [
+    "¿Cómo se dice esto en español?",
+    "¿Cómo se llama esto en castellano?"
+   ]
   },
   {
    "id": "sa11",
@@ -909,8 +942,8 @@
   {
    "id": "sa12",
    "unit": "s1",
-   "t": "¿Vos sos la hermana de {me}?",
-   "en": "Are you {ME}'s sister?",
+   "t": "¿Vos sos la hermana de Martín?",
+   "en": "Are you Martín's sister?",
    "tags": [
     "s-voseo",
     "s-ser-estar"
@@ -919,7 +952,37 @@
    "variant": {
     "t": "¿Tú eres…?",
     "note": "Tú form."
-   }
+   },
+   "alt": [
+    "¿Sos la hermana de Martín?"
+   ]
+  },
+  {
+   "id": "sa13",
+   "unit": "s1",
+   "t": "¿Cómo está, señora?",
+   "en": "How are you? (formal, to an older woman)",
+   "tags": [
+    "s-usted"
+   ],
+   "alt": [
+    "¿Cómo está usted, señora?",
+    "¿Cómo le va, señora?"
+   ],
+   "note": "The usted form is the same as he/she: está. Usted itself is often left out."
+  },
+  {
+   "id": "sa14",
+   "unit": "s1",
+   "t": "¿Ustedes son de Buenos Aires?",
+   "en": "Are you all from Buenos Aires?",
+   "tags": [
+    "s-usted",
+    "s-ser-estar"
+   ],
+   "alt": [
+    "¿Son de Buenos Aires?"
+   ]
   },
   {
    "id": "sb01",
@@ -928,6 +991,11 @@
    "en": "How delicious!",
    "tags": [
     "s-gender"
+   ],
+   "alt": [
+    "¡Qué delicioso!",
+    "¡Riquísimo!",
+    "¡Delicioso!"
    ]
   },
   {
@@ -939,7 +1007,12 @@
    "tags": [
     "s-ser-estar"
    ],
-   "note": "-ísimo intensifies: buenísimo, riquísimo, lindísimo."
+   "note": "-ísimo intensifies: buenísimo, riquísimo, lindísimo.",
+   "alt": [
+    "Está muy bueno.",
+    "Está riquísimo.",
+    "Está muy rico."
+   ]
   },
   {
    "id": "sb03",
@@ -960,7 +1033,10 @@
    "t": "Sí, un poquito, por favor.",
    "en": "Yes, just a little, please.",
    "tags": [],
-   "note": "-ito makes things small and friendly: un poquito, un ratito (a little while)."
+   "note": "-ito makes things small and friendly: un poquito, un ratito (a little while).",
+   "alt": [
+    "Sí, un poco, por favor."
+   ]
   },
   {
    "id": "sb05",
@@ -986,7 +1062,11 @@
    "variant": {
     "t": "¿Me pasas el pan?",
     "note": "Tú form: same letters, stress on PA."
-   }
+   },
+   "alt": [
+    "¿Me das el pan?",
+    "¿Me alcanzás el pan?"
+   ]
   },
   {
    "id": "sb07",
@@ -1005,6 +1085,9 @@
    "tags": [
     "s-gustar",
     "s-gender"
+   ],
+   "alt": [
+    "Me encantan las empanadas."
    ]
   },
   {
@@ -1060,6 +1143,9 @@
    "lit": "himself he-calls {CHILD}",
    "tags": [
     "s-pronouns"
+   ],
+   "alt": [
+    "El bebé se llama {child}."
    ]
   },
   {
@@ -1098,6 +1184,9 @@
    "en": "He's crying because he's sleepy.",
    "tags": [
     "s-tener"
+   ],
+   "alt": [
+    "Está llorando porque tiene sueño."
    ]
   },
   {
@@ -1111,7 +1200,9 @@
     "s-voseo"
    ],
    "alt": [
-    "¿Querés tenerlo?"
+    "¿Querés tenerlo?",
+    "¿Lo querés alzar?",
+    "¿Querés alzarlo?"
    ],
    "note": "Tener here means to hold. Upa is what you say to a baby when you pick them up: ¡upa!"
   },
@@ -1132,7 +1223,11 @@
    "tags": [
     "s-gender"
    ],
-   "note": "Lindo is the Argentinian word for nice, lovely, cute: you'll hear it about everything."
+   "note": "Lindo is the Argentinian word for nice, lovely, cute: you'll hear it about everything.",
+   "alt": [
+    "¡Qué lindo bebé!",
+    "¡Qué bebé tan lindo!"
+   ]
   },
   {
    "id": "sc10",
@@ -1159,7 +1254,10 @@
    "t": "Ya viene la abuela.",
    "en": "Grandma's coming.",
    "lit": "already comes the grandma",
-   "tags": []
+   "tags": [],
+   "alt": [
+    "Viene la abuela."
+   ]
   },
   {
    "id": "sp01",
@@ -1178,7 +1276,10 @@
    "tags": [
     "s-preterite-irr"
    ],
-   "note": "ustedes is the only ‘you all’ in Argentina, friendly or formal."
+   "note": "ustedes is the only ‘you all’ in Argentina, friendly or formal.",
+   "alt": [
+    "¿Qué hicieron ustedes ayer?"
+   ]
   },
   {
    "id": "sp03",
@@ -1205,6 +1306,9 @@
    "en": "I talked to my mum.",
    "tags": [
     "s-preterite"
+   ],
+   "alt": [
+    "Hablé con mi madre."
    ]
   },
   {
@@ -1224,7 +1328,11 @@
    "tags": [
     "s-preterite-irr"
    ],
-   "note": "estuvo is for a meal that's finished. Mid-meal you say ¡Está riquísimo!"
+   "note": "estuvo is for a meal that's finished. Mid-meal you say ¡Está riquísimo!",
+   "alt": [
+    "¡Estuvo delicioso!",
+    "¡Estuvo buenísimo!"
+   ]
   },
   {
    "id": "sp08",
@@ -1234,7 +1342,10 @@
    "tags": [
     "s-preterite"
    ],
-   "note": "dormir → durmió: the o becomes u in the he/she form."
+   "note": "dormir → durmió: the o becomes u in the he/she form.",
+   "alt": [
+    "El bebé durmió mal."
+   ]
   },
   {
    "id": "sp09",
@@ -1252,6 +1363,9 @@
    "en": "When did you get here?",
    "tags": [
     "s-preterite"
+   ],
+   "alt": [
+    "¿Cuándo vinieron?"
    ]
   },
   {
@@ -1304,6 +1418,9 @@
    "en": "We got there really tired.",
    "tags": [
     "s-preterite"
+   ],
+   "alt": [
+    "Llegamos muy cansados."
    ]
   },
   {
@@ -1319,7 +1436,11 @@
    "unit": "s4",
    "t": "¡Nos vemos!",
    "en": "See you!",
-   "tags": []
+   "tags": [],
+   "alt": [
+    "¡Hasta luego!",
+    "¡Chau!"
+   ]
   }
  ],
  "drills": [
@@ -1371,8 +1492,8 @@
    "id": "sd03",
    "unit": "s1",
    "tag": "s-voseo",
-   "prompt": "¿Vos ___ la hermana de {me}?",
-   "hint": "‘Are you {ME}'s sister?’",
+   "prompt": "¿Vos ___ la hermana de Martín?",
+   "hint": "‘Are you Martín's sister?’",
    "options": [
     {
      "t": "sos",
@@ -1696,6 +1817,50 @@
      "why": "Present: he sleeps."
     }
    ]
+  },
+  {
+   "id": "sd18",
+   "unit": "s1",
+   "tag": "s-usted",
+   "prompt": "¿Cómo ___, señora?",
+   "hint": "Formal: ‘How are you?’ to an older woman you've just met.",
+   "options": [
+    {
+     "t": "está",
+     "ok": true,
+     "why": "Usted takes the he/she form: está."
+    },
+    {
+     "t": "estás",
+     "why": "Estás is for vos: friendly, not formal."
+    },
+    {
+     "t": "están",
+     "why": "Están is for several people: ustedes."
+    }
+   ]
+  },
+  {
+   "id": "sd19",
+   "unit": "s1",
+   "tag": "s-usted",
+   "prompt": "¿Ustedes ___ de Londres?",
+   "hint": "‘Are you all from London?’",
+   "options": [
+    {
+     "t": "son",
+     "ok": true,
+     "why": "Ustedes takes the ‘they’ form: son."
+    },
+    {
+     "t": "sos",
+     "why": "Sos is for one person: vos."
+    },
+    {
+     "t": "sois",
+     "why": "Sois goes with vosotros, which is only used in Spain."
+    }
+   ]
   }
  ],
  "dialogues": [
@@ -1786,7 +1951,8 @@
      "who": "{me}",
      "me": true,
      "t": "No, gracias, estoy llena.",
-     "en": "No thanks, I'm full."
+     "en": "No thanks, I'm full.",
+     "tm": "No, gracias, estoy lleno."
     },
     {
      "who": "Suegro",
@@ -1949,6 +2115,298 @@
      ],
      "answer": 0,
      "why": "traigan = bring (you all). And facturas here are pastries, not bills."
+    }
+   ]
+  },
+  {
+   "id": "sdl1b",
+   "unit": "s1",
+   "title": "A fast-talking uncle",
+   "lines": [
+    {
+     "who": "Tío",
+     "t": "¡Hola! ¿Cómo andás?",
+     "en": "Hi! How are you doing?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Bien, ¿y vos?",
+     "en": "Good, and you?"
+    },
+    {
+     "who": "Tío",
+     "t": "Todo bien. ¿Dónde vivís?",
+     "en": "All good. Where do you live?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No entiendo. Más despacio, por favor.",
+     "en": "I don't understand. Slower, please."
+    },
+    {
+     "who": "Tío",
+     "t": "Perdón. ¿Dónde… vivís?",
+     "en": "Sorry. Where… do you live?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Ah! Vivo en Londres.",
+     "en": "Ah! I live in London."
+    },
+    {
+     "who": "Tío",
+     "t": "¡Qué lindo! Hablás muy bien.",
+     "en": "How lovely! You speak very well."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Gracias. Hablo un poco de castellano.",
+     "en": "Thanks. I speak a little Spanish."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What did the uncle have to repeat?",
+     "options": [
+      "Where you live",
+      "How you are",
+      "Your name"
+     ],
+     "answer": 0,
+     "why": "¿Dónde vivís? = Where do you live? Vivís is the vos form."
+    },
+    {
+     "q": "What does Todo bien mean?",
+     "options": [
+      "All good",
+      "Everyone's here",
+      "Very expensive"
+     ],
+     "answer": 0,
+     "why": "Todo bien is the standard easy answer to ¿Cómo andás?"
+    }
+   ]
+  },
+  {
+   "id": "sdl2b",
+   "unit": "s2",
+   "title": "You can't say no",
+   "lines": [
+    {
+     "who": "Suegro",
+     "t": "¿Querés más asado?",
+     "en": "Do you want more barbecue?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No, gracias. ¡Está buenísimo!",
+     "en": "No thanks. It's really good!"
+    },
+    {
+     "who": "Suegro",
+     "t": "¡Dale, un poquito!",
+     "en": "Go on, just a bit!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, un poquito, por favor.",
+     "en": "Yes, just a little, please."
+    },
+    {
+     "who": "Suegro",
+     "t": "¿Te gusta el chimichurri?",
+     "en": "Do you like chimichurri?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Me encanta el chimichurri! ¿Me pasás el pan?",
+     "en": "I love chimichurri! Could you pass me the bread?"
+    },
+    {
+     "who": "Suegro",
+     "t": "Tomá. ¡Un aplauso para el asador!",
+     "en": "Here you go. A round of applause for the grill master!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Salud!",
+     "en": "Cheers!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does ¡Dale! do here?",
+     "options": [
+      "Encourages you: go on!",
+      "Tells you off",
+      "Says goodbye"
+     ],
+     "answer": 0,
+     "why": "Dale = go on, OK, come on. You'll hear it all day."
+    },
+    {
+     "q": "Tomá: what is he doing?",
+     "options": [
+      "Handing you the bread",
+      "Asking if you drink",
+      "Taking your plate"
+     ],
+     "answer": 0,
+     "why": "Tomá = here, take it: what you say as you hand something over."
+    }
+   ]
+  },
+  {
+   "id": "sdl3b",
+   "unit": "s3",
+   "title": "Why is he crying?",
+   "lines": [
+    {
+     "who": "Abuela",
+     "t": "Ay, ¿por qué llora?",
+     "en": "Oh, why is he crying?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Llora porque tiene sueño.",
+     "en": "He's crying because he's sleepy."
+    },
+    {
+     "who": "Abuela",
+     "t": "¿No tiene hambre?",
+     "en": "He isn't hungry?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No, está comiendo mucho.",
+     "en": "No, he's eating a lot."
+    },
+    {
+     "who": "Abuela",
+     "t": "Pobrecito.",
+     "en": "Poor little thing."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Lo querés tener?",
+     "en": "Do you want to hold him?"
+    },
+    {
+     "who": "Abuela",
+     "t": "¡Claro! Vení, mi amor. ¡Mirá, ya se durmió!",
+     "en": "Of course! Come here, my love. Look, he's fallen asleep!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, está durmiendo. ¡Gracias!",
+     "en": "Yes, he's sleeping. Thank you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why is he crying?",
+     "options": [
+      "He's sleepy",
+      "He's hungry",
+      "He's cold"
+     ],
+     "answer": 0,
+     "why": "Tiene sueño = he's sleepy. Grandma asks about hunger (hambre), and you say no."
+    },
+    {
+     "q": "What does Pobrecito express?",
+     "options": [
+      "Sympathy: poor little thing",
+      "That he's small for his age",
+      "That he's naughty"
+     ],
+     "answer": 0,
+     "why": "pobre + -cito: affectionate sympathy."
+    }
+   ]
+  },
+  {
+   "id": "sdl4b",
+   "unit": "s4",
+   "title": "We arrived on Saturday",
+   "lines": [
+    {
+     "who": "Cuñada",
+     "t": "¡Hola! ¿Cuándo llegaron?",
+     "en": "Hi! When did you get here?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Llegamos el sábado.",
+     "en": "We arrived on Saturday."
+    },
+    {
+     "who": "Cuñada",
+     "t": "¿Y qué hicieron ayer?",
+     "en": "And what did you do yesterday?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Vimos a la abuela. ¡La pasamos re bien!",
+     "en": "We saw grandma. We had a great time!"
+    },
+    {
+     "who": "Cuñada",
+     "t": "¿Y el bebé durmió bien?",
+     "en": "And did the baby sleep well?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No, el bebé no durmió bien.",
+     "en": "No, the baby didn't sleep well."
+    },
+    {
+     "who": "Cuñada",
+     "t": "¡Ay, pobres! ¿Toman unos mates?",
+     "en": "Oh, poor you! Will you have some mate?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Dale! Trajimos facturas.",
+     "en": "Sure! We brought pastries."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What did you do yesterday?",
+     "options": [
+      "Saw grandma",
+      "Went to the park",
+      "Worked"
+     ],
+     "answer": 0,
+     "why": "Vimos a la abuela, with the personal a."
+    },
+    {
+     "q": "Why ¿Toman…? and not ¿Tomás…?",
+     "options": [
+      "She's asking both of you",
+      "It's more formal",
+      "It's the past"
+     ],
+     "answer": 0,
+     "why": "Toman goes with ustedes: more than one person."
     }
    ]
   }
@@ -2156,6 +2614,326 @@
     "tuvo",
     "tuvimos",
     "tuvieron"
+   ]
+  }
+ ],
+ "properNouns": [
+  "Aires",
+  "Buenos",
+  "Londres",
+  "Martín"
+ ],
+ "accentKeys": "áéíóúñ",
+ "mix": [
+  {
+   "id": "mx-s1-1",
+   "unit": "s1",
+   "t": "¿Vivís en Londres?",
+   "en": "Do you live in London? (vos)",
+   "tags": [
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s1-2",
+   "unit": "s1",
+   "t": "¿Hablás castellano?",
+   "en": "Do you speak Spanish? (vos)",
+   "tags": [
+    "s-voseo"
+   ],
+   "alt": [
+    "¿Hablás español?"
+   ]
+  },
+  {
+   "id": "mx-s1-3",
+   "unit": "s1",
+   "t": "No hablo muy bien castellano.",
+   "en": "I don't speak Spanish very well.",
+   "tags": [
+    "s-voseo"
+   ],
+   "alt": [
+    "No hablo castellano muy bien.",
+    "No hablo muy bien español.",
+    "No hablo español muy bien."
+   ]
+  },
+  {
+   "id": "mx-s1-4",
+   "unit": "s1",
+   "t": "¿Cómo está papá?",
+   "en": "How's Dad?",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "mx-s1-5",
+   "unit": "s1",
+   "t": "¿Querés mate?",
+   "en": "Do you want mate? (vos)",
+   "tags": [
+    "s-voseo"
+   ],
+   "alt": [
+    "¿Querés un mate?"
+   ]
+  },
+  {
+   "id": "mx-s1-6",
+   "unit": "s1",
+   "t": "Quiero un jugo, por favor.",
+   "en": "I'd like a juice, please.",
+   "tags": [
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s1-7",
+   "unit": "s1",
+   "t": "No somos de Londres.",
+   "en": "We're not from London.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "mx-s1-8",
+   "unit": "s1",
+   "t": "¿Vos sos de Buenos Aires?",
+   "en": "Are you from Buenos Aires? (vos)",
+   "tags": [
+    "s-voseo",
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "mx-s2-1",
+   "unit": "s2",
+   "t": "¿Te gusta el asado?",
+   "en": "Do you like the barbecue?",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "mx-s2-2",
+   "unit": "s2",
+   "t": "No me gustan las empanadas.",
+   "en": "I don't like empanadas.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "mx-s2-3",
+   "unit": "s2",
+   "t": "El pollo está buenísimo.",
+   "en": "The chicken is really good.",
+   "tags": [
+    "s-ser-estar"
+   ],
+   "alt": [
+    "El pollo está muy bueno.",
+    "El pollo está riquísimo."
+   ]
+  },
+  {
+   "id": "mx-s2-4",
+   "unit": "s2",
+   "t": "¿Me pasás el jugo?",
+   "en": "Could you pass me the juice?",
+   "tags": [
+    "s-voseo"
+   ],
+   "alt": [
+    "¿Me das el jugo?"
+   ]
+  },
+  {
+   "id": "mx-s2-5",
+   "unit": "s2",
+   "t": "Me encanta el asado.",
+   "en": "I love the barbecue.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "mx-s2-6",
+   "unit": "s2",
+   "t": "No quiero más, gracias.",
+   "en": "I don't want any more, thanks.",
+   "tags": [
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s2-7",
+   "unit": "s2",
+   "t": "¿Querés más pan?",
+   "en": "Do you want more bread? (vos)",
+   "tags": [
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s2-8",
+   "unit": "s2",
+   "t": "Me gusta mucho el mate.",
+   "en": "I really like mate.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "mx-s3-1",
+   "unit": "s3",
+   "t": "El bebé está comiendo.",
+   "en": "The baby is eating.",
+   "tags": [
+    "s-estar-ando"
+   ]
+  },
+  {
+   "id": "mx-s3-2",
+   "unit": "s3",
+   "t": "¿Tenés hambre?",
+   "en": "Are you hungry? (vos)",
+   "tags": [
+    "s-tener",
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s3-3",
+   "unit": "s3",
+   "t": "Tengo mucho sueño.",
+   "en": "I'm very sleepy.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "mx-s3-4",
+   "unit": "s3",
+   "t": "No tiene frío.",
+   "en": "He isn't cold.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "mx-s3-5",
+   "unit": "s3",
+   "t": "La abuela está durmiendo.",
+   "en": "Grandma is sleeping.",
+   "tags": [
+    "s-estar-ando"
+   ]
+  },
+  {
+   "id": "mx-s3-6",
+   "unit": "s3",
+   "t": "Nuestro hijo tiene hambre.",
+   "en": "Our son is hungry.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "mx-s3-7",
+   "unit": "s3",
+   "t": "Se parece a la abuela.",
+   "en": "He looks like grandma.",
+   "tags": [
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "mx-s3-8",
+   "unit": "s3",
+   "t": "El bebé llora porque tiene hambre.",
+   "en": "The baby is crying because he's hungry.",
+   "tags": [
+    "s-tener"
+   ],
+   "alt": [
+    "El bebé está llorando porque tiene hambre."
+   ]
+  },
+  {
+   "id": "mx-s4-1",
+   "unit": "s4",
+   "t": "¿Comiste bien?",
+   "en": "Did you eat well? (vos)",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "mx-s4-2",
+   "unit": "s4",
+   "t": "Ayer fuimos al asado.",
+   "en": "Yesterday we went to the barbecue.",
+   "tags": [
+    "s-preterite-irr"
+   ]
+  },
+  {
+   "id": "mx-s4-3",
+   "unit": "s4",
+   "t": "Ayer no trabajé.",
+   "en": "I didn't work yesterday.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "mx-s4-4",
+   "unit": "s4",
+   "t": "Hablamos con la abuela.",
+   "en": "We talked to grandma.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "mx-s4-5",
+   "unit": "s4",
+   "t": "¿Qué hizo el bebé?",
+   "en": "What did the baby do?",
+   "tags": [
+    "s-preterite-irr"
+   ]
+  },
+  {
+   "id": "mx-s4-6",
+   "unit": "s4",
+   "t": "Vimos a tus primos el sábado.",
+   "en": "We saw your cousins on Saturday.",
+   "tags": [
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "mx-s4-7",
+   "unit": "s4",
+   "t": "La abuela trajo facturas.",
+   "en": "Grandma brought pastries.",
+   "tags": [
+    "s-preterite-irr"
+   ]
+  },
+  {
+   "id": "mx-s4-8",
+   "unit": "s4",
+   "t": "¿Trabajaste mucho?",
+   "en": "Did you work a lot? (vos)",
+   "tags": [
+    "s-preterite"
    ]
   }
  ]

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { checkTyped, tiles } from '../js/text.js';
 import { review, retrievability } from '../js/srs.js';
 import { indexCourse, buildSession, recordAnswer, currentUnit, skipReading, rng } from '../js/course.js';
@@ -30,7 +30,7 @@ test('typed answers: tolerance', () => {
   assert.equal(checkTyped('Με λένε Εζεκιέλ', acc).verdict, 'exact');
   assert.equal(checkTyped('με λενε εζεκιελ', acc).verdict, 'accents');
   assert.equal(checkTyped('me lene ezekiel', acc).verdict, 'greeklish');
-  assert.equal(checkTyped('Λένε με Εζεκιέλ', acc).verdict, 'order');
+  assert.equal(checkTyped('Λένε με Εζεκιέλ', acc).verdict, 'wrong');   // clitics cannot move
   assert.equal(checkTyped('Μου λένε Εζεκιέλ', acc).verdict, 'wrong');   // a real grammar error must not pass
   assert.equal(checkTyped('Τι κάνετε;', ['Τι κάνετε;']).verdict, 'exact');
   assert.equal(checkTyped('Τι κάνετε\u037e', ['Τι κάνετε;']).verdict, 'exact');  // Greek question mark
@@ -112,12 +112,12 @@ test('personalisation fills names and gender, leaves the raw course untouched', 
   for (const st of s) if (st.ex?.type === 'build' && st.ex.item === 'a05') assert.ok(st.ex.tiles.includes('Σαμ'));
 });
 
-test('Spanish: no placement, sessions start with sounds, typing tolerates missing accents', () => {
+test('Spanish: no placement, sessions start with sounds, typing is strict about vos', () => {
   const p = blank();
   assert.equal(spanish.placement, null);
   const s = buildSession(spanish, p, { minutes: 15, mode: 'audio', seed: 2 });
   assert.equal(s[0].lesson, 's-sounds');
-  assert.equal(checkTyped('queres mas', ['¿Querés más?']).verdict, 'accents');
+  assert.equal(checkTyped('queres mas', ['¿Querés más?']).verdict, 'accent-key');
   assert.equal(checkTyped('¿Quieres más?', ['¿Querés más?'], { fuzzy: false }).verdict, 'wrong');   // tú form is not vos
   assert.equal(checkTyped('estoy lleno', ['No, gracias, estoy llena.']).verdict, 'wrong');
 });
@@ -191,4 +191,70 @@ test('dictation only in audio mode, only for well-known phrases; unit check shap
   assert.equal(chk.filter(x => x.ex.type === 'dictation').length, 2);
   assert.equal(chk.filter(x => x.ex.type === 'drill').length, 3);
   assert.equal(unitCheck(course, p, 'u1', 'silent', rng(9)).filter(x => x.ex.type === 'dictation').length, 0);
+});
+
+test('answer checking: grammar is never waved through, equal alternatives are', () => {
+  const es = (i, a) => checkTyped(i, [a], { fuzzy: false }).verdict, el = (i, a) => checkTyped(i, [a]).verdict;
+  assert.equal(es('Me pasas el pan', '¿Me pasás el pan?'), 'accent-key');
+  assert.equal(es('Ayer trabajo mucho', 'Ayer trabajé mucho.'), 'wrong');
+  assert.equal(es('Ayer trabaje mucho', 'Ayer trabajé mucho.'), 'accent-key');
+  assert.equal(es('Trabaje mucho ayer', 'Ayer trabajé mucho.'), 'accent-key');
+  assert.equal(es('hable con mi mama', 'Hablé con mi mamá.'), 'accent-key');
+  assert.equal(es('Hablé con mi mama', 'Hablé con mi mamá.'), 'accents');
+  assert.equal(es('Yo hablé con mi mamá', 'Hablé con mi mamá.'), 'exact');
+  assert.equal(es('Trabajé mucho ayer', 'Ayer trabajé mucho.'), 'order');
+  assert.equal(es('Llamo me Dina', 'Me llamo Dina.'), 'wrong');
+  assert.equal(el('καταλαβαίνω δεν', 'Δεν καταλαβαίνω.'), 'wrong');
+  assert.equal(el('Τώρα κοιμάται', 'Κοιμάται τώρα.'), 'order');
+  assert.equal(el("Μ' αρέσει πολύ", 'Μου αρέσει πολύ.'), 'exact');
+  assert.equal(el('Μίλησα με την μαμά μου', 'Μίλησα με τη μαμά μου.'), 'exact');
+  assert.equal(el('Χτες δούλεψα πολύ', 'Χθες δούλεψα πολύ.'), 'exact');
+});
+
+test('every accepted alternative and answer passes its own check', () => {
+  for (const C of [course, spanish]) for (const i of [...C.items, ...C.mix]) for (const a of [i.t, ...(i.alt || [])])
+    assert.equal(checkTyped(a, [i.t, ...(i.alt || [])], { fuzzy: C.fuzzy !== false }).verdict, 'exact', a);
+});
+
+test('new-combination sentences use only words already taught', () => {
+  const words = s => s.toLowerCase().match(/[^\W\d_]+|[\u0370-\u03ff\u1f00-\u1fff\u00c0-\u017f\w]+/gu) || [];
+  for (const C of [course, spanish]) {
+    const known = new Set();
+    for (const u of C.units) {
+      const add = o => words(JSON.stringify(o)).forEach(w => known.add(w)), mine = l => l.filter(x => x.unit === u.id);
+      mine(C.items).forEach(i => add(i.t)); mine(C.verbs).forEach(v => add(v.forms)); mine(C.grammar).forEach(g => add(g.body));
+      mine(C.drills).forEach(d => add([d.prompt, d.options.map(o => o.t)])); mine(C.dialogues).filter(d => !d.id.endsWith('b')).forEach(d => add(d.lines.map(l => l.t)));
+      for (const m of mine(C.mix)) for (const w of words(m.t)) assert.ok(known.has(w), `${m.id}: ${w}`);
+      if (C.items.some(i => i.unit === u.id && i.kind !== 'read')) assert.ok(mine(C.mix).length >= 8, u.id);
+    }
+  }
+});
+
+test('every grammar lesson is reachable, and leaving early never loses a conversation or production', () => {
+  for (const [C, id] of [[course, 'el'], [spanish, 'es-AR']]) {
+    const p = blank(); if (C.placement) skipReading(C, p, Date.UTC(2027, 0, 1));
+    const talks = new Set(), lessons = new Set(), missions = new Set();
+    for (let d = 0; d < 60; d++) {
+      const now = Date.UTC(2027, 0, 1, 8) + d * 864e5;
+      const full = buildSession(C, p, { minutes: 15, mode: 'audio', now, seed: d + 1 });
+      for (const x of d % 3 ? full.slice(0, Math.ceil(full.length * 0.8)) : full) {   // two days out of three, leaves early
+        if (x.kind === 'lesson') { p.seen[x.lesson] = now; lessons.add(x.lesson); }
+        if (x.kind === 'intro') p.seen[x.item] = now;
+        if (x.kind === 'dialogue') { p.seen[x.dialogue] = now; talks.add(x.dialogue); recordAnswer(p, { id: 'dlg:' + x.dialogue }, 2, now); }
+        if (x.kind === 'mission') { p.missions[x.unit] = { status: 'done' }; missions.add(x.unit); }
+        if (x.kind === 'exercise') { recordAnswer(p, x.ex, 3, now); if (x.ex.item) p.seen[x.ex.item] ||= now; }
+      }
+    }
+    assert.equal(talks.size, C.dialogues.length, id + ' dialogues');
+    assert.deepEqual(C.grammar.map(g => g.id).filter(g => !lessons.has(g) && g !== C.soundsLesson), [], id + ' lessons');
+    for (const i of C.items.filter(i => i.kind !== 'read')) assert.ok(p.cards[i.id + ':prod'], i.id + ' never produced');
+    assert.ok(missions.size >= 4, id + ' missions');
+  }
+});
+
+test('offline cache lists every script and course file', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const d of ['js', 'content', 'css']) for (const f of readdirSync(new URL(`../${d}/`, import.meta.url))) assert.ok(sw.includes(`'${d}/${f}'`), f);
+  const v = readFileSync(new URL('../js/diag.js', import.meta.url), 'utf8').match(/VERSION = '([^']+)'/)[1];
+  assert.ok(sw.includes(`kouventa-${v}'`), 'cache version must match app version');
 });
