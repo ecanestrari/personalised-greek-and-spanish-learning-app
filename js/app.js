@@ -3,6 +3,7 @@ import * as audio from './audio.js';
 import * as clips from './clips.js';
 import * as diag from './diag.js';
 import * as backup from './backup.js';
+import * as news from './news.js';
 import { personalise } from './personalise.js';
 import { backlogInfo, unitCheck, canCheck, drillPool, rehearseSteps } from './course.js';
 import { indexCourse, buildSession, recordAnswer, unitProgress, currentUnit, weakTags, skipReading, skillsFor, rng } from './course.js';
@@ -31,8 +32,11 @@ async function boot() {
   store.requestPersistence();
   await audio.init('.');
   const p = P();
-  if (!p) { ui.screen = 'onboard'; render(); return; }
+  if (!p) { news.markSeen(diag.VERSION); ui.screen = 'onboard'; render(); return; }   // nothing is "new" to a new learner
   await loadCourse(p.course);
+  // Marked as seen only when closed, so a reload in between cannot swallow it.
+  const fresh = news.unseen(news.seenVersion(), course.id);
+  if (fresh.length) ui.modal = { kind: 'news', list: fresh }; else news.markSeen(diag.VERSION);
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
     // A new version was downloaded in the background: switch to it at once if nothing is in progress.
@@ -456,6 +460,8 @@ function viewMe(p) {
   <section class="card">
     <h3>Native voice</h3>
     <p class="small">Have a native speaker record the course phrases once. The app then plays their voice instead of the phone's. Recordings stay on this phone; you can send them to another phone as a file.</p>
+    <details><summary>Recording for someone else's phone</summary>
+      <p class="small">Under Learners on this device, add a learner with <b>their</b> course, and spell their name, the baby's name and the feminine or masculine choice exactly as on their phone. Record, tap Send recordings, and on their phone save the file and use Add recordings. Their progress is not touched, and you can send again after recording more.</p></details>
     ${bar(studioDone() / studioTexts().length)}
     <p class="small">${studioDone()} of ${studioTexts().length} phrases recorded</p>
     <button class="primary" data-act="studio">Record phrases</button>
@@ -484,7 +490,7 @@ function viewMe(p) {
   </section>
   <section class="card"><h3>Privacy</h3><p class="small">No account, no tracking, no analytics. The microphone is on only while you record. Recordings and progress never leave this phone unless you send a backup or recording file yourself.</p>
     <button class="link danger" data-act="reset">Delete this learner's progress</button></section>
-  <p class="small center muted">Kouventa ${diag.VERSION}</p>`;
+  <p class="small center muted">Kouventa ${diag.VERSION} · <button class="link small" data-act="news">What's new</button></p>`;
 }
 
 // ---------- session ----------
@@ -927,6 +933,9 @@ function modal(m) {
   } else if (m.kind === 'info') {
     inner = `<h2>${esc(m.title)}</h2><p>${esc(m.text)}</p>${m.copy ? `<textarea id="copytext" readonly rows="8">${esc(m.copy)}</textarea>
       <button class="secondary" data-act="copy-text">Copy</button>` : ''}<button class="primary" data-act="close-modal">OK</button>`;
+  } else if (m.kind === 'news') {
+    inner = `<h2>What's new</h2><ul class="news">${m.list.flatMap(e => e.items).map(i => `<li><b>${esc(i.h)}</b><p class="small">${esc(i.t)}</p></li>`).join('')}</ul>
+      <button class="primary" data-act="close-modal">Got it</button>`;
   } else if (m.kind === 'ready') {
     inner = `<h2>${esc(m.title)}</h2><p>${esc(m.text)}</p><div class="row"><button class="secondary" data-act="close-modal">Cancel</button><button class="primary" data-act="backup-save">Save</button></div>`;
   } else if (m.kind === 'restore') {
@@ -1074,7 +1083,7 @@ $app.addEventListener('change', e => {
     e.target.files[0].text().then(clips.importPack).then(async r => {
       if (r.course !== course.id) { ui.modal = { kind: 'info', title: 'Different course', text: `These recordings are for the ${COURSES[r.course]?.label || r.course} course. Switch to a learner on that course and add them again.` }; render(); return; }
       await reloadClips();
-      ui.modal = { kind: 'info', title: 'Recordings added', text: `${r.n} recordings are now used for this course on this phone.` }; render();
+      ui.modal = { kind: 'info', title: 'Recordings added', text: `${r.n} recordings received. ${studioDone()} of the ${studioTexts().length} phrases on this phone now play a recorded voice.` }; render();
     }).catch(err => { ui.modal = { kind: 'info', title: 'Could not add recordings', text: err.message }; render(); });
     e.target.value = '';
     return;
@@ -1239,7 +1248,10 @@ async function handle(act, t = {}) {
     case 'lesson': ui.screen = 'lesson'; ui.lesson = d.id; render(); window.scrollTo(0, 0); break;
     case 'lesson-modal': ui.modal = { kind: 'lesson', id: d.id }; renderKeep(); break;
     case 'back': ui.screen = 'home'; render(); break;
-    case 'close-modal': case 'close-modal-bg': ui.modal = null; renderKeep(); break;
+    case 'close-modal': case 'close-modal-bg':
+      if (ui.modal?.kind === 'news') news.markSeen(diag.VERSION);
+      ui.modal = null; renderKeep(); break;
+    case 'news': ui.modal = { kind: 'news', list: news.unseen('0', course.id).slice(0, 3) }; renderKeep(); break;
     case 'confirm-yes': {
       const then = ui.modal.then; ui.modal = null;
       if (then === 'quit') { if (S && !S.logged) { S.logged = true; store.logSession(p, Date.now() - S.started, S.n, S.right); } S = null; ui.screen = 'home'; render(); }

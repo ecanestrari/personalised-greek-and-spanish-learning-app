@@ -258,3 +258,14 @@ test('offline cache lists every script and course file', () => {
   const v = readFileSync(new URL('../js/diag.js', import.meta.url), 'utf8').match(/VERSION = '([^']+)'/)[1];
   assert.ok(sw.includes(`kouventa-${v}'`), 'cache version must match app version');
 });
+
+test("what's new: shown for unseen versions only, right course, never from the future", async () => {
+  const { NEWS, unseen } = await import('../js/news.js');
+  const v = readFileSync(new URL('../js/diag.js', import.meta.url), 'utf8').match(/VERSION = '([^']+)'/)[1];
+  assert.deepEqual(unseen(v, 'el'), [], 'an entry is newer than the app version');
+  assert.ok(unseen(null, 'el').length && unseen('0.6.2', 'el').length);
+  const list = [{ v: '0.9.0', items: [{ h: 'a' }] }, { v: '0.10.0', items: [{ h: 'b', course: 'es-AR' }] }];
+  assert.deepEqual(unseen('0.9.0', 'es-AR', list).map(e => e.v), ['0.10.0']);
+  assert.deepEqual(unseen('0.9.0', 'el', list), []);
+  for (const e of NEWS) assert.ok(e.items.length <= 4, 'keep it short');
+});

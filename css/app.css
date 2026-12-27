@@ -268,3 +268,5 @@ fieldset.rate .seg button { min-height: 44px; font-weight: 700 }
 .cheat { margin-top: 14px } .cheat .el { font-size: 17px }
 .cover { color: var(--muted); font-weight: 400; font-style: italic; font-size: 15px }
 .cheat-g { margin-top: 14px }
+.news { list-style: none; padding: 0; margin: 12px 0 18px } .news li { margin: 0 0 12px } .news p { margin: 2px 0 0 }
+.filebtn { text-align: center; justify-content: center }
