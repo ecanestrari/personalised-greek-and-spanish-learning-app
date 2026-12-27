@@ -2,6 +2,12 @@
 // Add an entry only for visible changes; releases with fixes alone need none, so no window appears.
 // `course` limits a line to one course. Never put names or personal details here: this file is public.
 export const NEWS = [
+  { v: '0.8.0', items: [
+    { h: 'Twelve new units', t: 'Questions, family, time, plans, the house, the baby, health, cooking, shopping, stories, opinions and celebrations. Your progress carries on from where it was.' },
+    { h: 'Practise together', t: 'On Today. One phone, two people: your partner reads the other part and you answer from memory.' },
+    { h: 'What you can use', t: 'Today shows how many words you can produce without help, and how many more than last week.' },
+    { h: 'Look through a unit', t: 'On Course, open any unit to read it, study it next, or let a native speaker correct a phrase.' }
+  ] },
   { v: '0.7.0', items: [
     { h: 'Cheat sheet', t: 'On Today. Last week\'s phrases and grammar on one page: hide a side to test yourself, play them all, or rehearse.' },
     { h: 'Back button', t: 'The arrow at the top of a session goes back a step. Answers are never marked twice.' },

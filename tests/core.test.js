@@ -13,7 +13,7 @@ const blank = () => ({ cards: {}, seen: {}, tags: {}, missions: {}, log: [], set
 
 for (const [label, C] of [['el', course], ['es-AR', spanish]]) test('content integrity ' + label, () => { const course = C;
   const ids = new Set();
-  assert.ok(!JSON.stringify(course).match(/\{(me|ME|child|CHILD)\}/), 'unfilled placeholder');
+  assert.ok(!JSON.stringify(course).match(/\{\w+\}/), 'unfilled placeholder');
   for (const k of ['lang', 'speech', 'langName', 'compare', 'variants', 'greetings', 'praise', 'typeHint', 'defaults']) assert.ok(course[k], k);
   for (const dl of course.dialogues) assert.ok(dl.lines.some(l => l.me), dl.id + ' needs a learner line');
   for (const i of course.items) { assert.ok(!ids.has(i.id), 'dup ' + i.id); ids.add(i.id);
@@ -26,12 +26,12 @@ for (const [label, C] of [['el', course], ['es-AR', spanish]]) test('content int
 });
 
 test('typed answers: tolerance', () => {
-  const acc = ['Με λένε Εζεκιέλ.'];
-  assert.equal(checkTyped('Με λένε Εζεκιέλ', acc).verdict, 'exact');
-  assert.equal(checkTyped('με λενε εζεκιελ', acc).verdict, 'accents');
-  assert.equal(checkTyped('me lene ezekiel', acc).verdict, 'greeklish');
-  assert.equal(checkTyped('Λένε με Εζεκιέλ', acc).verdict, 'wrong');   // clitics cannot move
-  assert.equal(checkTyped('Μου λένε Εζεκιέλ', acc).verdict, 'wrong');   // a real grammar error must not pass
+  const acc = ['Με λένε Νικηφόρε.'];
+  assert.equal(checkTyped('Με λένε Νικηφόρε', acc).verdict, 'exact');
+  assert.equal(checkTyped('με λενε νικηφορε', acc).verdict, 'accents');
+  assert.equal(checkTyped('me lene nikifore', acc).verdict, 'greeklish');
+  assert.equal(checkTyped('Λένε με Νικηφόρε', acc).verdict, 'wrong');   // clitics cannot move
+  assert.equal(checkTyped('Μου λένε Νικηφόρε', acc).verdict, 'wrong');   // a real grammar error must not pass
   assert.equal(checkTyped('Τι κάνετε;', ['Τι κάνετε;']).verdict, 'exact');
   assert.equal(checkTyped('Τι κάνετε\u037e', ['Τι κάνετε;']).verdict, 'exact');  // Greek question mark
   assert.equal(checkTyped('Ti kanete', ['Τι κάνετε;']).verdict, 'greeklish');
@@ -55,10 +55,12 @@ test('FSRS: good grows, again shrinks', () => {
   assert.ok(Math.abs(retrievability(c, c.due) - 0.9) < 0.05);
 });
 
-test('session: first session starts with sounds lesson and stays in budget', () => {
+test('session: the first one starts with three things to say, then the sounds, and stays in budget', () => {
   const p = blank();
   const s = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 1 });
-  assert.equal(s[0].kind, 'lesson'); assert.equal(s[0].lesson, 'g-sounds');
+  assert.deepEqual(s.filter(x => x.kind === 'intro').slice(0, 3).map(x => x.item), course.starter);
+  assert.ok(course.starter.every(id => course.byId[id].tr), 'nobody can read Greek yet');
+  assert.equal(s.find(x => x.kind === 'lesson').lesson, 'g-sounds');
   assert.ok(s.length <= 34 && s.length >= 6, 'len ' + s.length);
   // every intro is followed later by an exercise on that item
   for (const [k, st] of s.entries()) if (st.kind === 'intro') assert.ok(s.slice(k).some(x => x.ex?.item === st.item));
@@ -95,7 +97,7 @@ test('dialogue and mission appear when a unit is complete', () => {
 
 test('typo tolerance never forgives grammar', () => {
   assert.equal(checkTyped('Τι κάνει', ['Τι κάνετε;']).verdict, 'wrong');
-  assert.equal(checkTyped('Τον λένε Αγοστίνο', ['Την λένε Αγοστίνο.']).verdict, 'wrong');
+  assert.equal(checkTyped('Τον λένε Μανώλη', ['Την λένε Μανώλη.']).verdict, 'wrong');
   assert.equal(checkTyped('Δεν καταλαβένω', ['Δεν καταλαβαίνω.']).verdict, 'typo'); // αι/ε same sound
   assert.equal(checkTyped('Δεν καταλβαίνω', ['Δεν καταλαβαίνω.']).verdict, 'typo');  // one stem slip
 });
@@ -116,7 +118,7 @@ test('Spanish: no placement, sessions start with sounds, typing is strict about 
   const p = blank();
   assert.equal(spanish.placement, null);
   const s = buildSession(spanish, p, { minutes: 15, mode: 'audio', seed: 2 });
-  assert.equal(s[0].lesson, 's-sounds');
+  assert.equal(s.find(x => x.kind === 'lesson').lesson, 's-sounds');
   assert.equal(checkTyped('queres mas', ['¿Querés más?']).verdict, 'accent-key');
   assert.equal(checkTyped('¿Quieres más?', ['¿Querés más?'], { fuzzy: false }).verdict, 'wrong');   // tú form is not vos
   assert.equal(checkTyped('estoy lleno', ['No, gracias, estoy llena.']).verdict, 'wrong');
@@ -125,7 +127,7 @@ test('Spanish: no placement, sessions start with sounds, typing is strict about 
 test('review backlog pauses, then slows, new material', () => {
   const p = blank(); skipReading(course, p);
   const now = Date.now();
-  const ids = course.items.filter(i => i.unit === 'u1').flatMap(i => [`${i.id}:rec`, `${i.id}:prod`]);
+  const ids = course.items.filter(i => ['u1', 'u2'].includes(i.unit)).map(i => `${i.id}:prod`);
   for (const id of ids.slice(0, 20)) p.cards[id] = { s: 2, d: 5, last: now - 9e8, due: now - 1e8, reps: 2, lapses: 0 };
   for (const i of course.items.filter(i => i.unit === 'u1')) p.seen[i.id] = 1;
   const s15 = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 7, now });
@@ -203,7 +205,7 @@ test('answer checking: grammar is never waved through, equal alternatives are', 
   assert.equal(es('Hablé con mi mama', 'Hablé con mi mamá.'), 'accents');
   assert.equal(es('Yo hablé con mi mamá', 'Hablé con mi mamá.'), 'exact');
   assert.equal(es('Trabajé mucho ayer', 'Ayer trabajé mucho.'), 'order');
-  assert.equal(es('Llamo me Dina', 'Me llamo Dina.'), 'wrong');
+  assert.equal(es('Llamo me Jo', 'Me llamo Jo.'), 'wrong');
   assert.equal(el('καταλαβαίνω δεν', 'Δεν καταλαβαίνω.'), 'wrong');
   assert.equal(el('Τώρα κοιμάται', 'Κοιμάται τώρα.'), 'order');
   assert.equal(el("Μ' αρέσει πολύ", 'Μου αρέσει πολύ.'), 'exact');
@@ -234,7 +236,7 @@ test('every grammar lesson is reachable, and leaving early never loses a convers
   for (const [C, id] of [[course, 'el'], [spanish, 'es-AR']]) {
     const p = blank(); if (C.placement) skipReading(C, p, Date.UTC(2027, 0, 1));
     const talks = new Set(), lessons = new Set(), missions = new Set();
-    for (let d = 0; d < 60; d++) {
+    for (let d = 0; d < 330; d++) {
       const now = Date.UTC(2027, 0, 1, 8) + d * 864e5;
       const full = buildSession(C, p, { minutes: 15, mode: 'audio', now, seed: d + 1 });
       for (const x of d % 3 ? full.slice(0, Math.ceil(full.length * 0.8)) : full) {   // two days out of three, leaves early
@@ -248,7 +250,7 @@ test('every grammar lesson is reachable, and leaving early never loses a convers
     assert.equal(talks.size, C.dialogues.length, id + ' dialogues');
     assert.deepEqual(C.grammar.map(g => g.id).filter(g => !lessons.has(g) && g !== C.soundsLesson), [], id + ' lessons');
     for (const i of C.items.filter(i => i.kind !== 'read')) assert.ok(p.cards[i.id + ':prod'], i.id + ' never produced');
-    assert.ok(missions.size >= 4, id + ' missions');
+    assert.ok(missions.size >= 16, id + ' missions');
   }
 });
 
@@ -268,4 +270,70 @@ test("what's new: shown for unseen versions only, right course, never from the f
   assert.deepEqual(unseen('0.9.0', 'es-AR', list).map(e => e.v), ['0.10.0']);
   assert.deepEqual(unseen('0.9.0', 'el', list), []);
   for (const e of NEWS) assert.ok(e.items.length <= 4, 'keep it short');
+});
+
+test('every unit is complete: phrases, drills, two conversations, questions to ask, words only for pictures', () => {
+  for (const C of [course, spanish]) {
+    assert.equal(C.units.length, 17);
+    for (const u of C.units.slice(1)) {
+      const n = k => C[k].filter(x => x.unit === u.id).length;
+      assert.ok(n('items') >= 12 && n('drills') >= 3 && n('dialogues') === 2, u.id);
+      assert.ok(u.emoji && u.talk.length === 3 && u.mission && u.objectives.length >= 2 && u.objectives.length <= 3, u.id);
+      for (const g of u.grammar) assert.ok(C.items.some(i => i.unit === u.id && i.tags.includes(g)), g + ' is never introduced');
+    }
+    const all = [...C.items, ...C.mix], en = all.map(i => i.en), t = all.map(i => i.t);
+    assert.equal(new Set(t).size, t.length, 'duplicate phrase'); assert.equal(new Set(en).size, en.length, 'ambiguous English');
+    for (const id of [...C.drills, ...C.verbs].map(d => d.id).entries()) assert.equal([...C.drills, ...C.verbs].findIndex(d => d.id === id[1]), id[0], 'dup ' + id[1]);
+  }
+});
+
+test('conversation questions: the right answer is not always first', () => {
+  for (const [C, id] of [[course, 'el'], [spanish, 'es-AR']]) {
+    const src = raw(id).dialogues, pos = [0, 0, 0, 0];
+    C.dialogues.forEach((d, n) => d.questions.forEach((q, k) => { pos[q.answer]++; assert.ok(q.options[q.answer].length && src[n].questions[k].options.length === q.options.length); }));
+    assert.ok(Math.max(...pos) < pos.reduce((a, b) => a + b) * 0.55, pos.join());
+  }
+});
+
+test('the baby gets older: age in words from the birth month', async () => {
+  const { age } = await import('../js/personalise.js');
+  const at = (y, m) => new Date(y, m - 1, 15);
+  assert.deepEqual(age('2026-06', at(2026, 12)), { en: 'six months', es: 'seis meses', el: 'έξι μηνών' });
+  assert.deepEqual(age('2026-06', at(2027, 6)), { en: 'one year', es: 'un año', el: 'ενός έτους' });
+  assert.equal(age('2026-06', at(2027, 9)).el, 'δεκαπέντε μηνών');
+  assert.deepEqual(age('2026-06', at(2029, 7)), { en: 'three years', es: 'tres años', el: 'τριών χρονών' });
+  assert.equal(age('', at(2027, 1)).en, 'six months'); assert.equal(age('2030-01', at(2027, 1)).en, 'six months');
+});
+
+test('study this next: a chosen unit goes first, then the course resumes', () => {
+  const p = blank(); skipReading(course, p); p.settings.focus = 'u6';
+  assert.equal(currentUnit(course, p).id, 'u6');
+  const s = buildSession(course, p, { minutes: 15, mode: 'audio', seed: 3 });
+  assert.ok(s.filter(x => x.kind === 'intro').every(x => course.byId[x.item].unit === 'u6'));
+  assert.ok(s.some(x => x.kind === 'lesson' && x.lesson === 'g-accusative'), 'an earlier lesson it relies on is taught too');
+  for (const i of course.items.filter(i => i.unit === 'u6')) p.seen[i.id] = 1;
+  assert.equal(currentUnit(course, p).id, 'u1');
+});
+
+test('words you can use, conversations to act out, native corrections', async () => {
+  const { usableWords, actable, canDo } = await import('../js/course.js');
+  const p = blank(); skipReading(spanish, p);
+  assert.equal(usableWords(spanish, p), 0); assert.equal(actable(spanish, p).length, 0); assert.equal(canDo(spanish, p).length, 0);
+  p.cards['sa02:prod'] = { s: 5, d: 5, last: 1, due: 2 }; assert.equal(usableWords(spanish, p), 3);   // Bien, ¿y vos?
+  for (const i of spanish.items.filter(i => i.unit === 's1')) p.seen[i.id] = 1;
+  assert.deepEqual(actable(spanish, p).map(d => d.unit), ['s1', 's1']);
+  p.flags = { sb02: { fix: 'Está re rico.' }, 'sdl1:0': { fix: '¡Hola!' } };
+  const c = indexCourse(personalise(raw('es-AR'), p));
+  assert.equal(c.byId.sb02.t, 'Está re rico.'); assert.equal(c.dialogues.find(d => d.id === 'sdl1').lines[0].t, '¡Hola!');
+});
+
+test('saying a phrase counts as recognising it, but it is still heard monthly', () => {
+  const now = Date.now(), day = 864e5, p = blank();
+  p.cards['a05:rec'] = { s: 2, d: 5, last: now - 5 * day, due: now - 1, reps: 1, lapses: 0 };
+  p.cards['a05:prod'] = { s: 8, d: 5, last: now - 8 * day, due: now - 1, reps: 3, lapses: 0 };
+  recordAnswer(p, { id: 'a05:prod', item: 'a05' }, 3, now);
+  assert.ok(p.cards['a05:rec'].due > now + 5 * day && p.cards['a05:rec'].due <= now + 25 * day);
+  p.cards['a05:rec'].due = now - 1; p.cards['a05:rec'].last = now - 40 * day;
+  recordAnswer(p, { id: 'a05:prod', item: 'a05' }, 3, now);
+  assert.equal(p.cards['a05:rec'].due, now - 1);
 });

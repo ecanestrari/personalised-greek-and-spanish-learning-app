@@ -48,7 +48,8 @@
    "grammar": [
     "s-sounds"
    ],
-   "mission": "Ask your partner to say calle, pollo and yo, then say them back. Ask for a score out of ten."
+   "mission": "Ask your partner to say calle, pollo and yo, then say them back. Ask for a score out of ten.",
+   "emoji": "🔊"
   },
   {
    "id": "s1",
@@ -64,7 +65,22 @@
     "s-ser-estar",
     "s-usted"
    ],
-   "mission": "On the next video call with the Argentinian family, open with “¡Hola! ¿Cómo andás?” and introduce yourself."
+   "mission": "On the next video call with the Argentinian family, open with “¡Hola! ¿Cómo andás?” and introduce yourself.",
+   "emoji": "👋",
+   "talk": [
+    {
+     "t": "¿Cómo estás hoy?",
+     "en": "How are you today?"
+    },
+    {
+     "t": "¿Hablás castellano? ¿Dónde aprendiste?",
+     "en": "Do you speak Spanish? Where did you learn?"
+    },
+    {
+     "t": "¿Cómo te llamás?",
+     "en": "What's your name?"
+    }
+   ]
   },
   {
    "id": "s2",
@@ -79,7 +95,22 @@
     "s-gustar",
     "s-gender"
    ],
-   "mission": "At the next family meal, say “¡Qué rico!”, ask for something with “¿Me pasás…?”, and turn down seconds with “No, gracias, estoy llena”."
+   "mission": "At the next family meal, say “¡Qué rico!”, ask for something with “¿Me pasás…?”, and turn down seconds with “No, gracias, estoy llena”.",
+   "emoji": "🥩",
+   "talk": [
+    {
+     "t": "¿Te gusta la comida?",
+     "en": "Do you like the food?"
+    },
+    {
+     "t": "¿Qué querés tomar? ¿Agua o vino?",
+     "en": "What do you want to drink? Water or wine?"
+    },
+    {
+     "t": "¿Qué comida argentina te gusta?",
+     "en": "What Argentinian food do you like?"
+    }
+   ]
   },
   {
    "id": "s3",
@@ -95,7 +126,22 @@
     "s-estar-ando",
     "s-pronouns"
    ],
-   "mission": "Tell someone in the family, in Spanish, how the baby slept last night and what they're doing now."
+   "mission": "Tell someone in the family, in Spanish, how the baby slept last night and what they're doing now.",
+   "emoji": "👶",
+   "talk": [
+    {
+     "t": "¿Cómo se llama el bebé?",
+     "en": "What's the baby called?"
+    },
+    {
+     "t": "¿Duerme bien el bebé?",
+     "en": "Does the baby sleep well?"
+    },
+    {
+     "t": "¿A quién se parece?",
+     "en": "Who does he look like?"
+    }
+   ]
   },
   {
    "id": "s4",
@@ -111,7 +157,383 @@
     "s-preterite-irr",
     "s-personal-a"
    ],
-   "mission": "Ask someone in the family “¿Qué hicieron el fin de semana?”, tell them two things you did, and when you leave say “¡La pasamos re bien!”."
+   "mission": "Ask someone in the family “¿Qué hicieron el fin de semana?”, tell them two things you did, and when you leave say “¡La pasamos re bien!”.",
+   "emoji": "🗣️",
+   "talk": [
+    {
+     "t": "¿Qué hiciste el fin de semana?",
+     "en": "What did you do at the weekend?"
+    },
+    {
+     "t": "¿Qué comiste ayer?",
+     "en": "What did you eat yesterday?"
+    },
+    {
+     "t": "¿Adónde fueron? ¿Estuvo lindo?",
+     "en": "Where did you go? Was it nice?"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "emoji": "❓",
+   "title": "Asking questions",
+   "subtitle": "Who, where, when, why",
+   "objectives": [
+    "Ask someone where they live and what they do",
+    "Ask who someone is and what something is",
+    "Ask what someone wants to drink"
+   ],
+   "grammar": [
+    "s-questions",
+    "s-saber-conocer"
+   ],
+   "mission": "On the next call, ask a relative two things you don't know: “¿De qué trabajás?”, or “¿Dónde vivís?”. Listen for one word you recognise in the answer.",
+   "talk": [
+    {
+     "t": "¿Dónde vivís ahora?",
+     "en": "Where do you live now?"
+    },
+    {
+     "t": "¿De qué trabajás?",
+     "en": "What do you do for a living?"
+    },
+    {
+     "t": "¿Qué te gusta de Argentina?",
+     "en": "What do you like about Argentina?"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "emoji": "👪",
+   "title": "The family",
+   "subtitle": "Who's who, ages, whose is it",
+   "objectives": [
+    "Say who's who in your family",
+    "Ask and say how old someone is",
+    "Say whose something is"
+   ],
+   "grammar": [
+    "s-possessive",
+    "s-de",
+    "s-age"
+   ],
+   "mission": "Look at a family photo together on a call. Ask “¿Quién es?” about one person, and say one thing about your own family.",
+   "talk": [
+    {
+     "t": "¿Tenés una familia grande?",
+     "en": "Do you have a big family?"
+    },
+    {
+     "t": "¿Cuántos años tiene el bebé?",
+     "en": "How old is the baby?"
+    },
+    {
+     "t": "¿A quién se parece el bebé?",
+     "en": "Who does the baby look like?"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "emoji": "🕘",
+   "title": "My day",
+   "subtitle": "Numbers, the time, days of the week",
+   "objectives": [
+    "Ask and tell the time",
+    "Say which day something is on",
+    "Describe your morning with a baby"
+   ],
+   "grammar": [
+    "s-time",
+    "s-reflexive"
+   ],
+   "mission": "Before the next call, ask “¿A qué hora hablamos?” and repeat the time back.",
+   "talk": [
+    {
+     "t": "¿A qué hora te levantás?",
+     "en": "What time do you get up?"
+    },
+    {
+     "t": "¿Qué hacés los domingos?",
+     "en": "What do you do on Sundays?"
+    },
+    {
+     "t": "¿Cómo es la mañana en tu casa?",
+     "en": "What are mornings like at your place?"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "emoji": "🗓️",
+   "title": "Making plans",
+   "subtitle": "The future: what we're going to do",
+   "objectives": [
+    "Say what you're going to do",
+    "Invite someone and agree a time",
+    "Say no without offending"
+   ],
+   "grammar": [
+    "s-future",
+    "s-ir-venir"
+   ],
+   "mission": "Make one small plan in Spanish with a relative: “Vamos a ir el domingo”, and agree a time.",
+   "talk": [
+    {
+     "t": "¿Qué vas a hacer el sábado?",
+     "en": "What are you going to do on Saturday?"
+    },
+    {
+     "t": "¿Adónde van en las vacaciones?",
+     "en": "Where are you going on holiday?"
+    },
+    {
+     "t": "¿Cuándo vienen a visitarnos?",
+     "en": "When are you coming to visit us?"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "emoji": "🧹",
+   "title": "Around the house",
+   "subtitle": "Helping, finding, fetching",
+   "objectives": [
+    "Offer to help and understand what you're asked to do",
+    "Ask where something is and follow the answer",
+    "Say where things are"
+   ],
+   "grammar": [
+    "s-hay",
+    "s-imperative"
+   ],
+   "mission": "At the next family meal, offer “¿Te ayudo?” before anyone asks, and follow one instruction in Spanish.",
+   "talk": [
+    {
+     "t": "¿Qué hay en tu heladera?",
+     "en": "What's in your fridge?"
+    },
+    {
+     "t": "¿Dónde está tu celular?",
+     "en": "Where's your phone?"
+    },
+    {
+     "t": "¿Quién lava los platos en tu casa?",
+     "en": "Who washes the dishes at your place?"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "emoji": "🍼",
+   "title": "Looking after the baby",
+   "subtitle": "Can, must, and what he's learning",
+   "objectives": [
+    "Say what the baby can and can't do yet",
+    "Tell someone what he needs",
+    "Ask a relative to help with him"
+   ],
+   "grammar": [
+    "s-can",
+    "s-ya"
+   ],
+   "mission": "Tell a relative one new thing the baby does, and ask them in Spanish to hold, feed or play with him.",
+   "talk": [
+    {
+     "t": "¿Qué le gusta al bebé?",
+     "en": "What does the baby like?"
+    },
+    {
+     "t": "¿Qué come el bebé?",
+     "en": "What does the baby eat?"
+    },
+    {
+     "t": "¿Qué aprendió a hacer?",
+     "en": "What has he learned to do?"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "emoji": "🤒",
+   "title": "Not feeling well",
+   "subtitle": "The body, symptoms, the doctor",
+   "objectives": [
+    "Say what hurts and how you feel",
+    "Say what's wrong with the baby",
+    "Understand simple advice"
+   ],
+   "grammar": [
+    "s-doler",
+    "s-hace"
+   ],
+   "mission": "At bath time, name five parts of the baby's body aloud in Spanish: nariz, mano, pie, oreja, panza.",
+   "talk": [
+    {
+     "t": "¿Cómo te sentís hoy?",
+     "en": "How do you feel today?"
+    },
+    {
+     "t": "¿Qué hacés cuando el bebé tiene fiebre?",
+     "en": "What do you do when the baby has a temperature?"
+    },
+    {
+     "t": "¿Qué te duele al final del día?",
+     "en": "What hurts at the end of the day?"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "emoji": "🥟",
+   "title": "Cooking together",
+   "subtitle": "Ingredients, amounts, steps",
+   "objectives": [
+    "Ask how much of something goes in",
+    "Follow simple cooking steps",
+    "Say what's missing"
+   ],
+   "grammar": [
+    "s-imp-pronoun",
+    "s-por-para"
+   ],
+   "mission": "Make empanadas or a tortilla with your partner, in Spanish only for ten minutes.",
+   "talk": [
+    {
+     "t": "¿Qué cocinás en tu casa?",
+     "en": "What do you cook at home?"
+    },
+    {
+     "t": "¿Qué comida te gusta más?",
+     "en": "What food do you like most?"
+    },
+    {
+     "t": "¿Cómo hacés tu comida favorita?",
+     "en": "How do you make your favourite dish?"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "emoji": "🛍️",
+   "title": "Out and about",
+   "subtitle": "Cafés, shops, directions",
+   "objectives": [
+    "Order politely in a café or bakery",
+    "Ask how much something is and pay",
+    "Ask the way and follow simple directions"
+   ],
+   "grammar": [
+    "s-polite",
+    "s-directions"
+   ],
+   "mission": "Role-play a café with your partner: order, ask the price and pay, all in Spanish. No English until the bill.",
+   "talk": [
+    {
+     "t": "¿Qué café tomás?",
+     "en": "What kind of coffee do you drink?"
+    },
+    {
+     "t": "¿Cómo llego a tu casa?",
+     "en": "How do I get to your house?"
+    },
+    {
+     "t": "¿Qué te gusta comprar?",
+     "en": "What do you like buying?"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "emoji": "📻",
+   "title": "When grandma was young",
+   "subtitle": "The past that went on: used to",
+   "objectives": [
+    "Ask someone about their childhood",
+    "Say what you used to do",
+    "Follow the thread of a family story"
+   ],
+   "grammar": [
+    "s-imperfect",
+    "s-imp-pret"
+   ],
+   "mission": "Ask an older relative “¿Dónde vivías cuando eras chica?” and catch three things from the answer. Tell your partner what you understood.",
+   "talk": [
+    {
+     "t": "¿A qué jugabas cuando eras chica o chico?",
+     "en": "What did you play when you were little?"
+    },
+    {
+     "t": "¿Cómo se conocieron ustedes?",
+     "en": "How did you two meet?"
+    },
+    {
+     "t": "¿Cómo era tu escuela?",
+     "en": "What was your school like?"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "emoji": "💬",
+   "title": "What do you think?",
+   "subtitle": "Opinions, comparing, agreeing",
+   "objectives": [
+    "Say what you think",
+    "Compare two things",
+    "Agree or disagree without offending"
+   ],
+   "grammar": [
+    "s-que",
+    "s-compare"
+   ],
+   "mission": "At the next family meal or call, give one opinion that starts with “Me parece que…”, then ask someone “¿Vos qué decís?”.",
+   "talk": [
+    {
+     "t": "¿Qué es mejor, el mate o el té?",
+     "en": "Which is better, mate or tea?"
+    },
+    {
+     "t": "¿Es difícil el castellano?",
+     "en": "Is Spanish difficult?"
+    },
+    {
+     "t": "¿Qué preferís, el mar o la montaña?",
+     "en": "Which do you prefer, the sea or the mountains?"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "emoji": "🎉",
+   "title": "Celebrations and goodbyes",
+   "subtitle": "Wishes, birthdays, presents",
+   "objectives": [
+    "Give the right wish at the right moment",
+    "Thank someone properly for a present or a stay",
+    "Say a warm goodbye"
+   ],
+   "grammar": [
+    "s-wish",
+    "s-if-when"
+   ],
+   "mission": "At the next birthday or holiday, send a voice message in Spanish: “¡Feliz cumple! ¡Que la pases lindo!”.",
+   "talk": [
+    {
+     "t": "¿Cuándo es tu cumpleaños?",
+     "en": "When is your birthday?"
+    },
+    {
+     "t": "¿Qué hacen en Navidad?",
+     "en": "What do you do at Christmas?"
+    },
+    {
+     "t": "¿Qué regalo querés este año?",
+     "en": "What present would you like this year?"
+    }
+   ]
   }
  ],
  "grammar": [
@@ -654,6 +1076,1082 @@
    "english": [
     "English has nothing like it, so it's easy to forget: ‘We saw grandma’ needs a: Vimos a la abuela."
    ]
+  },
+  {
+   "id": "s-questions",
+   "unit": "s5",
+   "title": "Question words",
+   "summary": "The question word goes first, then the verb. There is no ‘do’ or ‘does’.",
+   "body": [
+    {
+     "table": [
+      [
+       "qué",
+       "what"
+      ],
+      [
+       "quién / quiénes",
+       "who"
+      ],
+      [
+       "dónde",
+       "where"
+      ],
+      [
+       "cuándo",
+       "when"
+      ],
+      [
+       "cómo",
+       "how"
+      ],
+      [
+       "por qué",
+       "why"
+      ],
+      [
+       "cuánto / cuántos",
+       "how much / how many"
+      ],
+      [
+       "cuál",
+       "which one"
+      ]
+     ]
+    },
+    {
+     "p": "All of them carry an accent in a question: ¿Dónde vivís? Without it they join sentences: la casa donde vivo."
+    },
+    {
+     "p": "¿Quién es ese? asks about a man, ¿quién es esa? about a woman."
+    },
+    {
+     "p": "Small words like a, de and con move to the front: ¿De dónde sos? ¿A quién esperás? ¿Con quién vivís?"
+    }
+   ],
+   "english": [
+    "English leaves them at the end: ‘Where are you from?’ is literally ‘From where are you?’"
+   ]
+  },
+  {
+   "id": "s-saber-conocer",
+   "unit": "s5",
+   "title": "Two verbs for ‘know’",
+   "summary": "Saber is for facts and skills. Conocer is for people and places.",
+   "body": [
+    {
+     "table": [
+      [
+       "No sé.",
+       "I don't know."
+      ],
+      [
+       "Sé dónde vive.",
+       "I know where he lives."
+      ],
+      [
+       "Conozco a Martín.",
+       "I know Martín."
+      ],
+      [
+       "¿Conocés Mendoza?",
+       "Have you been to Mendoza?"
+      ]
+     ]
+    },
+    {
+     "p": "With a person, conocer takes a: conozco a tu hermana."
+    }
+   ],
+   "english": [
+    "If you could say ‘know about’ or ‘know how to’, it's saber. If you could say ‘have met’ or ‘have been to’, it's conocer."
+   ]
+  },
+  {
+   "id": "s-possessive",
+   "unit": "s6",
+   "title": "My, your, his, our",
+   "summary": "Mi, tu and su add -s for several things. Nuestro also changes for feminine.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "one",
+       "several"
+      ],
+      [
+       "my",
+       "mi primo",
+       "mis primos"
+      ],
+      [
+       "your (vos)",
+       "tu primo",
+       "tus primos"
+      ],
+      [
+       "his, her, their",
+       "su primo",
+       "sus primos"
+      ],
+      [
+       "our",
+       "nuestro hijo, nuestra casa",
+       "nuestros hijos, nuestras casas"
+      ]
+     ]
+    },
+    {
+     "p": "Su covers his, her, their and your (usted, ustedes). To be clear, use de: la casa de Martín."
+    },
+    {
+     "p": "Family words pair up: abuelo, abuela; tío, tía; primo, prima. A mixed group takes the masculine plural: los abuelos = the grandparents."
+    },
+    {
+     "p": "With vos, ‘your’ is tu, the same as with tú, without an accent."
+    }
+   ],
+   "english": [
+    "It agrees with the thing, not the owner: sus primos can be one person's cousins."
+   ]
+  },
+  {
+   "id": "s-de",
+   "unit": "s6",
+   "title": "Whose is it? De",
+   "summary": "There is no 's. The owner follows, with de: la casa de la abuela.",
+   "body": [
+    {
+     "table": [
+      [
+       "la casa de la abuela",
+       "grandma's house"
+      ],
+      [
+       "el auto del tío",
+       "uncle's car (de + el = del)"
+      ],
+      [
+       "¿De quién es?",
+       "Whose is it?"
+      ],
+      [
+       "Es de Martín.",
+       "It's Martín's."
+      ]
+     ]
+    }
+   ],
+   "english": [
+    "Turn it round: ‘the house of the grandma’."
+   ]
+  },
+  {
+   "id": "s-age",
+   "unit": "s6",
+   "title": "How old? Tener años",
+   "summary": "Age is something you have: tengo treinta años.",
+   "body": [
+    {
+     "table": [
+      [
+       "¿Cuántos años tenés?",
+       "How old are you?"
+      ],
+      [
+       "Tengo treinta años.",
+       "I'm thirty."
+      ],
+      [
+       "Tiene dos años.",
+       "He's two."
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "uno 1",
+       "dos 2",
+       "tres 3",
+       "cuatro 4",
+       "cinco 5"
+      ],
+      [
+       "seis 6",
+       "siete 7",
+       "ocho 8",
+       "nueve 9",
+       "diez 10"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "veinte 20",
+       "treinta 30",
+       "cuarenta 40",
+       "cincuenta 50"
+      ],
+      [
+       "sesenta 60",
+       "setenta 70",
+       "ochenta 80",
+       "noventa 90"
+      ]
+     ]
+    },
+    {
+     "p": "In between, add y: treinta y cinco = 35."
+    }
+   ],
+   "english": [
+    "Keep the word años: ‘tengo treinta’ only works when the question has just mentioned age."
+   ]
+  },
+  {
+   "id": "s-time",
+   "unit": "s7",
+   "title": "The time and the days",
+   "summary": "Son las ocho = it's eight. A las ocho = at eight. Only one o'clock is singular: es la una.",
+   "body": [
+    {
+     "table": [
+      [
+       "¿Qué hora es?",
+       "What time is it?"
+      ],
+      [
+       "Es la una.",
+       "It's one o'clock."
+      ],
+      [
+       "Son las tres y media.",
+       "It's half past three."
+      ],
+      [
+       "Son las cinco y cuarto.",
+       "It's quarter past five."
+      ],
+      [
+       "Son las cinco menos cuarto.",
+       "It's quarter to five."
+      ],
+      [
+       "a las once",
+       "at eleven"
+      ],
+      [
+       "a las doce",
+       "at twelve"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "lunes",
+       "Monday"
+      ],
+      [
+       "martes",
+       "Tuesday"
+      ],
+      [
+       "miércoles",
+       "Wednesday"
+      ],
+      [
+       "jueves",
+       "Thursday"
+      ],
+      [
+       "viernes",
+       "Friday"
+      ],
+      [
+       "sábado",
+       "Saturday"
+      ],
+      [
+       "domingo",
+       "Sunday"
+      ]
+     ]
+    },
+    {
+     "p": "‘On’ a day is the article: el martes = on Tuesday, los martes = every Tuesday."
+    },
+    {
+     "p": "In Argentina: a la mañana, a la tarde, a la noche. Elsewhere you'll hear por la mañana."
+    }
+   ],
+   "english": [
+    "Don't translate ‘on’: el lunes, never ‘en lunes’. And dinner at ten at night is normal."
+   ]
+  },
+  {
+   "id": "s-reflexive",
+   "unit": "s7",
+   "title": "Me levanto: daily-routine verbs",
+   "summary": "Many daily actions carry me, te, se: me levanto (I get up), se despierta (he wakes up).",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "despertarse",
+       "acostarse"
+      ],
+      [
+       "yo",
+       "me despierto",
+       "me acuesto"
+      ],
+      [
+       "vos",
+       "te despertás",
+       "te acostás"
+      ],
+      [
+       "él / ella",
+       "se despierta",
+       "se acuesta"
+      ],
+      [
+       "nosotros",
+       "nos despertamos",
+       "nos acostamos"
+      ],
+      [
+       "ustedes / ellos",
+       "se despiertan",
+       "se acuestan"
+      ]
+     ]
+    },
+    {
+     "p": "Dormirse is ‘to fall asleep’, dormir ‘to sleep’: se durmió = he fell asleep."
+    }
+   ],
+   "english": [
+    "As if saying ‘I wake myself up’. Without the pronoun, you're doing it to someone else: despierto al bebé."
+   ]
+  },
+  {
+   "id": "s-future",
+   "unit": "s8",
+   "title": "The future: voy a…",
+   "summary": "Ir plus a plus the infinitive: voy a comer = I'm going to eat. It covers almost every future in speech.",
+   "body": [
+    {
+     "table": [
+      [
+       "yo",
+       "voy a comer"
+      ],
+      [
+       "vos",
+       "vas a comer"
+      ],
+      [
+       "él / ella",
+       "va a comer"
+      ],
+      [
+       "nosotros",
+       "vamos a comer"
+      ],
+      [
+       "ustedes / ellos",
+       "van a comer"
+      ]
+     ]
+    },
+    {
+     "p": "The simple present also works for plans with a date: mañana trabajo, el domingo vamos."
+    },
+    {
+     "p": "Vamos a… can also mean ‘let's’: ¡Vamos a comer!"
+    }
+   ],
+   "english": [
+    "The same as ‘going to’, but don't lose the a: voy a trabajar."
+   ]
+  },
+  {
+   "id": "s-ir-venir",
+   "unit": "s8",
+   "title": "Ir and venir, llevar and traer",
+   "summary": "Venir and traer move towards where the speaker is. Ir and llevar move anywhere else.",
+   "body": [
+    {
+     "table": [
+      [
+       "¿Venís a casa?",
+       "Are you coming to my place?"
+      ],
+      [
+       "Voy a tu casa.",
+       "I'm coming to your place."
+      ],
+      [
+       "Traé pan.",
+       "Bring bread (here)."
+      ],
+      [
+       "Llevo pan.",
+       "I'll bring bread (there)."
+      ]
+     ]
+    },
+    {
+     "p": "‘Where to’ is ¿adónde?: ¿Adónde vas?"
+    }
+   ],
+   "english": [
+    "On the phone English says ‘I'm coming!’ Spanish says ¡Ya voy!, because you're going to them."
+   ]
+  },
+  {
+   "id": "s-hay",
+   "unit": "s9",
+   "title": "Hay or está",
+   "summary": "Hay = there is, there are. Está = where a particular thing is.",
+   "body": [
+    {
+     "table": [
+      [
+       "Hay pan.",
+       "There's bread."
+      ],
+      [
+       "¿Hay leche?",
+       "Is there any milk?"
+      ],
+      [
+       "El pan está en la mesa.",
+       "The bread is on the table."
+      ],
+      [
+       "¿Dónde están las llaves?",
+       "Where are the keys?"
+      ]
+     ]
+    },
+    {
+     "p": "Hay never changes: hay un vaso, hay seis vasos."
+    },
+    {
+     "p": "Places: en la mesa (on the table), arriba de (on top of), abajo de (under), al lado de (next to), adentro de (inside), atrás de (behind)."
+    }
+   ],
+   "english": [
+    "If English says ‘there is’ or ‘any’, use hay. If it says ‘the’ or ‘my’, use está."
+   ]
+  },
+  {
+   "id": "s-imperative",
+   "unit": "s9",
+   "title": "Do this! Poné, traé, abrí",
+   "summary": "To make a vos command, take the infinitive, drop the -r and stress the last vowel: poner → poné.",
+   "body": [
+    {
+     "table": [
+      [
+       "poner",
+       "poné",
+       "put"
+      ],
+      [
+       "traer",
+       "traé",
+       "bring"
+      ],
+      [
+       "abrir",
+       "abrí",
+       "open"
+      ],
+      [
+       "cerrar",
+       "cerrá",
+       "close"
+      ],
+      [
+       "sentarse",
+       "sentate",
+       "sit down"
+      ],
+      [
+       "venir",
+       "vení",
+       "come"
+      ],
+      [
+       "hacer",
+       "hacé",
+       "do, make"
+      ]
+     ]
+    },
+    {
+     "p": "To several people, use ustedes: pongan, traigan, abran, vengan."
+    },
+    {
+     "p": "The one exception is ir, which borrows andá: Andá a la cocina."
+    },
+    {
+     "p": "‘Don't’ uses another form: no pongas, no abras, no te preocupes."
+    }
+   ],
+   "english": [
+    "A bare command isn't rude in a family. Add un poquito or porfa to soften it."
+   ]
+  },
+  {
+   "id": "s-can",
+   "unit": "s10",
+   "title": "Can and must: poder, saber, tener que",
+   "summary": "Poder = be able or allowed. Saber = know how. Tener que = have to. All three take an infinitive.",
+   "body": [
+    {
+     "table": [
+      [
+       "Puedo ir.",
+       "I can go."
+      ],
+      [
+       "¿Me podés ayudar?",
+       "Can you help me?"
+      ],
+      [
+       "Sabe nadar.",
+       "He can swim (knows how)."
+      ],
+      [
+       "Tiene que comer.",
+       "He has to eat."
+      ],
+      [
+       "Hay que cambiarlo.",
+       "He needs changing."
+      ]
+     ]
+    },
+    {
+     "p": "Hay que… means it has to be done, without saying who. Perfect for hints."
+    }
+   ],
+   "english": [
+    "English ‘can’ covers both: ‘I can swim’ is sé nadar, ‘I can come’ is puedo ir."
+   ]
+  },
+  {
+   "id": "s-ya",
+   "unit": "s10",
+   "title": "Already, still, not yet",
+   "summary": "Ya = already, todavía = still, todavía no = not yet.",
+   "body": [
+    {
+     "table": [
+      [
+       "¡Ya camina!",
+       "He's walking already!"
+      ],
+      [
+       "Todavía duerme.",
+       "He's still asleep."
+      ],
+      [
+       "Todavía no camina.",
+       "He isn't walking yet."
+      ]
+     ]
+    },
+    {
+     "p": "You'll also hear aún. In everyday speech, todavía is more common."
+    },
+    {
+     "p": "Ya no = not any more: ya no llora."
+    }
+   ],
+   "english": [
+    "One word, todavía, covers ‘still’ and (with no) ‘yet’."
+   ]
+  },
+  {
+   "id": "s-doler",
+   "unit": "s11",
+   "title": "It hurts me: me duele",
+   "summary": "Doler works like gustar. What hurts is the subject: me duele la cabeza = the head hurts me.",
+   "body": [
+    {
+     "table": [
+      [
+       "Me duele la cabeza.",
+       "My head hurts."
+      ],
+      [
+       "¿Te duele?",
+       "Does it hurt?"
+      ],
+      [
+       "Le duele la oreja.",
+       "His ear hurts."
+      ],
+      [
+       "Me duelen los pies.",
+       "My feet hurt."
+      ]
+     ]
+    },
+    {
+     "p": "One thing: duele. Several: duelen."
+    },
+    {
+     "p": "Say la cabeza, not mi cabeza: me already says whose it is."
+    }
+   ],
+   "english": [
+    "Think ‘it's hurting me’, as with me gusta."
+   ]
+  },
+  {
+   "id": "s-hace",
+   "unit": "s11",
+   "title": "How long: hace…",
+   "summary": "Hace plus a time says how long something has been going on, or how long ago it happened.",
+   "body": [
+    {
+     "table": [
+      [
+       "Hace dos días que tose.",
+       "He's been coughing for two days."
+      ],
+      [
+       "Hace una semana que no duerme.",
+       "He hasn't slept for a week."
+      ],
+      [
+       "Llegamos hace dos días.",
+       "We arrived two days ago."
+      ]
+     ]
+    },
+    {
+     "p": "‘Every’ so often is cada: cada ocho horas = every eight hours."
+    },
+    {
+     "p": "Going on now: hace + time + que + present. Finished: past + hace + time."
+    }
+   ],
+   "english": [
+    "English says ‘has been coughing’. Spanish uses the simple present: tose."
+   ]
+  },
+  {
+   "id": "s-imp-pronoun",
+   "unit": "s12",
+   "title": "Put it in: ponelo",
+   "summary": "After a command, lo, la and me stick to the end: ponelo, cortala, dame. With ‘don't’ they go in front: no lo pongas.",
+   "body": [
+    {
+     "table": [
+      [
+       "poné la sal",
+       "ponela",
+       "put it in"
+      ],
+      [
+       "cortá el pan",
+       "cortalo",
+       "cut it"
+      ],
+      [
+       "dame la receta",
+       "dámela",
+       "give it to me"
+      ],
+      [
+       "no pongas la sal",
+       "no la pongas",
+       "don't put it in"
+      ]
+     ]
+    },
+    {
+     "p": "With an infinitive either place works: lo voy a poner, voy a ponerlo."
+    },
+    {
+     "p": "Two pronouns: me goes before lo. Dámelo = give it to me."
+    }
+   ],
+   "english": [
+    "English always puts it after: ‘cut it’, ‘don't cut it’. In Spanish, ‘don't’ flips the order."
+   ]
+  },
+  {
+   "id": "s-por-para",
+   "unit": "s12",
+   "title": "Por or para",
+   "summary": "Para looks forward: purpose, person, deadline. Por looks back: cause, exchange, duration.",
+   "body": [
+    {
+     "table": [
+      [
+       "para la salsa",
+       "for the sauce"
+      ],
+      [
+       "para vos",
+       "for you"
+      ],
+      [
+       "para el domingo",
+       "by Sunday"
+      ],
+      [
+       "gracias por la receta",
+       "thanks for the recipe"
+      ],
+      [
+       "por el calor",
+       "because of the heat"
+      ],
+      [
+       "por la mañana",
+       "in the morning (elsewhere)"
+      ]
+     ]
+    }
+   ],
+   "english": [
+    "Both are ‘for’. If you can say ‘in order to’ or ‘meant for’, use para. If ‘because of’ or ‘in exchange for’, por."
+   ]
+  },
+  {
+   "id": "s-polite",
+   "unit": "s13",
+   "title": "Ordering politely",
+   "summary": "Quería or quisiera soften ‘I want’. ¿Me das…? and ¿Me traés…? are just as polite in a café.",
+   "body": [
+    {
+     "table": [
+      [
+       "Quería un café.",
+       "I'd like a coffee."
+      ],
+      [
+       "Quisiera pagar.",
+       "I'd like to pay."
+      ],
+      [
+       "¿Me das una docena de facturas?",
+       "Could I have a dozen pastries?"
+      ],
+      [
+       "¿Me traés la cuenta?",
+       "Could you bring me the bill?"
+      ]
+     ]
+    },
+    {
+     "p": "Quiero is fine with family. With strangers, quería sounds kinder."
+    },
+    {
+     "p": "Prices: ¿Cuánto sale? or ¿Cuánto es?"
+    }
+   ],
+   "english": [
+    "¿Me das…? is literally ‘Do you give me…?’ It isn't rude: it's the normal way."
+   ]
+  },
+  {
+   "id": "s-directions",
+   "unit": "s13",
+   "title": "Left, right, straight on",
+   "summary": "A handful of words gets you anywhere, and distances are in blocks: cuadras.",
+   "body": [
+    {
+     "table": [
+      [
+       "a la izquierda",
+       "on the left"
+      ],
+      [
+       "a la derecha",
+       "on the right"
+      ],
+      [
+       "derecho",
+       "straight on"
+      ],
+      [
+       "cerca",
+       "near"
+      ],
+      [
+       "lejos",
+       "far"
+      ],
+      [
+       "en la esquina",
+       "on the corner"
+      ],
+      [
+       "a dos cuadras",
+       "two blocks away"
+      ],
+      [
+       "enfrente",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "p": "Watch out: derecho = straight on, derecha = right."
+    }
+   ],
+   "english": [
+    "doblá = turn (vos), seguí = carry on. With usted: doble, siga."
+   ]
+  },
+  {
+   "id": "s-imperfect",
+   "unit": "s14",
+   "title": "Used to: the imperfect",
+   "summary": "For habits and background in the past: jugaba (I used to play), vivía (I used to live).",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "jugar",
+       "vivir"
+      ],
+      [
+       "yo",
+       "jugaba",
+       "vivía"
+      ],
+      [
+       "vos",
+       "jugabas",
+       "vivías"
+      ],
+      [
+       "él / ella",
+       "jugaba",
+       "vivía"
+      ],
+      [
+       "nosotros",
+       "jugábamos",
+       "vivíamos"
+      ],
+      [
+       "ustedes / ellos",
+       "jugaban",
+       "vivían"
+      ]
+     ]
+    },
+    {
+     "p": "-ar verbs take -aba. All the others take -ía."
+    },
+    {
+     "p": "Only three are irregular: ser → era, ir → iba, ver → veía."
+    }
+   ],
+   "english": [
+    "Where English can say ‘used to’ or ‘was …ing’, use the imperfect."
+   ]
+  },
+  {
+   "id": "s-imp-pret",
+   "unit": "s14",
+   "title": "Vivía or viví? Background or event",
+   "summary": "The imperfect paints the scene. The simple past says what happened in it.",
+   "body": [
+    {
+     "table": [
+      [
+       "Vivía en Mendoza.",
+       "I was living in Mendoza. (scene)"
+      ],
+      [
+       "Viví dos años en Mendoza.",
+       "I lived in Mendoza for two years. (finished)"
+      ],
+      [
+       "Dormía cuando llegaste.",
+       "I was asleep when you arrived. (scene, then event)"
+      ]
+     ]
+    },
+    {
+     "p": "Clue words: siempre, todos los veranos and cuando era chica want the imperfect. Ayer, el sábado and un día want the simple past."
+    }
+   ],
+   "english": [
+    "If the film is paused on a scene, imperfect. If something happens, simple past."
+   ]
+  },
+  {
+   "id": "s-que",
+   "unit": "s15",
+   "title": "I think that: creo que, me parece que",
+   "summary": "Que joins a thought to the rest, and you can't leave it out.",
+   "body": [
+    {
+     "table": [
+      [
+       "Creo que tenés razón.",
+       "I think you're right."
+      ],
+      [
+       "Me parece que tiene hambre.",
+       "I think he's hungry."
+      ],
+      [
+       "Sé que es difícil.",
+       "I know it's hard."
+      ],
+      [
+       "la comida que me gusta",
+       "the food (that) I like"
+      ]
+     ]
+    },
+    {
+     "p": "Tener razón = to be right. It's something you have, like hunger."
+    },
+    {
+     "p": "After no creo que the verb changes: no creo que venga. For now, recognise it."
+    }
+   ],
+   "english": [
+    "English drops ‘that’: ‘I think he's hungry’. Spanish never does."
+   ]
+  },
+  {
+   "id": "s-compare",
+   "unit": "s15",
+   "title": "More, better, the best",
+   "summary": "Más … que for more than. El más … de for the most.",
+   "body": [
+    {
+     "table": [
+      [
+       "grande",
+       "más grande",
+       "el más grande",
+       "big"
+      ],
+      [
+       "lindo",
+       "más lindo",
+       "el más lindo",
+       "nice"
+      ],
+      [
+       "bueno",
+       "mejor",
+       "el mejor",
+       "good"
+      ],
+      [
+       "malo",
+       "peor",
+       "el peor",
+       "bad"
+      ]
+     ]
+    },
+    {
+     "p": "Chipre es más chico que Argentina = Cyprus is smaller than Argentina."
+    },
+    {
+     "p": "As … as: tan rico como el tuyo."
+    },
+    {
+     "p": "After ‘the best’, use de: el mejor asado del mundo."
+    }
+   ],
+   "english": [
+    "Never ‘más bueno’ for ‘better’: it's mejor, just as English doesn't say ‘more good’."
+   ]
+  },
+  {
+   "id": "s-wish",
+   "unit": "s16",
+   "title": "Wishes: ¡Que…!",
+   "summary": "¡Que…! plus a special verb form (the subjunctive) wishes something for someone.",
+   "body": [
+    {
+     "table": [
+      [
+       "¡Que la pases lindo!",
+       "Have a lovely time!"
+      ],
+      [
+       "¡Que te mejores!",
+       "Get well soon!"
+      ],
+      [
+       "¡Que tengan buen viaje!",
+       "Have a good trip! (to several)"
+      ],
+      [
+       "¡Que descanses!",
+       "Sleep well!"
+      ],
+      [
+       "¡Que cumplas muchos más!",
+       "Many happy returns!"
+      ]
+     ]
+    },
+    {
+     "p": "The form swaps the vowel: -ar verbs take -e (pases, descanses), -er and -ir verbs take -a (tengas, cumplas)."
+    }
+   ],
+   "english": [
+    "It's the hidden part of ‘(I hope) that you get well’. English once did it too: ‘may you live long’."
+   ]
+  },
+  {
+   "id": "s-if-when",
+   "unit": "s16",
+   "title": "Si vienen, cuando vengan",
+   "summary": "After si (if), the normal present. After cuando about the future, the subjunctive.",
+   "body": [
+    {
+     "table": [
+      [
+       "Si vienen, hacemos asado.",
+       "If you come, we'll make a barbecue."
+      ],
+      [
+       "Cuando vengan, hacemos asado.",
+       "When you come, we'll make a barbecue."
+      ],
+      [
+       "Cuando quieras.",
+       "Whenever you like."
+      ]
+     ]
+    },
+    {
+     "p": "About habits, cuando takes the normal present: cuando vienen, siempre traen flores."
+    }
+   ],
+   "english": [
+    "With si it may not happen. With cuando it will: it just hasn't yet, and that's what the form shows."
+   ]
   }
  ],
  "items": [
@@ -666,7 +2164,8 @@
    "en": "street",
    "tags": [
     "s-sounds"
-   ]
+   ],
+   "pic": "🛣️"
   },
   {
    "id": "sr02",
@@ -688,7 +2187,8 @@
    "en": "chicken",
    "tags": [
     "s-sounds"
-   ]
+   ],
+   "pic": "🍗"
   },
   {
    "id": "sr04",
@@ -699,7 +2199,8 @@
    "en": "beer",
    "tags": [
     "s-sounds"
-   ]
+   ],
+   "pic": "🍺"
   },
   {
    "id": "sr05",
@@ -721,7 +2222,8 @@
    "en": "juice",
    "tags": [
     "s-sounds"
-   ]
+   ],
+   "pic": "🧃"
   },
   {
    "id": "sr07",
@@ -732,7 +2234,8 @@
    "en": "mate (the tea)",
    "tags": [
     "s-sounds"
-   ]
+   ],
+   "pic": "🧉"
   },
   {
    "id": "sr08",
@@ -743,7 +2246,8 @@
    "en": "barbecue",
    "tags": [
     "s-sounds"
-   ]
+   ],
+   "pic": "🥩"
   },
   {
    "id": "sr09",
@@ -787,7 +2291,8 @@
    "en": "it's raining",
    "tags": [
     "s-sounds"
-   ]
+   ],
+   "pic": "🌧️"
   },
   {
    "id": "sa01",
@@ -1151,9 +2656,9 @@
   {
    "id": "sc03",
    "unit": "s3",
-   "t": "Tiene seis meses.",
-   "en": "He's six months old.",
-   "lit": "he-has six months",
+   "t": "Tiene {age}.",
+   "en": "He's {AGE} old.",
+   "lit": "he-has {AGE}",
    "tags": [
     "s-tener"
    ]
@@ -1441,6 +2946,2475 @@
     "¡Hasta luego!",
     "¡Chau!"
    ]
+  },
+  {
+   "id": "s5-01",
+   "unit": "s5",
+   "t": "¿Dónde vivís?",
+   "en": "Where do you live?",
+   "tags": [
+    "s-questions",
+    "s-voseo"
+   ],
+   "variant": {
+    "t": "¿Dónde vives?",
+    "note": "Tú form, used outside Argentina."
+   }
+  },
+  {
+   "id": "s5-02",
+   "unit": "s5",
+   "t": "¿De dónde sos?",
+   "en": "Where are you from?",
+   "tags": [
+    "s-questions",
+    "s-voseo"
+   ],
+   "lit": "from where are-you"
+  },
+  {
+   "id": "s5-03",
+   "unit": "s5",
+   "t": "Soy de Inglaterra.",
+   "en": "I'm from England.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s5-04",
+   "unit": "s5",
+   "t": "¿Qué es esto?",
+   "en": "What's this?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s5-05",
+   "unit": "s5",
+   "t": "¿Quién es ese?",
+   "en": "Who's that? (a man)",
+   "tags": [
+    "s-questions"
+   ],
+   "note": "For a woman: ¿Quién es esa?"
+  },
+  {
+   "id": "s5-06",
+   "unit": "s5",
+   "t": "la casa",
+   "en": "the house, home",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🏠"
+  },
+  {
+   "id": "s5-07",
+   "unit": "s5",
+   "t": "¿De qué trabajás?",
+   "en": "What do you do for a living?",
+   "tags": [
+    "s-questions",
+    "s-voseo"
+   ],
+   "lit": "of what you-work"
+  },
+  {
+   "id": "s5-08",
+   "unit": "s5",
+   "t": "Trabajo en una oficina.",
+   "en": "I work in an office.",
+   "tags": [
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "s5-09",
+   "unit": "s5",
+   "t": "¿Cuántos hijos tienen?",
+   "en": "How many children do you have? (to a couple)",
+   "tags": [
+    "s-questions",
+    "s-tener"
+   ]
+  },
+  {
+   "id": "s5-10",
+   "unit": "s5",
+   "t": "Tenemos un hijo.",
+   "en": "We have one son.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "s5-11",
+   "unit": "s5",
+   "t": "el auto",
+   "en": "the car",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🚗",
+   "variant": {
+    "t": "el coche / el carro",
+    "note": "Coche in Spain, carro in much of Latin America."
+   }
+  },
+  {
+   "id": "s5-12",
+   "unit": "s5",
+   "t": "¿Cuándo vienen?",
+   "en": "When are you coming? (to two or more people)",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s5-13",
+   "unit": "s5",
+   "t": "¿Por qué te reís?",
+   "en": "Why are you laughing?",
+   "tags": [
+    "s-questions",
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "s5-14",
+   "unit": "s5",
+   "t": "¿A quién esperás?",
+   "en": "Who are you waiting for?",
+   "tags": [
+    "s-questions",
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "s5-15",
+   "unit": "s5",
+   "t": "¿Conocés a Martín?",
+   "en": "Do you know Martín?",
+   "tags": [
+    "s-saber-conocer",
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "s5-16",
+   "unit": "s5",
+   "t": "No sé.",
+   "en": "I don't know.",
+   "tags": [
+    "s-saber-conocer"
+   ]
+  },
+  {
+   "id": "s5-17",
+   "unit": "s5",
+   "t": "el agua",
+   "en": "the water",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "💧",
+   "note": "Feminine, but it takes el because it starts with a stressed a: el agua fría."
+  },
+  {
+   "id": "s5-18",
+   "unit": "s5",
+   "t": "el mar",
+   "en": "the sea",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🌊"
+  },
+  {
+   "id": "s5-19",
+   "unit": "s5",
+   "t": "¿Qué querés tomar?",
+   "en": "What do you want to drink?",
+   "tags": [
+    "s-questions",
+    "s-voseo"
+   ],
+   "note": "Tomar covers drinking and taking. Avoid coger here: in Argentina it's vulgar."
+  },
+  {
+   "id": "s5-20",
+   "unit": "s5",
+   "t": "¿Dónde está el baño?",
+   "en": "Where's the toilet?",
+   "tags": [
+    "s-questions",
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s5-21",
+   "unit": "s5",
+   "t": "¿Cuál te gusta más?",
+   "en": "Which one do you like best?",
+   "tags": [
+    "s-questions",
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "s5-22",
+   "unit": "s5",
+   "t": "el celular",
+   "en": "the mobile phone",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "📱",
+   "variant": {
+    "t": "el móvil",
+    "note": "Used in Spain."
+   }
+  },
+  {
+   "id": "s6-01",
+   "unit": "s6",
+   "t": "Tengo un hermano.",
+   "en": "I have a brother.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "s6-02",
+   "unit": "s6",
+   "t": "Esta es mi hermana.",
+   "en": "This is my sister.",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "s6-03",
+   "unit": "s6",
+   "t": "¿Cuántos años tiene?",
+   "en": "How old is he?",
+   "tags": [
+    "s-age"
+   ]
+  },
+  {
+   "id": "s6-04",
+   "unit": "s6",
+   "t": "Tiene dos años.",
+   "en": "He's two years old.",
+   "tags": [
+    "s-age"
+   ]
+  },
+  {
+   "id": "s6-05",
+   "unit": "s6",
+   "t": "la hija",
+   "en": "the daughter",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "👧"
+  },
+  {
+   "id": "s6-06",
+   "unit": "s6",
+   "t": "Estoy casada.",
+   "en": "I'm married.",
+   "tags": [
+    "s-ser-estar",
+    "s-gender"
+   ],
+   "tm": "Estoy casado."
+  },
+  {
+   "id": "s6-07",
+   "unit": "s6",
+   "t": "Esta es mi suegra.",
+   "en": "This is my mother-in-law.",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "s6-08",
+   "unit": "s6",
+   "t": "el suegro",
+   "en": "the father-in-law",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "👴"
+  },
+  {
+   "id": "s6-09",
+   "unit": "s6",
+   "t": "la nuera",
+   "en": "the daughter-in-law",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "👰",
+   "note": "That's what your partner's parents call you. The son-in-law is el yerno."
+  },
+  {
+   "id": "s6-10",
+   "unit": "s6",
+   "t": "Mis primos viven en Mendoza.",
+   "en": "My cousins live in Mendoza.",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "s6-11",
+   "unit": "s6",
+   "t": "La casa de la abuela es grande.",
+   "en": "Grandma's house is big.",
+   "tags": [
+    "s-de"
+   ]
+  },
+  {
+   "id": "s6-12",
+   "unit": "s6",
+   "t": "¿De quién es esto?",
+   "en": "Whose is this?",
+   "tags": [
+    "s-de",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s6-13",
+   "unit": "s6",
+   "t": "Es del bebé.",
+   "en": "It's the baby's.",
+   "tags": [
+    "s-de"
+   ]
+  },
+  {
+   "id": "s6-14",
+   "unit": "s6",
+   "t": "¿Cómo se llama tu hermano?",
+   "en": "What's your brother's name?",
+   "tags": [
+    "s-possessive",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s6-15",
+   "unit": "s6",
+   "t": "los padres",
+   "en": "the parents",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "👫"
+  },
+  {
+   "id": "s6-16",
+   "unit": "s6",
+   "t": "Mis padres están en Inglaterra.",
+   "en": "My parents are in England.",
+   "tags": [
+    "s-possessive",
+    "s-ser-estar"
+   ],
+   "alt": [
+    "Mis viejos están en Inglaterra.",
+    "Mis papás están en Inglaterra."
+   ],
+   "note": "Among friends you'll hear mis viejos: affectionate, not rude."
+  },
+  {
+   "id": "s6-17",
+   "unit": "s6",
+   "t": "Tenemos una familia grande.",
+   "en": "We have a big family.",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s6-18",
+   "unit": "s6",
+   "t": "Somos cinco en la familia.",
+   "en": "There are five of us in the family.",
+   "tags": [
+    "s-age"
+   ],
+   "lit": "we-are five in the family"
+  },
+  {
+   "id": "s6-19",
+   "unit": "s6",
+   "t": "Extraño a mi familia.",
+   "en": "I miss my family.",
+   "tags": [
+    "s-personal-a"
+   ],
+   "variant": {
+    "t": "Echo de menos a mi familia.",
+    "note": "That's how they say it in Spain."
+   }
+  },
+  {
+   "id": "s6-20",
+   "unit": "s6",
+   "t": "los nietos",
+   "en": "the grandchildren",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🧒"
+  },
+  {
+   "id": "s7-01",
+   "unit": "s7",
+   "t": "¿Qué hora es?",
+   "en": "What time is it?",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-02",
+   "unit": "s7",
+   "t": "Son las ocho y media.",
+   "en": "It's half past eight.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-03",
+   "unit": "s7",
+   "t": "¿A qué hora comemos?",
+   "en": "What time are we eating?",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-04",
+   "unit": "s7",
+   "t": "A las dos.",
+   "en": "At two o'clock.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-05",
+   "unit": "s7",
+   "t": "la mañana",
+   "en": "the morning",
+   "tags": [
+    "s-time"
+   ],
+   "pic": "🌅"
+  },
+  {
+   "id": "s7-06",
+   "unit": "s7",
+   "t": "Me levanto a las seis.",
+   "en": "I get up at six.",
+   "tags": [
+    "s-reflexive",
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-07",
+   "unit": "s7",
+   "t": "El bebé se despierta muy temprano.",
+   "en": "The baby wakes up very early.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s7-08",
+   "unit": "s7",
+   "t": "Tomo café todas las mañanas.",
+   "en": "I drink coffee every morning.",
+   "tags": [
+    "s-time"
+   ],
+   "alt": [
+    "Tomo café cada mañana."
+   ]
+  },
+  {
+   "id": "s7-09",
+   "unit": "s7",
+   "t": "¿Qué día es hoy?",
+   "en": "What day is it today?",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-10",
+   "unit": "s7",
+   "t": "Hoy es martes.",
+   "en": "Today is Tuesday.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-11",
+   "unit": "s7",
+   "t": "la tarde",
+   "en": "the afternoon",
+   "tags": [
+    "s-time"
+   ],
+   "pic": "🌇"
+  },
+  {
+   "id": "s7-12",
+   "unit": "s7",
+   "t": "Trabajo de lunes a viernes.",
+   "en": "I work Monday to Friday.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-13",
+   "unit": "s7",
+   "t": "Los domingos descansamos.",
+   "en": "On Sundays we rest.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-14",
+   "unit": "s7",
+   "t": "Cenamos tarde.",
+   "en": "We have dinner late.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-15",
+   "unit": "s7",
+   "t": "Nunca tomo café a la noche.",
+   "en": "I never drink coffee at night.",
+   "tags": [
+    "s-time"
+   ],
+   "alt": [
+    "No tomo nunca café a la noche.",
+    "Nunca tomo café de noche."
+   ],
+   "note": "Nunca in front of the verb needs no other ‘no’."
+  },
+  {
+   "id": "s7-16",
+   "unit": "s7",
+   "t": "Me acuesto temprano.",
+   "en": "I go to bed early.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s7-17",
+   "unit": "s7",
+   "t": "Mañana no trabajo.",
+   "en": "I'm not working tomorrow.",
+   "tags": [
+    "s-time"
+   ],
+   "note": "mañana = tomorrow, la mañana = the morning."
+  },
+  {
+   "id": "s7-18",
+   "unit": "s7",
+   "t": "la semana",
+   "en": "the week",
+   "tags": [
+    "s-time"
+   ],
+   "pic": "📅"
+  },
+  {
+   "id": "s7-19",
+   "unit": "s7",
+   "t": "Es tarde.",
+   "en": "It's late.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s7-20",
+   "unit": "s7",
+   "t": "Perdón, llegué tarde.",
+   "en": "Sorry I'm late.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "s8-01",
+   "unit": "s8",
+   "t": "¿Qué van a hacer mañana?",
+   "en": "What are you going to do tomorrow? (to two or more people)",
+   "tags": [
+    "s-future"
+   ]
+  },
+  {
+   "id": "s8-02",
+   "unit": "s8",
+   "t": "Vamos a ir al mar.",
+   "en": "We're going to go to the sea.",
+   "tags": [
+    "s-future"
+   ]
+  },
+  {
+   "id": "s8-03",
+   "unit": "s8",
+   "t": "Vamos a ir el domingo.",
+   "en": "We're going to come on Sunday. (to your place)",
+   "tags": [
+    "s-future",
+    "s-ir-venir"
+   ],
+   "alt": [
+    "Vamos el domingo."
+   ]
+  },
+  {
+   "id": "s8-04",
+   "unit": "s8",
+   "t": "el verano",
+   "en": "the summer",
+   "tags": [
+    "s-time"
+   ],
+   "pic": "☀️",
+   "note": "In Argentina it's December to March. Christmas is hot."
+  },
+  {
+   "id": "s8-05",
+   "unit": "s8",
+   "t": "¿Quieren venir con nosotros?",
+   "en": "Do you want to come with us? (to two or more people)",
+   "tags": [
+    "s-ir-venir"
+   ]
+  },
+  {
+   "id": "s8-06",
+   "unit": "s8",
+   "t": "¿Vamos a dar una vuelta?",
+   "en": "Shall we go for a walk?",
+   "tags": [
+    "s-future"
+   ],
+   "alt": [
+    "¿Damos una vuelta?",
+    "¿Vamos a caminar?"
+   ]
+  },
+  {
+   "id": "s8-07",
+   "unit": "s8",
+   "t": "¿A qué hora vamos?",
+   "en": "What time should we come? (to your place)",
+   "tags": [
+    "s-ir-venir",
+    "s-time"
+   ]
+  },
+  {
+   "id": "s8-08",
+   "unit": "s8",
+   "t": "Mañana no puedo.",
+   "en": "I can't tomorrow.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s8-09",
+   "unit": "s8",
+   "t": "Quizás la semana que viene.",
+   "en": "Maybe next week.",
+   "tags": [
+    "s-time"
+   ],
+   "alt": [
+    "Capaz la semana que viene.",
+    "Tal vez la semana que viene."
+   ],
+   "note": "In everyday Argentinian you'll hear capaz for ‘maybe’."
+  },
+  {
+   "id": "s8-10",
+   "unit": "s8",
+   "t": "Te llamo mañana.",
+   "en": "I'll call you tomorrow.",
+   "tags": [
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "s8-11",
+   "unit": "s8",
+   "t": "la playa",
+   "en": "the beach",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🏖️"
+  },
+  {
+   "id": "s8-12",
+   "unit": "s8",
+   "t": "Vamos a ver.",
+   "en": "We'll see.",
+   "tags": [
+    "s-future"
+   ],
+   "alt": [
+    "Ya veremos."
+   ]
+  },
+  {
+   "id": "s8-13",
+   "unit": "s8",
+   "t": "Nosotros llevamos el postre.",
+   "en": "We'll bring the dessert. (to your place)",
+   "tags": [
+    "s-ir-venir"
+   ],
+   "alt": [
+    "Llevamos el postre."
+   ]
+  },
+  {
+   "id": "s8-14",
+   "unit": "s8",
+   "t": "¿Nos vemos el sábado?",
+   "en": "Shall we meet on Saturday?",
+   "tags": [
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "s8-15",
+   "unit": "s8",
+   "t": "Vamos a estar ahí a las cinco.",
+   "en": "We're going to be there at five.",
+   "tags": [
+    "s-future",
+    "s-time"
+   ]
+  },
+  {
+   "id": "s8-16",
+   "unit": "s8",
+   "t": "el avión",
+   "en": "the plane",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "✈️"
+  },
+  {
+   "id": "s8-17",
+   "unit": "s8",
+   "t": "No te preocupes.",
+   "en": "Don't worry.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s8-18",
+   "unit": "s8",
+   "t": "En diciembre vamos a Argentina.",
+   "en": "In December we're going to Argentina.",
+   "tags": [
+    "s-ir-venir"
+   ]
+  },
+  {
+   "id": "s8-19",
+   "unit": "s8",
+   "t": "¡Qué ganas!",
+   "en": "I can't wait!",
+   "tags": [],
+   "lit": "what desire"
+  },
+  {
+   "id": "s8-20",
+   "unit": "s8",
+   "t": "Quedamos así.",
+   "en": "That's agreed, then.",
+   "tags": [],
+   "note": "How Argentinians close a plan on the phone."
+  },
+  {
+   "id": "s9-01",
+   "unit": "s9",
+   "t": "Muchas gracias.",
+   "en": "Thank you very much.",
+   "tags": [
+    "s-gender"
+   ],
+   "alt": [
+    "Mil gracias."
+   ],
+   "note": "Mil gracias = a thousand thanks: just as common."
+  },
+  {
+   "id": "s9-02",
+   "unit": "s9",
+   "t": "¿Te ayudo?",
+   "en": "Can I help you?",
+   "tags": [
+    "s-pronouns"
+   ],
+   "lit": "you I-help"
+  },
+  {
+   "id": "s9-03",
+   "unit": "s9",
+   "t": "Traé los platos, por favor.",
+   "en": "Bring the plates, please.",
+   "tags": [
+    "s-imperative"
+   ],
+   "variant": {
+    "t": "Trae los platos.",
+    "note": "Tú form, used outside Argentina."
+   }
+  },
+  {
+   "id": "s9-04",
+   "unit": "s9",
+   "t": "¿Dónde los pongo?",
+   "en": "Where should I put them?",
+   "tags": [
+    "s-pronouns",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s9-05",
+   "unit": "s9",
+   "t": "Poné los platos en la mesa.",
+   "en": "Put the plates on the table.",
+   "tags": [
+    "s-imperative",
+    "s-hay"
+   ]
+  },
+  {
+   "id": "s9-06",
+   "unit": "s9",
+   "t": "el vaso",
+   "en": "the glass",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🥛"
+  },
+  {
+   "id": "s9-07",
+   "unit": "s9",
+   "t": "¿Dónde están las llaves?",
+   "en": "Where are the keys?",
+   "tags": [
+    "s-hay",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s9-08",
+   "unit": "s9",
+   "t": "Están abajo de la mesa.",
+   "en": "They're under the table.",
+   "tags": [
+    "s-hay"
+   ],
+   "alt": [
+    "Están debajo de la mesa."
+   ]
+  },
+  {
+   "id": "s9-09",
+   "unit": "s9",
+   "t": "La leche está en la heladera.",
+   "en": "The milk is in the fridge.",
+   "tags": [
+    "s-hay"
+   ],
+   "variant": {
+    "t": "la nevera, el refrigerador",
+    "note": "Used outside Argentina."
+   }
+  },
+  {
+   "id": "s9-10",
+   "unit": "s9",
+   "t": "¿Hay pan?",
+   "en": "Is there any bread?",
+   "tags": [
+    "s-hay"
+   ]
+  },
+  {
+   "id": "s9-11",
+   "unit": "s9",
+   "t": "la cuchara",
+   "en": "the spoon",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🥄"
+  },
+  {
+   "id": "s9-12",
+   "unit": "s9",
+   "t": "Dame al bebé.",
+   "en": "Give me the baby.",
+   "tags": [
+    "s-imperative",
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "s9-13",
+   "unit": "s9",
+   "t": "¡Abrí la puerta!",
+   "en": "Open the door!",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s9-14",
+   "unit": "s9",
+   "t": "Cerrá la ventana, hace frío.",
+   "en": "Close the window, it's cold.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s9-15",
+   "unit": "s9",
+   "t": "la silla",
+   "en": "the chair",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🪑"
+  },
+  {
+   "id": "s9-16",
+   "unit": "s9",
+   "t": "Sentate, lo hago yo.",
+   "en": "Sit down, I'll do it.",
+   "tags": [
+    "s-imperative",
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "s9-17",
+   "unit": "s9",
+   "t": "¡Vení acá!",
+   "en": "Come here!",
+   "tags": [
+    "s-imperative"
+   ],
+   "variant": {
+    "t": "¡Ven aquí!",
+    "note": "Tú form, used outside Argentina."
+   }
+  },
+  {
+   "id": "s9-18",
+   "unit": "s9",
+   "t": "Yo lavo los platos.",
+   "en": "I'll wash the dishes.",
+   "tags": [
+    "s-pronouns"
+   ],
+   "alt": [
+    "Lavo los platos yo."
+   ]
+  },
+  {
+   "id": "s9-19",
+   "unit": "s9",
+   "t": "¡Cuidado, quema!",
+   "en": "Careful, it's hot!",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s9-20",
+   "unit": "s9",
+   "t": "No lo encuentro.",
+   "en": "I can't find it.",
+   "tags": [
+    "s-pronouns"
+   ]
+  },
+  {
+   "id": "s9-21",
+   "unit": "s9",
+   "t": "la cocina",
+   "en": "the kitchen",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🍳"
+  },
+  {
+   "id": "s9-22",
+   "unit": "s9",
+   "t": "la cama",
+   "en": "the bed",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🛏️"
+  },
+  {
+   "id": "s10-01",
+   "unit": "s10",
+   "t": "Tiene que comer.",
+   "en": "He has to eat.",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "s10-02",
+   "unit": "s10",
+   "t": "Tengo que cambiarlo.",
+   "en": "I have to change him.",
+   "tags": [
+    "s-can",
+    "s-pronouns"
+   ],
+   "alt": [
+    "Lo tengo que cambiar."
+   ]
+  },
+  {
+   "id": "s10-03",
+   "unit": "s10",
+   "t": "el pañal",
+   "en": "the nappy",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🧷"
+  },
+  {
+   "id": "s10-04",
+   "unit": "s10",
+   "t": "¿Lo podés tener?",
+   "en": "Can you hold him?",
+   "tags": [
+    "s-can",
+    "s-pronouns"
+   ],
+   "alt": [
+    "¿Podés tenerlo?",
+    "¿Me lo podés tener?"
+   ]
+  },
+  {
+   "id": "s10-05",
+   "unit": "s10",
+   "t": "Todavía no camina.",
+   "en": "He isn't walking yet.",
+   "tags": [
+    "s-ya"
+   ]
+  },
+  {
+   "id": "s10-06",
+   "unit": "s10",
+   "t": "¡Gatea por todos lados!",
+   "en": "He crawls everywhere!",
+   "tags": [
+    "s-ya"
+   ]
+  },
+  {
+   "id": "s10-07",
+   "unit": "s10",
+   "t": "Todavía duerme.",
+   "en": "He's still asleep.",
+   "tags": [
+    "s-ya"
+   ],
+   "alt": [
+    "Todavía está durmiendo."
+   ]
+  },
+  {
+   "id": "s10-08",
+   "unit": "s10",
+   "t": "¡Le salió un diente!",
+   "en": "He's got a tooth!",
+   "tags": [
+    "s-preterite"
+   ],
+   "lit": "to-him came-out a tooth"
+  },
+  {
+   "id": "s10-09",
+   "unit": "s10",
+   "t": "la mamadera",
+   "en": "the baby's bottle",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🍼",
+   "variant": {
+    "t": "el biberón",
+    "note": "Used in Spain and Mexico."
+   }
+  },
+  {
+   "id": "s10-10",
+   "unit": "s10",
+   "t": "¿Dónde está el chupete?",
+   "en": "Where's the dummy?",
+   "tags": [
+    "s-hay",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s10-11",
+   "unit": "s10",
+   "t": "Quiere upa.",
+   "en": "He wants to be picked up.",
+   "tags": [],
+   "note": "¡Upa! is what babies and grandparents say. Hacer upa = to pick up and cuddle."
+  },
+  {
+   "id": "s10-12",
+   "unit": "s10",
+   "t": "No llores, mi amor.",
+   "en": "Don't cry, my love.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s10-13",
+   "unit": "s10",
+   "t": "el juguete",
+   "en": "the toy",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🧸"
+  },
+  {
+   "id": "s10-14",
+   "unit": "s10",
+   "t": "Come frutas y verduras.",
+   "en": "He eats fruit and vegetables.",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s10-15",
+   "unit": "s10",
+   "t": "Le gusta la música.",
+   "en": "He likes music.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "s10-16",
+   "unit": "s10",
+   "t": "Se ríe todo el día.",
+   "en": "He laughs all day.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s10-17",
+   "unit": "s10",
+   "t": "Crece muy rápido.",
+   "en": "He's growing up so fast.",
+   "tags": [
+    "s-ya"
+   ]
+  },
+  {
+   "id": "s10-18",
+   "unit": "s10",
+   "t": "¿Vamos a jugar?",
+   "en": "Shall we go and play?",
+   "tags": [
+    "s-future"
+   ]
+  },
+  {
+   "id": "s10-19",
+   "unit": "s10",
+   "t": "el cuento",
+   "en": "the story",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "📖"
+  },
+  {
+   "id": "s10-20",
+   "unit": "s10",
+   "t": "Buenas noches, mi bebé.",
+   "en": "Good night, my baby.",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "s11-01",
+   "unit": "s11",
+   "t": "No me siento bien.",
+   "en": "I don't feel well.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s11-02",
+   "unit": "s11",
+   "t": "Me duele la cabeza.",
+   "en": "My head hurts.",
+   "tags": [
+    "s-doler"
+   ]
+  },
+  {
+   "id": "s11-03",
+   "unit": "s11",
+   "t": "Me duele la panza.",
+   "en": "My tummy hurts.",
+   "tags": [
+    "s-doler"
+   ],
+   "alt": [
+    "Me duele la barriga."
+   ]
+  },
+  {
+   "id": "s11-04",
+   "unit": "s11",
+   "t": "la mano",
+   "en": "the hand",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "✋",
+   "note": "Ends in -o but it's feminine: la mano."
+  },
+  {
+   "id": "s11-05",
+   "unit": "s11",
+   "t": "el pie",
+   "en": "the foot",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🦶"
+  },
+  {
+   "id": "s11-06",
+   "unit": "s11",
+   "t": "El bebé tiene fiebre.",
+   "en": "The baby has a temperature.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "s11-07",
+   "unit": "s11",
+   "t": "Tose toda la noche.",
+   "en": "He coughs all night.",
+   "tags": [
+    "s-hace"
+   ]
+  },
+  {
+   "id": "s11-08",
+   "unit": "s11",
+   "t": "Está resfriado.",
+   "en": "He's got a cold.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s11-09",
+   "unit": "s11",
+   "t": "la nariz",
+   "en": "the nose",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "👃"
+  },
+  {
+   "id": "s11-10",
+   "unit": "s11",
+   "t": "la oreja",
+   "en": "the ear",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "👂"
+  },
+  {
+   "id": "s11-11",
+   "unit": "s11",
+   "t": "Tenemos que ir al médico.",
+   "en": "We have to go to the doctor.",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "s11-12",
+   "unit": "s11",
+   "t": "¿Tomaste algún remedio?",
+   "en": "Did you take any medicine?",
+   "tags": [
+    "s-preterite"
+   ],
+   "alt": [
+    "¿Tomaste algo?"
+   ]
+  },
+  {
+   "id": "s11-13",
+   "unit": "s11",
+   "t": "Tomá mucha agua.",
+   "en": "Drink lots of water.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s11-14",
+   "unit": "s11",
+   "t": "¡Que te mejores!",
+   "en": "Get well soon!",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s11-15",
+   "unit": "s11",
+   "t": "Me siento mejor.",
+   "en": "I feel better.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s11-16",
+   "unit": "s11",
+   "t": "¿Qué te pasó?",
+   "en": "What happened to you?",
+   "tags": [
+    "s-preterite",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s11-17",
+   "unit": "s11",
+   "t": "Se cayó, pero está bien.",
+   "en": "He fell, but he's fine.",
+   "tags": [
+    "s-preterite"
+   ]
+  },
+  {
+   "id": "s11-18",
+   "unit": "s11",
+   "t": "No es nada.",
+   "en": "It's nothing.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s11-19",
+   "unit": "s11",
+   "t": "el ojo",
+   "en": "the eye",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "👁️"
+  },
+  {
+   "id": "s11-20",
+   "unit": "s11",
+   "t": "¿Hay una farmacia cerca?",
+   "en": "Is there a chemist's nearby?",
+   "tags": [
+    "s-hay"
+   ]
+  },
+  {
+   "id": "s11-21",
+   "unit": "s11",
+   "t": "Hace dos días que tose.",
+   "en": "He's been coughing for two days.",
+   "tags": [
+    "s-hace"
+   ]
+  },
+  {
+   "id": "s12-01",
+   "unit": "s12",
+   "t": "la sal",
+   "en": "the salt",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🧂"
+  },
+  {
+   "id": "s12-02",
+   "unit": "s12",
+   "t": "¿Cuánta sal pongo?",
+   "en": "How much salt should I put in?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s12-03",
+   "unit": "s12",
+   "t": "A ojo.",
+   "en": "By eye.",
+   "tags": [],
+   "note": "The answer to every question about quantities."
+  },
+  {
+   "id": "s12-04",
+   "unit": "s12",
+   "t": "Poné un poco de aceite.",
+   "en": "Put in a little oil.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s12-05",
+   "unit": "s12",
+   "t": "Cortá los tomates.",
+   "en": "Cut the tomatoes.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s12-06",
+   "unit": "s12",
+   "t": "la cebolla",
+   "en": "the onion",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🧅"
+  },
+  {
+   "id": "s12-07",
+   "unit": "s12",
+   "t": "Revolvé la salsa.",
+   "en": "Stir the sauce.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s12-08",
+   "unit": "s12",
+   "t": "Necesitamos tres huevos.",
+   "en": "We need three eggs.",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s12-09",
+   "unit": "s12",
+   "t": "Le falta sal.",
+   "en": "It needs salt.",
+   "tags": [
+    "s-gustar"
+   ],
+   "lit": "to-it is-lacking salt"
+  },
+  {
+   "id": "s12-10",
+   "unit": "s12",
+   "t": "la carne",
+   "en": "the meat",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🥩"
+  },
+  {
+   "id": "s12-11",
+   "unit": "s12",
+   "t": "Probá un poquito.",
+   "en": "Try a little bit.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s12-12",
+   "unit": "s12",
+   "t": "Falta algo.",
+   "en": "Something's missing.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "s12-13",
+   "unit": "s12",
+   "t": "Está muy salado.",
+   "en": "It's very salty.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s12-14",
+   "unit": "s12",
+   "t": "el queso",
+   "en": "the cheese",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🧀"
+  },
+  {
+   "id": "s12-15",
+   "unit": "s12",
+   "t": "Una hora en el horno.",
+   "en": "One hour in the oven.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "s12-16",
+   "unit": "s12",
+   "t": "¿Ya está?",
+   "en": "Is it ready?",
+   "tags": [
+    "s-ya"
+   ],
+   "alt": [
+    "¿Está listo?"
+   ]
+  },
+  {
+   "id": "s12-17",
+   "unit": "s12",
+   "t": "¡Huele riquísimo!",
+   "en": "It smells delicious!",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s12-18",
+   "unit": "s12",
+   "t": "¡Pasame la receta!",
+   "en": "Give me the recipe!",
+   "tags": [
+    "s-imp-pronoun"
+   ],
+   "alt": [
+    "¡Dame la receta!"
+   ]
+  },
+  {
+   "id": "s12-19",
+   "unit": "s12",
+   "t": "Me gusta cocinar.",
+   "en": "I like cooking.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "s12-20",
+   "unit": "s12",
+   "t": "Esto es para la salsa.",
+   "en": "This is for the sauce.",
+   "tags": [
+    "s-por-para"
+   ]
+  },
+  {
+   "id": "s12-21",
+   "unit": "s12",
+   "t": "el fuego",
+   "en": "the fire, the heat",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🔥"
+  },
+  {
+   "id": "s13-01",
+   "unit": "s13",
+   "t": "Quería un café, por favor.",
+   "en": "I'd like a coffee, please.",
+   "tags": [
+    "s-polite"
+   ],
+   "alt": [
+    "Quisiera un café, por favor.",
+    "¿Me das un café, por favor?"
+   ]
+  },
+  {
+   "id": "s13-02",
+   "unit": "s13",
+   "t": "Un cortado, por favor.",
+   "en": "An espresso with a little milk, please.",
+   "tags": [
+    "s-polite"
+   ],
+   "note": "un café solo = black, un cortado = a little milk, una lágrima = mostly milk."
+  },
+  {
+   "id": "s13-03",
+   "unit": "s13",
+   "t": "¿Cuánto sale?",
+   "en": "How much is it?",
+   "tags": [
+    "s-questions"
+   ],
+   "alt": [
+    "¿Cuánto es?",
+    "¿Cuánto cuesta?",
+    "¿Cuánto está?"
+   ]
+  },
+  {
+   "id": "s13-04",
+   "unit": "s13",
+   "t": "el negocio",
+   "en": "the shop",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🏪",
+   "variant": {
+    "t": "la tienda",
+    "note": "Used in Spain and Mexico."
+   }
+  },
+  {
+   "id": "s13-05",
+   "unit": "s13",
+   "t": "¿Algo más?",
+   "en": "Anything else?",
+   "tags": []
+  },
+  {
+   "id": "s13-06",
+   "unit": "s13",
+   "t": "Nada más, gracias.",
+   "en": "Nothing else, thank you.",
+   "tags": []
+  },
+  {
+   "id": "s13-07",
+   "unit": "s13",
+   "t": "La cuenta, por favor.",
+   "en": "The bill, please.",
+   "tags": [
+    "s-polite"
+   ]
+  },
+  {
+   "id": "s13-08",
+   "unit": "s13",
+   "t": "la plata",
+   "en": "the money",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "💵",
+   "note": "Literally silver. Dinero is understood but sounds formal."
+  },
+  {
+   "id": "s13-09",
+   "unit": "s13",
+   "t": "¿Puedo pagar con tarjeta?",
+   "en": "Can I pay by card?",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "s13-10",
+   "unit": "s13",
+   "t": "¡Invito yo!",
+   "en": "It's my treat!",
+   "tags": [
+    "s-polite"
+   ],
+   "alt": [
+    "¡Pago yo!"
+   ]
+  },
+  {
+   "id": "s13-11",
+   "unit": "s13",
+   "t": "Disculpá, ¿cómo llego a la playa?",
+   "en": "Excuse me, how do I get to the beach?",
+   "tags": [
+    "s-directions",
+    "s-questions"
+   ],
+   "alt": [
+    "Perdón, ¿cómo llego a la playa?",
+    "Disculpe, ¿cómo llego a la playa?"
+   ]
+  },
+  {
+   "id": "s13-12",
+   "unit": "s13",
+   "t": "la panadería",
+   "en": "the bakery",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🥖"
+  },
+  {
+   "id": "s13-13",
+   "unit": "s13",
+   "t": "Seguí derecho.",
+   "en": "Go straight on.",
+   "tags": [
+    "s-directions",
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s13-14",
+   "unit": "s13",
+   "t": "Doblá a la izquierda.",
+   "en": "Turn left.",
+   "tags": [
+    "s-directions",
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s13-15",
+   "unit": "s13",
+   "t": "¿Está cerca?",
+   "en": "Is it near?",
+   "tags": [
+    "s-directions",
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s13-16",
+   "unit": "s13",
+   "t": "Está a dos cuadras.",
+   "en": "It's two blocks away.",
+   "tags": [
+    "s-directions"
+   ]
+  },
+  {
+   "id": "s13-17",
+   "unit": "s13",
+   "t": "el colectivo",
+   "en": "the bus",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🚌",
+   "variant": {
+    "t": "el autobús, el camión",
+    "note": "Autobús in Spain, camión in Mexico. In Buenos Aires also el bondi."
+   }
+  },
+  {
+   "id": "s13-18",
+   "unit": "s13",
+   "t": "Nos perdimos.",
+   "en": "We're lost.",
+   "tags": [
+    "s-preterite"
+   ],
+   "alt": [
+    "Estamos perdidos."
+   ]
+  },
+  {
+   "id": "s13-19",
+   "unit": "s13",
+   "t": "Busco una farmacia.",
+   "en": "I'm looking for a chemist's.",
+   "tags": [
+    "s-questions"
+   ],
+   "note": "No ‘for’: buscar already contains it."
+  },
+  {
+   "id": "s13-20",
+   "unit": "s13",
+   "t": "Es muy caro.",
+   "en": "It's very expensive.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s13-21",
+   "unit": "s13",
+   "t": "barato",
+   "en": "cheap",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s14-01",
+   "unit": "s14",
+   "t": "¿Dónde vivías cuando eras chica?",
+   "en": "Where did you live when you were little? (to a woman)",
+   "tags": [
+    "s-imperfect"
+   ],
+   "note": "To a man: cuando eras chico."
+  },
+  {
+   "id": "s14-02",
+   "unit": "s14",
+   "t": "el pueblo",
+   "en": "the village, small town",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🏘️"
+  },
+  {
+   "id": "s14-03",
+   "unit": "s14",
+   "t": "¿Cómo era el pueblo?",
+   "en": "What was the village like?",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "s14-04",
+   "unit": "s14",
+   "t": "Cuando era chica, vivía en Inglaterra.",
+   "en": "When I was little, I lived in England.",
+   "tags": [
+    "s-imperfect"
+   ],
+   "tm": "Cuando era chico, vivía en Inglaterra."
+  },
+  {
+   "id": "s14-05",
+   "unit": "s14",
+   "t": "Jugábamos en la calle.",
+   "en": "We used to play in the street.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "s14-06",
+   "unit": "s14",
+   "t": "No teníamos teléfono.",
+   "en": "We didn't have a phone.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "s14-07",
+   "unit": "s14",
+   "t": "la escuela",
+   "en": "the school",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🏫"
+  },
+  {
+   "id": "s14-08",
+   "unit": "s14",
+   "t": "Mi mamá cocinaba todos los días.",
+   "en": "My mum used to cook every day.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "s14-09",
+   "unit": "s14",
+   "t": "El abuelo trabajaba mucho.",
+   "en": "Grandpa used to work a lot.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "s14-10",
+   "unit": "s14",
+   "t": "Todos los veranos íbamos al mar.",
+   "en": "Every summer we used to go to the sea.",
+   "tags": [
+    "s-imperfect",
+    "s-imp-pret"
+   ]
+  },
+  {
+   "id": "s14-11",
+   "unit": "s14",
+   "t": "el jardín",
+   "en": "the garden",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🌿"
+  },
+  {
+   "id": "s14-12",
+   "unit": "s14",
+   "t": "¿Qué hacías los domingos?",
+   "en": "What did you use to do on Sundays?",
+   "tags": [
+    "s-imperfect",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "s14-13",
+   "unit": "s14",
+   "t": "¿Cómo se conocieron?",
+   "en": "How did you two meet?",
+   "tags": [
+    "s-imp-pret"
+   ]
+  },
+  {
+   "id": "s14-14",
+   "unit": "s14",
+   "t": "el casamiento",
+   "en": "the wedding",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "💒",
+   "variant": {
+    "t": "la boda",
+    "note": "Used in Spain and Mexico."
+   }
+  },
+  {
+   "id": "s14-15",
+   "unit": "s14",
+   "t": "¿Te acordás?",
+   "en": "Do you remember?",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s14-16",
+   "unit": "s14",
+   "t": "No me acuerdo.",
+   "en": "I don't remember.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "s14-17",
+   "unit": "s14",
+   "t": "Contame una historia.",
+   "en": "Tell me a story.",
+   "tags": [
+    "s-imp-pronoun"
+   ]
+  },
+  {
+   "id": "s14-18",
+   "unit": "s14",
+   "t": "¿Y después qué pasó?",
+   "en": "And then what happened?",
+   "tags": [
+    "s-imp-pret"
+   ],
+   "alt": [
+    "¿Y qué pasó después?"
+   ]
+  },
+  {
+   "id": "s14-19",
+   "unit": "s14",
+   "t": "¿En serio?",
+   "en": "Really?",
+   "tags": []
+  },
+  {
+   "id": "s14-20",
+   "unit": "s14",
+   "t": "la foto",
+   "en": "the photo",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "📷",
+   "note": "Short for fotografía, so it's feminine: la foto."
+  },
+  {
+   "id": "s15-01",
+   "unit": "s15",
+   "t": "¿Vos qué decís?",
+   "en": "What do you think?",
+   "tags": [
+    "s-questions",
+    "s-voseo"
+   ],
+   "alt": [
+    "¿Vos qué pensás?",
+    "¿Qué te parece?"
+   ]
+  },
+  {
+   "id": "s15-02",
+   "unit": "s15",
+   "t": "Creo que tenés razón.",
+   "en": "I think you're right.",
+   "tags": [
+    "s-que"
+   ],
+   "alt": [
+    "Me parece que tenés razón."
+   ]
+  },
+  {
+   "id": "s15-03",
+   "unit": "s15",
+   "t": "No estoy de acuerdo.",
+   "en": "I don't agree.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "s15-04",
+   "unit": "s15",
+   "t": "Depende.",
+   "en": "It depends.",
+   "tags": []
+  },
+  {
+   "id": "s15-05",
+   "unit": "s15",
+   "t": "Este es más lindo.",
+   "en": "This one's nicer.",
+   "tags": [
+    "s-compare"
+   ]
+  },
+  {
+   "id": "s15-06",
+   "unit": "s15",
+   "t": "El mate es mejor que el té.",
+   "en": "Mate is better than tea.",
+   "tags": [
+    "s-compare"
+   ],
+   "note": "In an Argentinian house, this is a fact."
+  },
+  {
+   "id": "s15-07",
+   "unit": "s15",
+   "t": "¡Es el mejor asado del mundo!",
+   "en": "It's the best barbecue in the world!",
+   "tags": [
+    "s-compare"
+   ]
+  },
+  {
+   "id": "s15-08",
+   "unit": "s15",
+   "t": "fácil",
+   "en": "easy",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s15-09",
+   "unit": "s15",
+   "t": "difícil",
+   "en": "difficult",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s15-10",
+   "unit": "s15",
+   "t": "Prefiero el té.",
+   "en": "I prefer tea.",
+   "tags": [
+    "s-compare"
+   ]
+  },
+  {
+   "id": "s15-11",
+   "unit": "s15",
+   "t": "No importa.",
+   "en": "Never mind.",
+   "tags": []
+  },
+  {
+   "id": "s15-12",
+   "unit": "s15",
+   "t": "Me da igual.",
+   "en": "I don't mind.",
+   "tags": [
+    "s-gustar"
+   ],
+   "lit": "to-me it-gives equal"
+  },
+  {
+   "id": "s15-13",
+   "unit": "s15",
+   "t": "¡Qué bueno que vinieron!",
+   "en": "I'm glad you came! (to two or more people)",
+   "tags": [
+    "s-que"
+   ]
+  },
+  {
+   "id": "s15-14",
+   "unit": "s15",
+   "t": "la verdad",
+   "en": "the truth",
+   "tags": [
+    "s-gender"
+   ],
+   "note": "Also a favourite sentence-opener: La verdad, no sé."
+  },
+  {
+   "id": "s15-15",
+   "unit": "s15",
+   "t": "No estoy segura.",
+   "en": "I'm not sure.",
+   "tags": [
+    "s-ser-estar",
+    "s-gender"
+   ],
+   "tm": "No estoy seguro."
+  },
+  {
+   "id": "s15-16",
+   "unit": "s15",
+   "t": "¿Me estás cargando?",
+   "en": "Are you joking?",
+   "tags": [
+    "s-estar-ando"
+   ],
+   "variant": {
+    "t": "¿Me estás tomando el pelo?",
+    "note": "Understood everywhere."
+   }
+  },
+  {
+   "id": "s15-17",
+   "unit": "s15",
+   "t": "¡Qué gracioso!",
+   "en": "How funny!",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s15-18",
+   "unit": "s15",
+   "t": "Puede ser.",
+   "en": "Maybe.",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "s15-19",
+   "unit": "s15",
+   "t": "el equipo",
+   "en": "the team",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "⚽"
+  },
+  {
+   "id": "s16-01",
+   "unit": "s16",
+   "t": "¡Feliz cumpleaños!",
+   "en": "Happy birthday!",
+   "tags": [
+    "s-wish"
+   ],
+   "alt": [
+    "¡Feliz cumple!"
+   ]
+  },
+  {
+   "id": "s16-02",
+   "unit": "s16",
+   "t": "el regalo",
+   "en": "the present, gift",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🎁"
+  },
+  {
+   "id": "s16-03",
+   "unit": "s16",
+   "t": "Esto es para vos.",
+   "en": "This is for you.",
+   "tags": [
+    "s-por-para"
+   ]
+  },
+  {
+   "id": "s16-04",
+   "unit": "s16",
+   "t": "¡No hacía falta!",
+   "en": "You shouldn't have!",
+   "tags": [
+    "s-imperfect"
+   ],
+   "alt": [
+    "¡No te hubieras molestado!"
+   ]
+  },
+  {
+   "id": "s16-05",
+   "unit": "s16",
+   "t": "¡Qué lindo regalo!",
+   "en": "What a lovely present!",
+   "tags": [
+    "s-gender"
+   ]
+  },
+  {
+   "id": "s16-06",
+   "unit": "s16",
+   "t": "la torta",
+   "en": "the cake",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🎂",
+   "variant": {
+    "t": "la tarta, el pastel",
+    "note": "Tarta in Spain, pastel in Mexico."
+   }
+  },
+  {
+   "id": "s16-07",
+   "unit": "s16",
+   "t": "¡Feliz Navidad!",
+   "en": "Merry Christmas!",
+   "tags": [
+    "s-wish"
+   ]
+  },
+  {
+   "id": "s16-08",
+   "unit": "s16",
+   "t": "¡Feliz Año Nuevo!",
+   "en": "Happy New Year!",
+   "tags": [
+    "s-wish"
+   ],
+   "alt": [
+    "¡Feliz año!"
+   ]
+  },
+  {
+   "id": "s16-09",
+   "unit": "s16",
+   "t": "¡Que la pases lindo!",
+   "en": "Have a lovely time! (to one person)",
+   "tags": [
+    "s-wish"
+   ]
+  },
+  {
+   "id": "s16-10",
+   "unit": "s16",
+   "t": "el vino",
+   "en": "the wine",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🍷"
+  },
+  {
+   "id": "s16-11",
+   "unit": "s16",
+   "t": "Gracias por todo.",
+   "en": "Thank you for everything.",
+   "tags": [
+    "s-por-para"
+   ]
+  },
+  {
+   "id": "s16-12",
+   "unit": "s16",
+   "t": "Tenemos que irnos.",
+   "en": "We have to leave.",
+   "tags": [
+    "s-can",
+    "s-reflexive"
+   ],
+   "alt": [
+    "Nos tenemos que ir."
+   ]
+  },
+  {
+   "id": "s16-13",
+   "unit": "s16",
+   "t": "Los vamos a extrañar.",
+   "en": "We're going to miss you. (to two or more people)",
+   "tags": [
+    "s-future",
+    "s-pronouns"
+   ],
+   "alt": [
+    "Vamos a extrañarlos."
+   ]
+  },
+  {
+   "id": "s16-14",
+   "unit": "s16",
+   "t": "Si vienen, hacemos asado.",
+   "en": "If you come, we'll make a barbecue. (to two or more people)",
+   "tags": [
+    "s-if-when"
+   ]
+  },
+  {
+   "id": "s16-15",
+   "unit": "s16",
+   "t": "¡Avisame cuando llegues!",
+   "en": "Let me know when you arrive!",
+   "tags": [
+    "s-if-when"
+   ],
+   "note": "Expect this from every Argentinian relative, for any journey over ten minutes."
+  },
+  {
+   "id": "s16-16",
+   "unit": "s16",
+   "t": "¡Buen viaje!",
+   "en": "Have a good trip!",
+   "tags": [
+    "s-wish"
+   ]
+  },
+  {
+   "id": "s16-17",
+   "unit": "s16",
+   "t": "la fiesta",
+   "en": "the party",
+   "tags": [
+    "s-gender"
+   ],
+   "pic": "🎊"
+  },
+  {
+   "id": "s16-18",
+   "unit": "s16",
+   "t": "¡Besos a todos!",
+   "en": "Kisses to everyone!",
+   "tags": []
+  },
+  {
+   "id": "s16-19",
+   "unit": "s16",
+   "t": "¡Cuídense!",
+   "en": "Take care! (to two or more people)",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "s16-20",
+   "unit": "s16",
+   "t": "Los queremos mucho.",
+   "en": "We love you very much. (to two or more people)",
+   "tags": [
+    "s-pronouns"
+   ],
+   "note": "Te quiero for family and friends. Te amo for your partner, and your baby."
   }
  ],
  "drills": [
@@ -1861,6 +5835,908 @@
      "why": "Sois goes with vosotros, which is only used in Spain."
     }
    ]
+  },
+  {
+   "id": "d-s5-1",
+   "unit": "s5",
+   "tag": "s-questions",
+   "prompt": "¿___ está la abuela?",
+   "hint": "‘Where is grandma?’",
+   "options": [
+    {
+     "t": "Dónde",
+     "why": "Dónde = where.",
+     "ok": true
+    },
+    {
+     "t": "Cómo",
+     "why": "cómo = how: ‘How is grandma?’"
+    },
+    {
+     "t": "Cuándo",
+     "why": "cuándo = when."
+    }
+   ]
+  },
+  {
+   "id": "d-s5-2",
+   "unit": "s5",
+   "tag": "s-questions",
+   "prompt": "¿___ dónde sos?",
+   "hint": "‘Where are you from?’",
+   "options": [
+    {
+     "t": "De",
+     "why": "‘From’ comes to the front.",
+     "ok": true
+    },
+    {
+     "t": "En",
+     "why": "en = in: ¿En dónde vivís?"
+    },
+    {
+     "t": "A",
+     "why": "a = to: ¿Adónde vas?"
+    }
+   ]
+  },
+  {
+   "id": "d-s5-3",
+   "unit": "s5",
+   "tag": "s-saber-conocer",
+   "prompt": "¿___ a mi hermana?",
+   "hint": "‘Do you know my sister?’",
+   "options": [
+    {
+     "t": "Conocés",
+     "why": "A person, so conocer.",
+     "ok": true
+    },
+    {
+     "t": "Sabés",
+     "why": "saber is for facts: ¿Sabés dónde vive?"
+    },
+    {
+     "t": "Conozco",
+     "why": "conozco = I know."
+    }
+   ]
+  },
+  {
+   "id": "d-s5-4",
+   "unit": "s5",
+   "tag": "s-saber-conocer",
+   "prompt": "No ___ dónde está.",
+   "hint": "‘I don't know where it is.’",
+   "options": [
+    {
+     "t": "sé",
+     "why": "A fact, so saber: yo sé.",
+     "ok": true
+    },
+    {
+     "t": "conozco",
+     "why": "conocer is for people and places you've met."
+    },
+    {
+     "t": "sabe",
+     "why": "sabe = he or she knows."
+    }
+   ]
+  },
+  {
+   "id": "d-s6-1",
+   "unit": "s6",
+   "tag": "s-de",
+   "prompt": "La casa ___ abuela.",
+   "hint": "‘Grandma's house.’",
+   "options": [
+    {
+     "t": "de la",
+     "why": "de + la stay separate.",
+     "ok": true
+    },
+    {
+     "t": "del",
+     "why": "del = de + el, for masculine: del tío."
+    },
+    {
+     "t": "de",
+     "why": "The article stays: de la abuela."
+    }
+   ]
+  },
+  {
+   "id": "d-s6-2",
+   "unit": "s6",
+   "tag": "s-de",
+   "prompt": "Es el auto ___ tío.",
+   "hint": "‘It's my uncle's car.’",
+   "options": [
+    {
+     "t": "del",
+     "why": "de + el always joins: del.",
+     "ok": true
+    },
+    {
+     "t": "de el",
+     "why": "Said together they become del."
+    },
+    {
+     "t": "de la",
+     "why": "tío is masculine."
+    }
+   ]
+  },
+  {
+   "id": "d-s6-3",
+   "unit": "s6",
+   "tag": "s-age",
+   "prompt": "___ treinta años.",
+   "hint": "‘I'm thirty.’",
+   "options": [
+    {
+     "t": "Tengo",
+     "why": "You ‘have’ years.",
+     "ok": true
+    },
+    {
+     "t": "Soy",
+     "why": "English makes you want ‘I am’. Age uses tener."
+    },
+    {
+     "t": "Estoy",
+     "why": "estar is for how or where you are."
+    }
+   ]
+  },
+  {
+   "id": "d-s6-4",
+   "unit": "s6",
+   "tag": "s-possessive",
+   "prompt": "___ primos viven en Mendoza.",
+   "hint": "‘My cousins live in Mendoza.’",
+   "options": [
+    {
+     "t": "Mis",
+     "why": "Several cousins: mis.",
+     "ok": true
+    },
+    {
+     "t": "Mi",
+     "why": "mi is for one: mi primo."
+    },
+    {
+     "t": "Mí",
+     "why": "mí with an accent is ‘me’ after a preposition: para mí."
+    }
+   ]
+  },
+  {
+   "id": "d-s7-1",
+   "unit": "s7",
+   "tag": "s-time",
+   "prompt": "Comemos ___ dos.",
+   "hint": "‘We eat at two.’",
+   "options": [
+    {
+     "t": "a las",
+     "why": "‘At’ a time: a las.",
+     "ok": true
+    },
+    {
+     "t": "son las",
+     "why": "son las dos = it is two o'clock."
+    },
+    {
+     "t": "en las",
+     "why": "‘At’ a time is a, not en."
+    }
+   ]
+  },
+  {
+   "id": "d-s7-2",
+   "unit": "s7",
+   "tag": "s-time",
+   "prompt": "Vienen ___ domingo.",
+   "hint": "‘They're coming on Sunday.’",
+   "options": [
+    {
+     "t": "el",
+     "why": "‘On’ a day is just el.",
+     "ok": true
+    },
+    {
+     "t": "en",
+     "why": "English ‘on’ isn't translated: el domingo."
+    },
+    {
+     "t": "los",
+     "why": "los domingos = every Sunday."
+    }
+   ]
+  },
+  {
+   "id": "d-s7-3",
+   "unit": "s7",
+   "tag": "s-reflexive",
+   "prompt": "El bebé ___ despierta a las seis.",
+   "hint": "‘The baby wakes up at six.’",
+   "options": [
+    {
+     "t": "se",
+     "why": "He wakes (himself) up: se.",
+     "ok": true
+    },
+    {
+     "t": "me",
+     "why": "me is for yo: me despierto."
+    },
+    {
+     "t": "lo",
+     "why": "lo despierta = she wakes him up."
+    }
+   ]
+  },
+  {
+   "id": "d-s7-4",
+   "unit": "s7",
+   "tag": "s-time",
+   "prompt": "___ la una.",
+   "hint": "‘It's one o'clock.’",
+   "options": [
+    {
+     "t": "Es",
+     "why": "One is singular.",
+     "ok": true
+    },
+    {
+     "t": "Son",
+     "why": "From two on: son las dos."
+    },
+    {
+     "t": "Está",
+     "why": "The time uses ser."
+    }
+   ]
+  },
+  {
+   "id": "d-s8-1",
+   "unit": "s8",
+   "tag": "s-future",
+   "prompt": "Mañana ___ al mar.",
+   "hint": "‘Tomorrow we're going to go to the sea.’",
+   "options": [
+    {
+     "t": "vamos a ir",
+     "why": "vamos + a + infinitive.",
+     "ok": true
+    },
+    {
+     "t": "fuimos",
+     "why": "That's the past: we went."
+    },
+    {
+     "t": "vamos ir",
+     "why": "The a is missing: vamos a ir."
+    }
+   ]
+  },
+  {
+   "id": "d-s8-2",
+   "unit": "s8",
+   "tag": "s-future",
+   "prompt": "Voy ___ trabajar.",
+   "hint": "‘I'm going to work.’",
+   "options": [
+    {
+     "t": "a",
+     "why": "ir + a + infinitive.",
+     "ok": true
+    },
+    {
+     "t": "de",
+     "why": "Only a: voy a trabajar."
+    },
+    {
+     "t": "que",
+     "why": "que goes with tener: tengo que trabajar."
+    }
+   ]
+  },
+  {
+   "id": "d-s8-3",
+   "unit": "s8",
+   "tag": "s-ir-venir",
+   "prompt": "— ¿Venís? — ¡Ya ___!",
+   "hint": "‘Are you coming?’ ‘I'm coming!’",
+   "options": [
+    {
+     "t": "voy",
+     "why": "You're moving towards the other person: ir.",
+     "ok": true
+    },
+    {
+     "t": "vengo",
+     "why": "English ‘I'm coming’ tempts you. From where you are, you go."
+    },
+    {
+     "t": "viene",
+     "why": "viene = he or she is coming."
+    }
+   ]
+  },
+  {
+   "id": "d-s9-1",
+   "unit": "s9",
+   "tag": "s-hay",
+   "prompt": "¿___ leche?",
+   "hint": "‘Is there any milk?’",
+   "options": [
+    {
+     "t": "Hay",
+     "why": "‘Is there any’ = hay.",
+     "ok": true
+    },
+    {
+     "t": "Está",
+     "why": "está is for a particular thing: ¿Dónde está la leche?"
+    },
+    {
+     "t": "Es",
+     "why": "es says what something is."
+    }
+   ]
+  },
+  {
+   "id": "d-s9-2",
+   "unit": "s9",
+   "tag": "s-hay",
+   "prompt": "Las llaves ___ en la mesa.",
+   "hint": "‘The keys are on the table.’",
+   "options": [
+    {
+     "t": "están",
+     "why": "Where particular things are: estar.",
+     "ok": true
+    },
+    {
+     "t": "hay",
+     "why": "hay introduces something new: hay una llave en la mesa."
+    },
+    {
+     "t": "son",
+     "why": "son says what they are, not where."
+    }
+   ]
+  },
+  {
+   "id": "d-s9-3",
+   "unit": "s9",
+   "tag": "s-imperative",
+   "prompt": "___ la puerta, porfa.",
+   "hint": "‘Open the door’, to one person.",
+   "options": [
+    {
+     "t": "Abrí",
+     "why": "abrir minus -r, stress at the end.",
+     "ok": true
+    },
+    {
+     "t": "Abre",
+     "why": "That's the tú command. In Argentina: abrí."
+    },
+    {
+     "t": "Abrir",
+     "why": "The infinitive isn't used as a command here."
+    }
+   ]
+  },
+  {
+   "id": "d-s9-4",
+   "unit": "s9",
+   "tag": "s-imperative",
+   "prompt": "¡___ acá!",
+   "hint": "‘Come here!’, to two people.",
+   "options": [
+    {
+     "t": "Vengan",
+     "why": "Ustedes: vengan.",
+     "ok": true
+    },
+    {
+     "t": "Vení",
+     "why": "vení is for one person."
+    },
+    {
+     "t": "Vienen",
+     "why": "vienen = they are coming."
+    }
+   ]
+  },
+  {
+   "id": "d-s10-1",
+   "unit": "s10",
+   "tag": "s-can",
+   "prompt": "Tiene ___ comer.",
+   "hint": "‘He has to eat.’",
+   "options": [
+    {
+     "t": "que",
+     "why": "tener que + infinitive.",
+     "ok": true
+    },
+    {
+     "t": "a",
+     "why": "a goes with ir: va a comer."
+    },
+    {
+     "t": "de",
+     "why": "Not de: tiene que."
+    }
+   ]
+  },
+  {
+   "id": "d-s10-2",
+   "unit": "s10",
+   "tag": "s-can",
+   "prompt": "No ___ ir mañana.",
+   "hint": "‘I can't go tomorrow.’",
+   "options": [
+    {
+     "t": "puedo",
+     "why": "poder: yo puedo.",
+     "ok": true
+    },
+    {
+     "t": "sé",
+     "why": "sé = I know how. This is about being able to on the day."
+    },
+    {
+     "t": "puede",
+     "why": "puede = he or she can."
+    }
+   ]
+  },
+  {
+   "id": "d-s10-3",
+   "unit": "s10",
+   "tag": "s-ya",
+   "prompt": "___ no camina.",
+   "hint": "‘He isn't walking yet.’",
+   "options": [
+    {
+     "t": "Todavía",
+     "why": "todavía no = not yet.",
+     "ok": true
+    },
+    {
+     "t": "Ya",
+     "why": "ya no camina = he doesn't walk any more. Very different!"
+    },
+    {
+     "t": "Nunca",
+     "why": "nunca = never."
+    }
+   ]
+  },
+  {
+   "id": "d-s11-1",
+   "unit": "s11",
+   "tag": "s-doler",
+   "prompt": "Me ___ los pies.",
+   "hint": "‘My feet hurt.’",
+   "options": [
+    {
+     "t": "duelen",
+     "why": "Several things hurt.",
+     "ok": true
+    },
+    {
+     "t": "duele",
+     "why": "duele is for one: me duele el pie."
+    },
+    {
+     "t": "duelo",
+     "why": "The feet do the hurting, not you."
+    }
+   ]
+  },
+  {
+   "id": "d-s11-2",
+   "unit": "s11",
+   "tag": "s-doler",
+   "prompt": "Me duele ___ cabeza.",
+   "hint": "‘My head hurts.’",
+   "options": [
+    {
+     "t": "la",
+     "why": "me already says whose head.",
+     "ok": true
+    },
+    {
+     "t": "mi",
+     "why": "English says ‘my’. Spanish says la, because me is there."
+    },
+    {
+     "t": "el",
+     "why": "cabeza is feminine."
+    }
+   ]
+  },
+  {
+   "id": "d-s11-3",
+   "unit": "s11",
+   "tag": "s-hace",
+   "prompt": "Hace dos días que ___.",
+   "hint": "‘He's been coughing for two days.’",
+   "options": [
+    {
+     "t": "tose",
+     "why": "It's still going on, so the present.",
+     "ok": true
+    },
+    {
+     "t": "tosió",
+     "why": "That's finished: he coughed."
+    },
+    {
+     "t": "tosiendo",
+     "why": "You'd need está: está tosiendo."
+    }
+   ]
+  },
+  {
+   "id": "d-s12-1",
+   "unit": "s12",
+   "tag": "s-imp-pronoun",
+   "prompt": "¿La cebolla? ___.",
+   "hint": "‘The onion? Cut it.’",
+   "options": [
+    {
+     "t": "Cortala",
+     "why": "Command, then la on the end.",
+     "ok": true
+    },
+    {
+     "t": "La cortá",
+     "why": "In front only with ‘don't’: no la cortes."
+    },
+    {
+     "t": "Cortalo",
+     "why": "cebolla is feminine, so la."
+    }
+   ]
+  },
+  {
+   "id": "d-s12-2",
+   "unit": "s12",
+   "tag": "s-imp-pronoun",
+   "prompt": "No ___ pongas.",
+   "hint": "‘Don't put it in’ (la sal).",
+   "options": [
+    {
+     "t": "la",
+     "why": "With ‘don't’, the pronoun goes in front.",
+     "ok": true
+    },
+    {
+     "t": "lo",
+     "why": "sal is feminine: la sal."
+    },
+    {
+     "t": "le",
+     "why": "le is for ‘to him’ or ‘to it’."
+    }
+   ]
+  },
+  {
+   "id": "d-s12-3",
+   "unit": "s12",
+   "tag": "s-por-para",
+   "prompt": "Gracias ___ la comida.",
+   "hint": "‘Thank you for the food.’",
+   "options": [
+    {
+     "t": "por",
+     "why": "Thanks look back at something received: por.",
+     "ok": true
+    },
+    {
+     "t": "para",
+     "why": "para looks forward: esto es para la comida."
+    },
+    {
+     "t": "de",
+     "why": "gracias de isn't used with a noun."
+    }
+   ]
+  },
+  {
+   "id": "d-s12-4",
+   "unit": "s12",
+   "tag": "s-por-para",
+   "prompt": "Esto es ___ vos.",
+   "hint": "‘This is for you.’",
+   "options": [
+    {
+     "t": "para",
+     "why": "Meant for someone: para.",
+     "ok": true
+    },
+    {
+     "t": "por",
+     "why": "por vos = because of you, for your sake."
+    },
+    {
+     "t": "a",
+     "why": "a vos goes with verbs: te llamo a vos."
+    }
+   ]
+  },
+  {
+   "id": "d-s13-1",
+   "unit": "s13",
+   "tag": "s-polite",
+   "prompt": "___ un café, por favor.",
+   "hint": "The polite way to order from a stranger.",
+   "options": [
+    {
+     "t": "Quería",
+     "why": "Soft and polite: I'd like.",
+     "ok": true
+    },
+    {
+     "t": "Quiero",
+     "why": "Correct, but blunt with a stranger."
+    },
+    {
+     "t": "Querés",
+     "why": "That's you: ¿Querés un café?"
+    }
+   ]
+  },
+  {
+   "id": "d-s13-2",
+   "unit": "s13",
+   "tag": "s-directions",
+   "prompt": "Seguí ___.",
+   "hint": "‘Go straight on.’",
+   "options": [
+    {
+     "t": "derecho",
+     "why": "derecho = straight on.",
+     "ok": true
+    },
+    {
+     "t": "derecha",
+     "why": "a la derecha = to the right. One letter, wrong street."
+    },
+    {
+     "t": "cerca",
+     "why": "cerca = near."
+    }
+   ]
+  },
+  {
+   "id": "d-s13-3",
+   "unit": "s13",
+   "tag": "s-directions",
+   "prompt": "Doblá ___ izquierda.",
+   "hint": "‘Turn left.’",
+   "options": [
+    {
+     "t": "a la",
+     "why": "a la izquierda, a la derecha.",
+     "ok": true
+    },
+    {
+     "t": "en la",
+     "why": "en la esquina = on the corner."
+    },
+    {
+     "t": "la",
+     "why": "You need a: a la izquierda."
+    }
+   ]
+  },
+  {
+   "id": "d-s14-1",
+   "unit": "s14",
+   "tag": "s-imp-pret",
+   "prompt": "Todos los veranos ___ al mar.",
+   "hint": "‘Every summer we used to go to the sea.’",
+   "options": [
+    {
+     "t": "íbamos",
+     "why": "A habit: imperfect.",
+     "ok": true
+    },
+    {
+     "t": "fuimos",
+     "why": "fuimos = we went, once."
+    },
+    {
+     "t": "vamos",
+     "why": "vamos = we go, now."
+    }
+   ]
+  },
+  {
+   "id": "d-s14-2",
+   "unit": "s14",
+   "tag": "s-imp-pret",
+   "prompt": "Ayer ___ al parque.",
+   "hint": "‘Yesterday we went to the park.’ Once.",
+   "options": [
+    {
+     "t": "fuimos",
+     "why": "One finished trip.",
+     "ok": true
+    },
+    {
+     "t": "íbamos",
+     "why": "That's a habit: we used to go."
+    },
+    {
+     "t": "vamos a ir",
+     "why": "That's the future."
+    }
+   ]
+  },
+  {
+   "id": "d-s14-3",
+   "unit": "s14",
+   "tag": "s-imperfect",
+   "prompt": "Cuando ___ chica, vivía acá.",
+   "hint": "‘When I was little, I lived here.’",
+   "options": [
+    {
+     "t": "era",
+     "why": "Background in the past: imperfect of ser.",
+     "ok": true
+    },
+    {
+     "t": "fui",
+     "why": "fui is for finished events."
+    },
+    {
+     "t": "soy",
+     "why": "soy = I am."
+    }
+   ]
+  },
+  {
+   "id": "d-s15-1",
+   "unit": "s15",
+   "tag": "s-que",
+   "prompt": "Creo ___ tenés razón.",
+   "hint": "‘I think you're right.’",
+   "options": [
+    {
+     "t": "que",
+     "why": "You can't leave it out.",
+     "ok": true
+    },
+    {
+     "t": "qué",
+     "why": "qué with an accent asks ‘what’."
+    },
+    {
+     "t": "de",
+     "why": "creo que, not creo de."
+    }
+   ]
+  },
+  {
+   "id": "d-s15-2",
+   "unit": "s15",
+   "tag": "s-compare",
+   "prompt": "Este es ___ lindo.",
+   "hint": "‘This one's nicer.’",
+   "options": [
+    {
+     "t": "más",
+     "why": "más = more.",
+     "ok": true
+    },
+    {
+     "t": "muy",
+     "why": "muy lindo = very nice. No comparison."
+    },
+    {
+     "t": "mejor",
+     "why": "mejor already means ‘better’ on its own."
+    }
+   ]
+  },
+  {
+   "id": "d-s15-3",
+   "unit": "s15",
+   "tag": "s-compare",
+   "prompt": "Es más grande ___ nuestra casa.",
+   "hint": "‘It's bigger than our house.’",
+   "options": [
+    {
+     "t": "que",
+     "why": "‘Than’ is que.",
+     "ok": true
+    },
+    {
+     "t": "de",
+     "why": "de is for ‘the most … in’: el más grande del mundo."
+    },
+    {
+     "t": "como",
+     "why": "como goes with tan: tan grande como."
+    }
+   ]
+  },
+  {
+   "id": "d-s16-1",
+   "unit": "s16",
+   "tag": "s-wish",
+   "prompt": "¡Que te ___!",
+   "hint": "‘Get well soon!’",
+   "options": [
+    {
+     "t": "mejores",
+     "why": "After que in a wish, -ar verbs take -e.",
+     "ok": true
+    },
+    {
+     "t": "mejorás",
+     "why": "That's a statement: you're getting better."
+    },
+    {
+     "t": "mejorar",
+     "why": "The infinitive can't carry the wish."
+    }
+   ]
+  },
+  {
+   "id": "d-s16-2",
+   "unit": "s16",
+   "tag": "s-if-when",
+   "prompt": "Cuando ___, hacemos asado.",
+   "hint": "‘When you come, we'll make a barbecue.’ (you all)",
+   "options": [
+    {
+     "t": "vengan",
+     "why": "Cuando about the future takes the subjunctive.",
+     "ok": true
+    },
+    {
+     "t": "vienen",
+     "why": "That's for habits, or after si."
+    },
+    {
+     "t": "van a venir",
+     "why": "English doesn't say ‘when you will come’ either."
+    }
+   ]
+  },
+  {
+   "id": "d-s16-3",
+   "unit": "s16",
+   "tag": "s-if-when",
+   "prompt": "Si ___, hacemos asado.",
+   "hint": "‘If you come, we'll make a barbecue.’ (you all)",
+   "options": [
+    {
+     "t": "vienen",
+     "why": "After si, the normal present.",
+     "ok": true
+    },
+    {
+     "t": "vengan",
+     "why": "Tempting, but after si it's never this form."
+    },
+    {
+     "t": "van a venir",
+     "why": "Use the simple present: si vienen."
+    }
+   ]
   }
  ],
  "dialogues": [
@@ -1899,8 +6775,8 @@
     {
      "who": "{me}",
      "me": true,
-     "t": "Está muy bien. Está durmiendo.",
-     "en": "He's very well. He's sleeping."
+     "t": "Está muy bien, gracias.",
+     "en": "He's very well, thank you."
     }
    ],
    "questions": [
@@ -2002,8 +6878,8 @@
     {
      "who": "{me}",
      "me": true,
-     "t": "Se llama {child}. Tiene seis meses.",
-     "en": "His name is {CHILD}. He's six months old."
+     "t": "Se llama {child}. Tiene {age}.",
+     "en": "His name is {CHILD}. He's {AGE} old."
     },
     {
      "who": "Abuela",
@@ -2409,6 +7285,1779 @@
      "why": "Toman goes with ustedes: more than one person."
     }
    ]
+  },
+  {
+   "id": "dl-s5",
+   "unit": "s5",
+   "title": "Meeting a cousin",
+   "lines": [
+    {
+     "who": "Prima",
+     "t": "¡Hola! ¿De dónde sos?",
+     "en": "Hi! Where are you from?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Soy de Inglaterra. ¿Y vos?",
+     "en": "I'm from England. And you?"
+    },
+    {
+     "who": "Prima",
+     "t": "Yo soy de Rosario, pero vivo en Buenos Aires. ¿De qué trabajás?",
+     "en": "I'm from Rosario, but I live in Buenos Aires. What do you do?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Trabajo en una oficina.",
+     "en": "I work in an office."
+    },
+    {
+     "who": "Prima",
+     "t": "Yo soy maestra. Tengo treinta chicos en el grado. ¡Una locura!",
+     "en": "I'm a teacher. I have thirty kids in my class. It's madness!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué lindo! ¿Tenés hijos?",
+     "en": "How lovely! Do you have children?"
+    },
+    {
+     "who": "Prima",
+     "t": "No, ¡con treinta me alcanza! ¿Y ustedes?",
+     "en": "No, thirty is enough for me! And you two?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Tenemos un hijo.",
+     "en": "We have a son."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does she do?",
+     "options": [
+      "She's a teacher",
+      "She works in an office",
+      "She looks after her children"
+     ],
+     "answer": 0,
+     "why": "Soy maestra = I'm a (primary school) teacher."
+    },
+    {
+     "q": "¡Con treinta me alcanza! means…",
+     "options": [
+      "thirty is enough for me",
+      "I'm thirty",
+      "I want thirty"
+     ],
+     "answer": 0,
+     "why": "alcanza = it's enough. She's joking about her class."
+    }
+   ]
+  },
+  {
+   "id": "dl-s5b",
+   "unit": "s5",
+   "title": "Who's that in the photo?",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Quién es ese?",
+     "en": "Who's that?"
+    },
+    {
+     "who": "Tía",
+     "t": "Es mi hermano, Martín.",
+     "en": "That's my brother, Martín."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Y quién es esa?",
+     "en": "And who's she?"
+    },
+    {
+     "who": "Tía",
+     "t": "Su mujer, Caro. Viven en Mendoza.",
+     "en": "His wife, Caro. They live in Mendoza."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No conozco a Caro. ¿Cuándo vienen?",
+     "en": "I don't know Caro. When are they coming?"
+    },
+    {
+     "who": "Tía",
+     "t": "El domingo. ¡Comemos todos juntos!",
+     "en": "On Sunday. We're all eating together!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué lindo! ¿Dónde está el baño?",
+     "en": "How lovely! Where's the bathroom?"
+    },
+    {
+     "who": "Tía",
+     "t": "Al fondo a la derecha. ¡Como siempre!",
+     "en": "At the back, on the right. As always!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who is Caro?",
+     "options": [
+      "Martín's wife",
+      "The aunt's sister",
+      "A cousin"
+     ],
+     "answer": 0,
+     "why": "su mujer = his wife."
+    },
+    {
+     "q": "Al fondo a la derecha is…",
+     "options": [
+      "the classic answer about any toilet",
+      "the way to Mendoza",
+      "a kind of cake"
+     ],
+     "answer": 0,
+     "why": "At the back on the right. A running joke all over the Spanish-speaking world."
+    }
+   ]
+  },
+  {
+   "id": "dl-s6",
+   "unit": "s6",
+   "title": "Brothers and sisters",
+   "lines": [
+    {
+     "who": "Tía",
+     "t": "¿Tenés hermanos?",
+     "en": "Do you have any brothers or sisters?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, tengo un hermano y una hermana.",
+     "en": "Yes, I have a brother and a sister."
+    },
+    {
+     "who": "Tía",
+     "t": "¿Y cuántos años tiene tu hermano?",
+     "en": "And how old is your brother?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Tiene treinta años.",
+     "en": "He's thirty."
+    },
+    {
+     "who": "Tía",
+     "t": "¿Y tus papás? ¿Dónde viven?",
+     "en": "And your parents? Where do they live?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Mis padres están en Inglaterra.",
+     "en": "My parents are in England."
+    },
+    {
+     "who": "Tía",
+     "t": "¡Que vengan a visitarnos! Acá hay lugar para todos.",
+     "en": "They should come and visit us! There's room for everyone here."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué lindo! Gracias.",
+     "en": "How lovely! Thank you."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does she suggest?",
+     "options": [
+      "That your parents visit",
+      "That you go to England",
+      "That you phone them"
+     ],
+     "answer": 0,
+     "why": "¡Que vengan! = let them come!"
+    },
+    {
+     "q": "hermanos means…",
+     "options": [
+      "brothers, or brothers and sisters",
+      "only brothers",
+      "cousins"
+     ],
+     "answer": 0,
+     "why": "The masculine plural covers a mixed group. So hijos is ‘children’, too."
+    }
+   ]
+  },
+  {
+   "id": "dl-s6b",
+   "unit": "s6",
+   "title": "Whose are these?",
+   "lines": [
+    {
+     "who": "Abuela",
+     "t": "¿De quién es este gorro?",
+     "en": "Whose is this hat?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Es del bebé.",
+     "en": "It's the baby's."
+    },
+    {
+     "who": "Abuela",
+     "t": "¿Y estas llaves?",
+     "en": "And these keys?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Son del tío.",
+     "en": "They're my uncle's."
+    },
+    {
+     "who": "Abuela",
+     "t": "¡Otra vez se las olvidó!",
+     "en": "He's forgotten them again!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Dónde está el tío?",
+     "en": "Where is he?"
+    },
+    {
+     "who": "Abuela",
+     "t": "En la cocina, comiendo. ¡Como siempre!",
+     "en": "In the kitchen, eating. As always!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Nuestro hijo tiene hambre!",
+     "en": "Our son is hungry!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What did the uncle forget?",
+     "options": [
+      "His keys",
+      "His hat",
+      "His lunch"
+     ],
+     "answer": 0,
+     "why": "las llaves = the keys. Se las olvidó = he forgot them."
+    },
+    {
+     "q": "Otra vez means…",
+     "options": [
+      "again",
+      "another day",
+      "never"
+     ],
+     "answer": 0,
+     "why": "Literally ‘another time’."
+    }
+   ]
+  },
+  {
+   "id": "dl-s7",
+   "unit": "s7",
+   "title": "What time on Sunday?",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿A qué hora comemos el domingo?",
+     "en": "What time are we eating on Sunday?"
+    },
+    {
+     "who": "Suegra",
+     "t": "A la una. ¡Pero vengan temprano!",
+     "en": "At one. But come early!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "El bebé duerme a las doce.",
+     "en": "The baby sleeps at twelve."
+    },
+    {
+     "who": "Suegra",
+     "t": "Que duerma acá, en mi cama.",
+     "en": "Let him sleep here, in my bed."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Dale! Llegamos a las once.",
+     "en": "Great! We'll get there at eleven."
+    },
+    {
+     "who": "Suegra",
+     "t": "Perfecto. Tu suegro prende el fuego a las diez.",
+     "en": "Perfect. Your father-in-law lights the fire at ten."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿A las diez? ¡Es muy temprano!",
+     "en": "At ten? That's very early!"
+    },
+    {
+     "who": "Suegra",
+     "t": "El asado no se apura, querida.",
+     "en": "You don't rush an asado, dear."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What happens at ten?",
+     "options": [
+      "The fire is lit",
+      "You arrive",
+      "You eat"
+     ],
+     "answer": 0,
+     "why": "prende el fuego = lights the fire. Lunch at one needs a ten o'clock fire."
+    },
+    {
+     "q": "El asado no se apura means…",
+     "options": [
+      "a barbecue can't be rushed",
+      "the barbecue is ready",
+      "hurry up"
+     ],
+     "answer": 0,
+     "why": "apurarse = to hurry. A house rule."
+    }
+   ]
+  },
+  {
+   "id": "dl-s7b",
+   "unit": "s7",
+   "title": "The neighbour asks",
+   "lines": [
+    {
+     "who": "Vecina",
+     "t": "¿A qué hora se despierta el bebé?",
+     "en": "What time does the baby wake up?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Se despierta a las seis.",
+     "en": "He wakes up at six."
+    },
+    {
+     "who": "Vecina",
+     "t": "¡Uy! ¿Y vos dormís algo?",
+     "en": "Oh! And do you get any sleep?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Un poco. Me acuesto temprano.",
+     "en": "A little. I go to bed early."
+    },
+    {
+     "who": "Vecina",
+     "t": "¿Y trabajás todos los días?",
+     "en": "And do you work every day?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Trabajo de lunes a viernes.",
+     "en": "I work Monday to Friday."
+    },
+    {
+     "who": "Vecina",
+     "t": "Entonces vení a tomar unos mates el sábado.",
+     "en": "Then come round for some mate on Saturday."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Dale! ¿A qué hora?",
+     "en": "Great! What time?"
+    },
+    {
+     "who": "Vecina",
+     "t": "Cuando quieras. Estoy siempre.",
+     "en": "Whenever you like. I'm always here."
+    }
+   ],
+   "questions": [
+    {
+     "q": "When are you invited?",
+     "options": [
+      "Saturday, any time",
+      "Friday at six",
+      "Every day"
+     ],
+     "answer": 0,
+     "why": "el sábado, and cuando quieras = whenever you like."
+    },
+    {
+     "q": "¿Y vos dormís algo? What does algo add?",
+     "options": [
+      "‘At all’, ‘any’",
+      "‘Well’",
+      "‘Late’"
+     ],
+     "answer": 0,
+     "why": "algo = something: do you sleep something, at all?"
+    }
+   ]
+  },
+  {
+   "id": "dl-s8",
+   "unit": "s8",
+   "title": "A Sunday in the park",
+   "lines": [
+    {
+     "who": "Cuñado",
+     "t": "¿Qué van a hacer el domingo?",
+     "en": "What are you two doing on Sunday?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Vamos a ir al parque. ¿Quieren venir con nosotros?",
+     "en": "We're going to the park. Do you want to come with us?"
+    },
+    {
+     "who": "Cuñado",
+     "t": "¡Qué buena idea! ¿A qué hora?",
+     "en": "Great idea! What time?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "A las diez de la mañana.",
+     "en": "At ten in the morning."
+    },
+    {
+     "who": "Cuñado",
+     "t": "Yo llevo la carne.",
+     "en": "I'll bring the meat."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Dale! Nosotros llevamos el postre.",
+     "en": "Great! We'll bring the dessert."
+    },
+    {
+     "who": "Cuñado",
+     "t": "Y un gorro para el bebé, que va a hacer calor.",
+     "en": "And a hat for the baby, it's going to be hot."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, no te preocupes. ¡Nos vemos el domingo!",
+     "en": "Yes, don't worry. See you on Sunday!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What are you bringing?",
+     "options": [
+      "The dessert",
+      "The meat",
+      "A hat for him"
+     ],
+     "answer": 0,
+     "why": "Nosotros llevamos el postre. He brings the meat."
+    },
+    {
+     "q": "Va a hacer calor means…",
+     "options": [
+      "it's going to be hot",
+      "he's going to be hungry",
+      "it's going to rain"
+     ],
+     "answer": 0,
+     "why": "hace calor = it's hot. Literally ‘it makes heat’."
+    }
+   ]
+  },
+  {
+   "id": "dl-s8b",
+   "unit": "s8",
+   "title": "Not tomorrow",
+   "lines": [
+    {
+     "who": "Tío",
+     "t": "¿Vienen a casa mañana a la noche?",
+     "en": "Are you coming to our place tomorrow night?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Mañana no puedo, trabajo.",
+     "en": "I can't tomorrow, I'm working."
+    },
+    {
+     "who": "Tío",
+     "t": "¡Qué lástima! ¿Y el viernes?",
+     "en": "What a pity! And Friday?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡El viernes sí! ¿A qué hora vamos?",
+     "en": "Friday, yes! What time should we come?"
+    },
+    {
+     "who": "Tío",
+     "t": "A las nueve. Hacemos pizza a la parrilla.",
+     "en": "At nine. We're making pizza on the grill."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué ganas! Te llamo el jueves.",
+     "en": "I can't wait! I'll call you on Thursday."
+    },
+    {
+     "who": "Tío",
+     "t": "Quedamos así. ¡Un beso al gordo!",
+     "en": "That's agreed. A kiss to the little chubby one!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Gracias! ¡Nos vemos!",
+     "en": "Thanks! See you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "When are you going?",
+     "options": [
+      "Friday at nine",
+      "Tomorrow night",
+      "Thursday"
+     ],
+     "answer": 0,
+     "why": "El viernes, a las nueve."
+    },
+    {
+     "q": "¡Un beso al gordo! Who is that?",
+     "options": [
+      "The baby, affectionately",
+      "The uncle",
+      "The dog"
+     ],
+     "answer": 0,
+     "why": "gordo is a loving nickname in Argentina, for babies, partners and friends of any size."
+    }
+   ]
+  },
+  {
+   "id": "dl-s9",
+   "unit": "s9",
+   "title": "Setting the table",
+   "lines": [
+    {
+     "who": "Suegra",
+     "t": "¡A comer! ¡Ya está!",
+     "en": "Food's up! It's ready!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Te ayudo?",
+     "en": "Can I help you?"
+    },
+    {
+     "who": "Suegra",
+     "t": "Sí, traé los platos y los vasos.",
+     "en": "Yes, bring the plates and the glasses."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Dónde están los vasos? No los encuentro.",
+     "en": "Where are the glasses? I can't find them."
+    },
+    {
+     "who": "Suegra",
+     "t": "Al lado de la heladera, a la derecha.",
+     "en": "Next to the fridge, on the right."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Acá están! ¿Dónde los pongo?",
+     "en": "Here they are! Where should I put them?"
+    },
+    {
+     "who": "Suegra",
+     "t": "En la mesa. ¡Cuidado, la fuente quema!",
+     "en": "On the table. Careful, the dish is hot!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sentate, lo hago yo.",
+     "en": "Sit down, I'll do it."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where are the glasses?",
+     "options": [
+      "Next to the fridge",
+      "On the table",
+      "In the sink"
+     ],
+     "answer": 0,
+     "why": "al lado de la heladera = next to the fridge."
+    },
+    {
+     "q": "¡Ya está! here means…",
+     "options": [
+      "it's ready",
+      "he's already here",
+      "stop it"
+     ],
+     "answer": 0,
+     "why": "You'll hear ya está for ‘done’, ‘ready’ and ‘that's it’."
+    }
+   ]
+  },
+  {
+   "id": "dl-s9b",
+   "unit": "s9",
+   "title": "Where are my keys?",
+   "lines": [
+    {
+     "who": "Suegro",
+     "t": "¿Dónde están mis llaves?",
+     "en": "Where are my keys?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Están en la cocina?",
+     "en": "Are they in the kitchen?"
+    },
+    {
+     "who": "Suegro",
+     "t": "No, ahí no hay nada.",
+     "en": "No, there's nothing there."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Están abajo de la silla?",
+     "en": "Are they under the chair?"
+    },
+    {
+     "who": "Suegro",
+     "t": "Tampoco.",
+     "en": "Not there either."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Ah! ¡Las tiene el bebé!",
+     "en": "Ah! The baby's got them!"
+    },
+    {
+     "who": "Suegro",
+     "t": "¡Vení acá, ladrón! ¡Dame las llaves!",
+     "en": "Come here, you thief! Give me the keys!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡No las quiere dar!",
+     "en": "He doesn't want to give them up!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where were the keys?",
+     "options": [
+      "The baby had them",
+      "Under the chair",
+      "In the kitchen"
+     ],
+     "answer": 0,
+     "why": "Las tiene el bebé = the baby has them."
+    },
+    {
+     "q": "What does Tampoco mean?",
+     "options": [
+      "Not there either",
+      "Maybe",
+      "Also"
+     ],
+     "answer": 0,
+     "why": "The negative of también: neither."
+    }
+   ]
+  },
+  {
+   "id": "dl-s10",
+   "unit": "s10",
+   "title": "The babysitter",
+   "lines": [
+    {
+     "who": "Tía",
+     "t": "¡Vayan tranquilos! Yo lo cuido.",
+     "en": "Off you go, relax! I'll look after him."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Gracias! Tiene que comer a las seis.",
+     "en": "Thank you! He has to eat at six."
+    },
+    {
+     "who": "Tía",
+     "t": "¿Y qué come?",
+     "en": "And what does he eat?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Come frutas. La mamadera está en la heladera.",
+     "en": "He eats fruit. His bottle is in the fridge."
+    },
+    {
+     "who": "Tía",
+     "t": "¿A qué hora se duerme?",
+     "en": "What time does he fall asleep?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "A las siete. Quiere el chupete y un cuento.",
+     "en": "At seven. He wants his dummy and a story."
+    },
+    {
+     "who": "Tía",
+     "t": "No te preocupes. ¡Crié cuatro!",
+     "en": "Don't worry. I raised four!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Muchas gracias!",
+     "en": "Thank you very much!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What happens at six?",
+     "options": [
+      "He eats",
+      "He falls asleep",
+      "You get back"
+     ],
+     "answer": 0,
+     "why": "Tiene que comer a las seis. Sleep is at seven."
+    },
+    {
+     "q": "¡Crié cuatro! means…",
+     "options": [
+      "I raised four children",
+      "I'm coming at four",
+      "I've got four left"
+     ],
+     "answer": 0,
+     "why": "criar = to bring up children."
+    }
+   ]
+  },
+  {
+   "id": "dl-s10b",
+   "unit": "s10",
+   "title": "Is he walking yet?",
+   "lines": [
+    {
+     "who": "Abuelo",
+     "t": "¿Ya camina el nene?",
+     "en": "Is the little one walking yet?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Todavía no camina. ¡Gatea por todos lados!",
+     "en": "Not yet. He crawls everywhere!"
+    },
+    {
+     "who": "Abuelo",
+     "t": "¿Y dientes?",
+     "en": "And teeth?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Sí, le salió un diente!",
+     "en": "Yes, he's got a tooth!"
+    },
+    {
+     "who": "Abuelo",
+     "t": "¡Bárbaro! Ya puede comer asado.",
+     "en": "Brilliant! He can eat asado now."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Todavía no, abuelo!",
+     "en": "Not yet, grandpa!"
+    },
+    {
+     "who": "Abuelo",
+     "t": "Vení, campeón, vamos a jugar a la pelota.",
+     "en": "Come on, champ, let's play ball."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Le gusta mucho la música.",
+     "en": "He really likes music."
+    },
+    {
+     "who": "Abuelo",
+     "t": "¡Entonces le canto un tango!",
+     "en": "Then I'll sing him a tango!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does grandpa want to give him?",
+     "options": [
+      "Barbecue",
+      "A ball",
+      "A guitar"
+     ],
+     "answer": 0,
+     "why": "Ya puede comer asado: he can eat asado now."
+    },
+    {
+     "q": "What will he sing?",
+     "options": [
+      "A tango",
+      "A lullaby",
+      "The football anthem"
+     ],
+     "answer": 0,
+     "why": "le canto un tango."
+    }
+   ]
+  },
+  {
+   "id": "dl-s11",
+   "unit": "s11",
+   "title": "The baby has a temperature",
+   "lines": [
+    {
+     "who": "Abuela",
+     "t": "¿Qué le pasa al bebé? ¿Por qué llora?",
+     "en": "What's wrong with the baby? Why is he crying?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Tiene fiebre. No durmió bien.",
+     "en": "He has a temperature. He didn't sleep well."
+    },
+    {
+     "who": "Abuela",
+     "t": "¡Pobrecito! ¿Fueron al médico?",
+     "en": "Poor little thing! Have you been to the doctor?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Vamos a ir mañana a la mañana.",
+     "en": "We're going tomorrow morning."
+    },
+    {
+     "who": "Abuela",
+     "t": "Dale mucha agua, y que descanse.",
+     "en": "Give him lots of water, and let him rest."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, abuela. Está durmiendo.",
+     "en": "Yes, grandma. He's sleeping."
+    },
+    {
+     "who": "Abuela",
+     "t": "Yo llevo una sopita. ¡La sopa cura todo!",
+     "en": "I'll bring some soup. Soup cures everything!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Gracias, abuela!",
+     "en": "Thank you, grandma!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "When are you seeing the doctor?",
+     "options": [
+      "Tomorrow morning",
+      "You already went",
+      "Tonight"
+     ],
+     "answer": 0,
+     "why": "mañana a la mañana = tomorrow in the morning. Yes, twice."
+    },
+    {
+     "q": "Dale here means…",
+     "options": [
+      "give him",
+      "go on!",
+      "OK"
+     ],
+     "answer": 0,
+     "why": "dar + le: give him. Same spelling as the famous ¡Dale!, different job."
+    }
+   ]
+  },
+  {
+   "id": "dl-s11b",
+   "unit": "s11",
+   "title": "At the chemist's",
+   "lines": [
+    {
+     "who": "Farmacéutica",
+     "t": "Buen día. ¿Qué necesita?",
+     "en": "Good morning. What do you need?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Hola. Me duele la cabeza.",
+     "en": "Hello. My head hurts."
+    },
+    {
+     "who": "Farmacéutica",
+     "t": "¿Tiene fiebre?",
+     "en": "Do you have a temperature?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No, pero no me siento bien.",
+     "en": "No, but I don't feel well."
+    },
+    {
+     "who": "Farmacéutica",
+     "t": "Tome esto cada ocho horas, después de comer.",
+     "en": "Take this every eight hours, after eating."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Perdón, no entendí. Más despacio, por favor.",
+     "en": "Sorry, I didn't understand. Slower, please."
+    },
+    {
+     "who": "Farmacéutica",
+     "t": "Cada ocho horas. A la mañana, a la tarde y a la noche.",
+     "en": "Every eight hours. Morning, afternoon and night."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Cada ocho horas. ¡Muchas gracias!",
+     "en": "Every eight hours. Thank you very much!"
+    },
+    {
+     "who": "Farmacéutica",
+     "t": "¡Que se mejore!",
+     "en": "Get well soon!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "How often do you take it?",
+     "options": [
+      "Every eight hours",
+      "Eight times a day",
+      "At eight o'clock"
+     ],
+     "answer": 0,
+     "why": "cada ocho horas = every eight hours."
+    },
+    {
+     "q": "Why tome and mejore, not tomá and mejores?",
+     "options": [
+      "She's using usted",
+      "She's talking about someone else",
+      "It's the past"
+     ],
+     "answer": 0,
+     "why": "A chemist speaking to a stranger may use usted."
+    }
+   ]
+  },
+  {
+   "id": "dl-s12",
+   "unit": "s12",
+   "title": "The empanadas",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Abuela, ¿cómo hacés las empanadas?",
+     "en": "Grandma, how do you make the empanadas?"
+    },
+    {
+     "who": "Abuela",
+     "t": "Primero cortás la cebolla, bien chiquita.",
+     "en": "First you cut the onion, really small."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Y después?",
+     "en": "And then?"
+    },
+    {
+     "who": "Abuela",
+     "t": "Después la carne, un huevo y aceitunas.",
+     "en": "Then the meat, an egg and olives."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Cuánta sal pongo?",
+     "en": "How much salt should I put in?"
+    },
+    {
+     "who": "Abuela",
+     "t": "A ojo, mi amor. Probá un poquito.",
+     "en": "By eye, my love. Try a little bit."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué rico! ¡Pasame la receta!",
+     "en": "Delicious! Give me the recipe!"
+    },
+    {
+     "who": "Abuela",
+     "t": "¡La receta soy yo!",
+     "en": "I am the recipe!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What goes first?",
+     "options": [
+      "The onion",
+      "The olives",
+      "The egg"
+     ],
+     "answer": 0,
+     "why": "Primero cortás la cebolla."
+    },
+    {
+     "q": "bien chiquita means…",
+     "options": [
+      "really small",
+      "good girl",
+      "very quickly"
+     ],
+     "answer": 0,
+     "why": "bien works as ‘really’ here: cut really small."
+    }
+   ]
+  },
+  {
+   "id": "dl-s12b",
+   "unit": "s12",
+   "title": "My turn to cook",
+   "lines": [
+    {
+     "who": "Suegra",
+     "t": "¿Qué estás cocinando? ¡Huele riquísimo!",
+     "en": "What are you cooking? It smells delicious!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Un pollo al horno.",
+     "en": "Roast chicken."
+    },
+    {
+     "who": "Suegra",
+     "t": "¿Le pusiste ajo?",
+     "en": "Did you put garlic in?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Sí, ajo, cebolla y sal.",
+     "en": "Yes, garlic, onion and salt."
+    },
+    {
+     "who": "Suegra",
+     "t": "¿Y cuánto falta?",
+     "en": "And how long to go?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Una hora en el horno.",
+     "en": "One hour in the oven."
+    },
+    {
+     "who": "Suegra",
+     "t": "¡Una hora! Bueno, mientras, unos mates.",
+     "en": "An hour! Well, some mate in the meantime."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Dale! Sentate, lo hago yo.",
+     "en": "Great! Sit down, I'll do it."
+    }
+   ],
+   "questions": [
+    {
+     "q": "¿Cuánto falta? asks…",
+     "options": [
+      "how much longer",
+      "what's missing",
+      "how much it costs"
+     ],
+     "answer": 0,
+     "why": "falta = is lacking. How much time is lacking?"
+    },
+    {
+     "q": "What do you do while you wait?",
+     "options": [
+      "Drink mate",
+      "Wash up",
+      "Make a salad"
+     ],
+     "answer": 0,
+     "why": "mientras, unos mates."
+    }
+   ]
+  },
+  {
+   "id": "dl-s13",
+   "unit": "s13",
+   "title": "At the café",
+   "lines": [
+    {
+     "who": "Mozo",
+     "t": "¡Buenas! ¿Qué van a tomar?",
+     "en": "Hi there! What will you have?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Quería un café, por favor.",
+     "en": "I'd like a coffee, please."
+    },
+    {
+     "who": "Mozo",
+     "t": "¿Solo o cortado?",
+     "en": "Black or with a little milk?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Un cortado, por favor.",
+     "en": "With a little milk, please."
+    },
+    {
+     "who": "Mozo",
+     "t": "¿Algo más? Las medialunas están recién hechas.",
+     "en": "Anything else? The croissants are freshly made."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Sí! Dos medialunas. ¿Puedo pagar con tarjeta?",
+     "en": "Yes! Two croissants. Can I pay by card?"
+    },
+    {
+     "who": "Mozo",
+     "t": "Sí, pero ya está pago. ¡Invitó el señor de allá!",
+     "en": "Yes, but it's already paid. The gentleman over there treated you!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué lindo! ¡Muchas gracias!",
+     "en": "How lovely! Thank you very much!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who paid?",
+     "options": [
+      "A man in the café",
+      "You did, by card",
+      "The waiter"
+     ],
+     "answer": 0,
+     "why": "Invitó el señor de allá: the gentleman over there treated you."
+    },
+    {
+     "q": "recién hechas means…",
+     "options": [
+      "freshly made",
+      "all gone",
+      "very expensive"
+     ],
+     "answer": 0,
+     "why": "recién = just now. You'll hear it a lot: recién llegué, I've just arrived."
+    }
+   ]
+  },
+  {
+   "id": "dl-s13b",
+   "unit": "s13",
+   "title": "Lost",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Disculpá, ¿cómo llego al parque?",
+     "en": "Excuse me, how do I get to the park?"
+    },
+    {
+     "who": "Señora",
+     "t": "Seguí derecho dos cuadras y doblá a la izquierda.",
+     "en": "Go straight on for two blocks and turn left."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Más despacio, por favor.",
+     "en": "Slower, please."
+    },
+    {
+     "who": "Señora",
+     "t": "Derecho, dos cuadras. En la panadería, a la izquierda.",
+     "en": "Straight on, two blocks. At the bakery, left."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "A la izquierda en la panadería. ¿Está lejos?",
+     "en": "Left at the bakery. Is it far?"
+    },
+    {
+     "who": "Señora",
+     "t": "No, cinco minutos a pie.",
+     "en": "No, five minutes on foot."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Muchas gracias!",
+     "en": "Thank you very much!"
+    },
+    {
+     "who": "Señora",
+     "t": "¡Hablás muy bien! ¿De dónde sos?",
+     "en": "You speak very well! Where are you from?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Soy de Inglaterra.",
+     "en": "I'm from England."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where do you turn?",
+     "options": [
+      "Left, at the bakery",
+      "Right, at the bakery",
+      "Left, at the park"
+     ],
+     "answer": 0,
+     "why": "En la panadería, a la izquierda."
+    },
+    {
+     "q": "How far do you walk first?",
+     "options": [
+      "Two blocks",
+      "Five blocks",
+      "One block"
+     ],
+     "answer": 0,
+     "why": "dos cuadras. Directions are always given in cuadras."
+    }
+   ]
+  },
+  {
+   "id": "dl-s14",
+   "unit": "s14",
+   "title": "Grandma's village",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Abuela, ¿dónde vivías cuando eras chica?",
+     "en": "Grandma, where did you live when you were little?"
+    },
+    {
+     "who": "Abuela",
+     "t": "En un pueblo, con mis papás y seis hermanos.",
+     "en": "In a village, with my parents and six brothers and sisters."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Seis! ¿Cómo era la casa?",
+     "en": "Six! What was the house like?"
+    },
+    {
+     "who": "Abuela",
+     "t": "Chiquita, pero tenía un patio con un limonero.",
+     "en": "Tiny, but it had a yard with a lemon tree."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Y qué hacías en verano?",
+     "en": "And what did you use to do in the summer?"
+    },
+    {
+     "who": "Abuela",
+     "t": "Dormíamos la siesta y a la noche bailábamos.",
+     "en": "We had a siesta, and at night we danced."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿No tenían teléfono?",
+     "en": "Didn't you have a phone?"
+    },
+    {
+     "who": "Abuela",
+     "t": "¿Teléfono? ¡No teníamos ni luz!",
+     "en": "A phone? We didn't even have electricity!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What was in the yard?",
+     "options": [
+      "A lemon tree",
+      "Hens",
+      "A well"
+     ],
+     "answer": 0,
+     "why": "un limonero = a lemon tree. limón is the fruit."
+    },
+    {
+     "q": "¡No teníamos ni luz! What does luz mean here?",
+     "options": [
+      "Electricity",
+      "Daylight",
+      "A lamp"
+     ],
+     "answer": 0,
+     "why": "la luz = light, and in everyday speech the electricity too: pagar la luz."
+    }
+   ]
+  },
+  {
+   "id": "dl-s14b",
+   "unit": "s14",
+   "title": "How did you two meet?",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Cómo se conocieron?",
+     "en": "How did you two meet?"
+    },
+    {
+     "who": "Abuela",
+     "t": "En un casamiento, en el pueblo. ¡Él bailaba tan bien!",
+     "en": "At a wedding, in the village. He danced so well!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿En serio? ¿Y después qué pasó?",
+     "en": "Really? And then what happened?"
+    },
+    {
+     "who": "Abuela",
+     "t": "Vino a casa con flores.",
+     "en": "He came to our house with flowers."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué linda historia!",
+     "en": "What a lovely story!"
+    },
+    {
+     "who": "Abuela",
+     "t": "Pero mi papá no lo quería.",
+     "en": "But my dad didn't like him."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¿Por qué?",
+     "en": "Why?"
+    },
+    {
+     "who": "Abuela",
+     "t": "¡Porque era de River!",
+     "en": "Because he supported River!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Why did her father object?",
+     "options": [
+      "He supported the wrong football team",
+      "He was poor",
+      "He lived by a river"
+     ],
+     "answer": 0,
+     "why": "ser de River = to be a River Plate fan. Serious business."
+    },
+    {
+     "q": "Why bailaba, but vino?",
+     "options": [
+      "Description, then an event",
+      "One is polite",
+      "One is the future"
+     ],
+     "answer": 0,
+     "why": "He danced well: the scene. He came with flowers: what happened."
+    }
+   ]
+  },
+  {
+   "id": "dl-s15",
+   "unit": "s15",
+   "title": "Football",
+   "lines": [
+    {
+     "who": "Cuñado",
+     "t": "¿Cuál es el mejor equipo del mundo?",
+     "en": "Which is the best team in the world?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Creo que es Inglaterra.",
+     "en": "I think it's England."
+    },
+    {
+     "who": "Cuñado",
+     "t": "¿Me estás cargando?",
+     "en": "Are you joking?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡No! ¿Vos qué decís?",
+     "en": "No! What do you think?"
+    },
+    {
+     "who": "Cuñado",
+     "t": "¡Argentina, obvio! El mejor del mundo es Messi.",
+     "en": "Argentina, obviously! The best in the world is Messi."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Bueno, puede ser.",
+     "en": "Well, maybe."
+    },
+    {
+     "who": "Cuñado",
+     "t": "¿Cómo que puede ser? ¡Es la verdad!",
+     "en": "What do you mean, maybe? It's the truth!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Creo que tenés razón. ¿Hay más asado?",
+     "en": "I think you're right. Is there more barbecue?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What annoys him most?",
+     "options": [
+      "Your puede ser",
+      "Your cooking",
+      "Your Spanish"
+     ],
+     "answer": 0,
+     "why": "¿Cómo que…? = what do you mean…? Messi is not a matter of opinion."
+    },
+    {
+     "q": "How do you make peace?",
+     "options": [
+      "You agree and ask for more food",
+      "You leave",
+      "You change teams"
+     ],
+     "answer": 0,
+     "why": "It works in most families."
+    }
+   ]
+  },
+  {
+   "id": "dl-s15b",
+   "unit": "s15",
+   "title": "London or Buenos Aires?",
+   "lines": [
+    {
+     "who": "Tía",
+     "t": "¿Dónde se vive mejor, en Londres o en Buenos Aires?",
+     "en": "Where is life better, London or Buenos Aires?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Depende. Acá la comida es mejor.",
+     "en": "It depends. The food is better here."
+    },
+    {
+     "who": "Tía",
+     "t": "¡Y hay abuelos para el bebé!",
+     "en": "And there are grandparents for the baby!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Tenés razón! Pero trabajo en Londres.",
+     "en": "You're right! But I work in London."
+    },
+    {
+     "who": "Tía",
+     "t": "Me parece que tienen que venir a vivir acá.",
+     "en": "I think you should come and live here."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "No es fácil. Vamos a ver.",
+     "en": "It isn't easy. We'll see."
+    },
+    {
+     "who": "Tía",
+     "t": "No importa. ¡Yo espero!",
+     "en": "Never mind. I'll wait!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Qué bueno que estamos acá ahora!",
+     "en": "I'm so glad we're here now!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is her winning argument?",
+     "options": [
+      "Grandparents for the baby",
+      "More work",
+      "Better weather"
+     ],
+     "answer": 0,
+     "why": "hay abuelos para el bebé."
+    },
+    {
+     "q": "How do you avoid saying no?",
+     "options": [
+      "Vamos a ver",
+      "No estoy de acuerdo",
+      "Depende de vos"
+     ],
+     "answer": 0,
+     "why": "Vamos a ver = we'll see. Useful in every family."
+    }
+   ]
+  },
+  {
+   "id": "dl-s16",
+   "unit": "s16",
+   "title": "The birthday",
+   "lines": [
+    {
+     "who": "Tío",
+     "t": "¡Pasen, pasen! ¡Qué alegría!",
+     "en": "Come in, come in! What a joy!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Feliz cumpleaños, tío!",
+     "en": "Happy birthday, uncle!"
+    },
+    {
+     "who": "Tío",
+     "t": "¡Gracias, querida!",
+     "en": "Thank you, dear!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Esto es para vos.",
+     "en": "This is for you."
+    },
+    {
+     "who": "Tío",
+     "t": "¡No hacía falta! ¿Qué es?",
+     "en": "You shouldn't have! What is it?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Un vino de Chipre.",
+     "en": "A wine from Cyprus."
+    },
+    {
+     "who": "Tío",
+     "t": "¡Qué lindo regalo! ¡Lo abrimos ya, con la torta!",
+     "en": "What a lovely present! We're opening it now, with the cake!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "¡Salud! ¡Que cumplas muchos más!",
+     "en": "Cheers! Many happy returns!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does ¡No hacía falta! really mean?",
+     "options": [
+      "Thank you, how kind",
+      "I don't like it",
+      "You're late"
+     ],
+     "answer": 0,
+     "why": "‘There was no need’: the standard warm protest."
+    },
+    {
+     "q": "When do you open the wine?",
+     "options": [
+      "Right away",
+      "At Christmas",
+      "After he's tried it"
+     ],
+     "answer": 0,
+     "why": "ya = right now."
+    }
+   ]
+  },
+  {
+   "id": "dl-s16b",
+   "unit": "s16",
+   "title": "Goodbye, grandma",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Tenemos que irnos. El avión sale a las seis.",
+     "en": "We have to leave. The plane leaves at six."
+    },
+    {
+     "who": "Abuela",
+     "t": "¿Ya? ¡Llévense comida!",
+     "en": "Already? Take some food with you!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Gracias por todo, abuela. La pasamos re bien.",
+     "en": "Thank you for everything, grandma. We had a great time."
+    },
+    {
+     "who": "Abuela",
+     "t": "¡Voy a extrañar a mi gordito!",
+     "en": "I'm going to miss my little chubby one!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Los vamos a extrañar. ¡Vengan a Londres!",
+     "en": "We're going to miss you all. Come to London!"
+    },
+    {
+     "who": "Abuela",
+     "t": "Cuando no haga frío, voy.",
+     "en": "When it isn't cold, I'll come."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Te llamo mañana. Los queremos mucho.",
+     "en": "I'll call you tomorrow. We love you all very much."
+    },
+    {
+     "who": "Abuela",
+     "t": "Yo también, mi amor. ¡Avisame cuando llegues!",
+     "en": "Me too, my love. Let me know when you arrive!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "When will she visit?",
+     "options": [
+      "When it isn't cold",
+      "At Christmas",
+      "Tomorrow"
+     ],
+     "answer": 0,
+     "why": "Cuando no haga frío: subjunctive, because it hasn't happened yet. In London, it may take a while."
+    },
+    {
+     "q": "What must you do after landing?",
+     "options": [
+      "Let her know",
+      "Send a photo of the food",
+      "Come back"
+     ],
+     "answer": 0,
+     "why": "¡Avisame cuando llegues!"
+    }
+   ]
   }
  ],
  "accentName": "Argentinian",
@@ -2615,13 +9264,414 @@
     "tuvimos",
     "tuvieron"
    ]
+  },
+  {
+   "id": "v-s5-1",
+   "unit": "s5",
+   "tag": "s-saber-conocer",
+   "verb": "saber",
+   "en": "know (facts)",
+   "tense": "present",
+   "forms": [
+    "sé",
+    "sabés",
+    "sabe",
+    "sabemos",
+    "saben"
+   ]
+  },
+  {
+   "id": "v-s5-2",
+   "unit": "s5",
+   "tag": "s-saber-conocer",
+   "verb": "conocer",
+   "en": "know (people, places)",
+   "tense": "present",
+   "forms": [
+    "conozco",
+    "conocés",
+    "conoce",
+    "conocemos",
+    "conocen"
+   ]
+  },
+  {
+   "id": "v-s5-3",
+   "unit": "s5",
+   "tag": "s-questions",
+   "verb": "venir",
+   "en": "come",
+   "tense": "present",
+   "forms": [
+    "vengo",
+    "venís",
+    "viene",
+    "venimos",
+    "vienen"
+   ]
+  },
+  {
+   "id": "v-s7-1",
+   "unit": "s7",
+   "tag": "s-reflexive",
+   "verb": "levantarse",
+   "en": "get up",
+   "tense": "present",
+   "forms": [
+    "me levanto",
+    "te levantás",
+    "se levanta",
+    "nos levantamos",
+    "se levantan"
+   ]
+  },
+  {
+   "id": "v-s7-2",
+   "unit": "s7",
+   "tag": "s-reflexive",
+   "verb": "acostarse",
+   "en": "go to bed",
+   "tense": "present",
+   "forms": [
+    "me acuesto",
+    "te acostás",
+    "se acuesta",
+    "nos acostamos",
+    "se acuestan"
+   ]
+  },
+  {
+   "id": "v-s8-1",
+   "unit": "s8",
+   "tag": "s-future",
+   "verb": "ir a comer",
+   "en": "be going to eat",
+   "tense": "future",
+   "forms": [
+    "voy a comer",
+    "vas a comer",
+    "va a comer",
+    "vamos a comer",
+    "van a comer"
+   ]
+  },
+  {
+   "id": "v-s8-2",
+   "unit": "s8",
+   "tag": "s-ir-venir",
+   "verb": "ir",
+   "en": "go",
+   "tense": "present",
+   "forms": [
+    "voy",
+    "vas",
+    "va",
+    "vamos",
+    "van"
+   ]
+  },
+  {
+   "id": "v-s9-1",
+   "unit": "s9",
+   "tag": "s-hay",
+   "verb": "poner",
+   "en": "put",
+   "tense": "present",
+   "forms": [
+    "pongo",
+    "ponés",
+    "pone",
+    "ponemos",
+    "ponen"
+   ]
+  },
+  {
+   "id": "v-s9-2",
+   "unit": "s9",
+   "tag": "s-hay",
+   "verb": "encontrar",
+   "en": "find",
+   "tense": "present",
+   "forms": [
+    "encuentro",
+    "encontrás",
+    "encuentra",
+    "encontramos",
+    "encuentran"
+   ]
+  },
+  {
+   "id": "v-s10-1",
+   "unit": "s10",
+   "tag": "s-can",
+   "verb": "poder",
+   "en": "can",
+   "tense": "present",
+   "forms": [
+    "puedo",
+    "podés",
+    "puede",
+    "podemos",
+    "pueden"
+   ]
+  },
+  {
+   "id": "v-s10-2",
+   "unit": "s10",
+   "tag": "s-can",
+   "verb": "jugar",
+   "en": "play",
+   "tense": "present",
+   "forms": [
+    "juego",
+    "jugás",
+    "juega",
+    "jugamos",
+    "juegan"
+   ]
+  },
+  {
+   "id": "v-s11-1",
+   "unit": "s11",
+   "tag": "s-hace",
+   "verb": "sentirse",
+   "en": "feel",
+   "tense": "present",
+   "forms": [
+    "me siento",
+    "te sentís",
+    "se siente",
+    "nos sentimos",
+    "se sienten"
+   ]
+  },
+  {
+   "id": "v-s11-2",
+   "unit": "s11",
+   "tag": "s-preterite",
+   "verb": "tomar",
+   "en": "take, drink",
+   "tense": "past",
+   "forms": [
+    "tomé",
+    "tomaste",
+    "tomó",
+    "tomamos",
+    "tomaron"
+   ]
+  },
+  {
+   "id": "v-s12-1",
+   "unit": "s12",
+   "tag": "s-imp-pronoun",
+   "verb": "cocinar",
+   "en": "cook",
+   "tense": "present",
+   "forms": [
+    "cocino",
+    "cocinás",
+    "cocina",
+    "cocinamos",
+    "cocinan"
+   ]
+  },
+  {
+   "id": "v-s12-2",
+   "unit": "s12",
+   "tag": "s-preterite-irr",
+   "verb": "poner",
+   "en": "put",
+   "tense": "past",
+   "forms": [
+    "puse",
+    "pusiste",
+    "puso",
+    "pusimos",
+    "pusieron"
+   ]
+  },
+  {
+   "id": "v-s13-1",
+   "unit": "s13",
+   "tag": "s-polite",
+   "verb": "pagar",
+   "en": "pay",
+   "tense": "present",
+   "forms": [
+    "pago",
+    "pagás",
+    "paga",
+    "pagamos",
+    "pagan"
+   ]
+  },
+  {
+   "id": "v-s13-2",
+   "unit": "s13",
+   "tag": "s-polite",
+   "verb": "querer",
+   "en": "want",
+   "tense": "polite, ‘would like’",
+   "forms": [
+    "quería",
+    "querías",
+    "quería",
+    "queríamos",
+    "querían"
+   ]
+  },
+  {
+   "id": "v-s14-1",
+   "unit": "s14",
+   "tag": "s-imperfect",
+   "verb": "jugar",
+   "en": "play",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "jugaba",
+    "jugabas",
+    "jugaba",
+    "jugábamos",
+    "jugaban"
+   ]
+  },
+  {
+   "id": "v-s14-2",
+   "unit": "s14",
+   "tag": "s-imperfect",
+   "verb": "vivir",
+   "en": "live",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "vivía",
+    "vivías",
+    "vivía",
+    "vivíamos",
+    "vivían"
+   ]
+  },
+  {
+   "id": "v-s14-3",
+   "unit": "s14",
+   "tag": "s-imperfect",
+   "verb": "tener",
+   "en": "have",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "tenía",
+    "tenías",
+    "tenía",
+    "teníamos",
+    "tenían"
+   ]
+  },
+  {
+   "id": "v-s14-4",
+   "unit": "s14",
+   "tag": "s-imperfect",
+   "verb": "ser",
+   "en": "be",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "era",
+    "eras",
+    "era",
+    "éramos",
+    "eran"
+   ]
+  },
+  {
+   "id": "v-s14-5",
+   "unit": "s14",
+   "tag": "s-imperfect",
+   "verb": "ir",
+   "en": "go",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "iba",
+    "ibas",
+    "iba",
+    "íbamos",
+    "iban"
+   ]
+  },
+  {
+   "id": "v-s15-1",
+   "unit": "s15",
+   "tag": "s-que",
+   "verb": "creer",
+   "en": "think, believe",
+   "tense": "present",
+   "forms": [
+    "creo",
+    "creés",
+    "cree",
+    "creemos",
+    "creen"
+   ]
+  },
+  {
+   "id": "v-s15-2",
+   "unit": "s15",
+   "tag": "s-compare",
+   "verb": "preferir",
+   "en": "prefer",
+   "tense": "present",
+   "forms": [
+    "prefiero",
+    "preferís",
+    "prefiere",
+    "preferimos",
+    "prefieren"
+   ]
+  },
+  {
+   "id": "v-s16-1",
+   "unit": "s16",
+   "tag": "s-wish",
+   "verb": "venir",
+   "en": "come",
+   "tense": "subjunctive (after que, cuando)",
+   "forms": [
+    "venga",
+    "vengas",
+    "venga",
+    "vengamos",
+    "vengan"
+   ]
+  },
+  {
+   "id": "v-s16-2",
+   "unit": "s16",
+   "tag": "s-wish",
+   "verb": "tener",
+   "en": "have",
+   "tense": "subjunctive (after que, cuando)",
+   "forms": [
+    "tenga",
+    "tengas",
+    "tenga",
+    "tengamos",
+    "tengan"
+   ]
   }
  ],
  "properNouns": [
   "Aires",
+  "Argentina",
+  "Año",
   "Buenos",
+  "Caro",
+  "Chipre",
+  "Inglaterra",
   "Londres",
-  "Martín"
+  "Martín",
+  "Mendoza",
+  "Messi",
+  "Navidad",
+  "Nuevo",
+  "River",
+  "Rosario"
  ],
  "accentKeys": "áéíóúñ",
  "mix": [
@@ -2935,6 +9985,946 @@
    "tags": [
     "s-preterite"
    ]
+  },
+  {
+   "id": "mx-s5-1",
+   "unit": "s5",
+   "t": "¿Dónde vive Martín?",
+   "en": "Where does Martín live?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s5-2",
+   "unit": "s5",
+   "t": "¿Dónde está el agua?",
+   "en": "Where's the water?",
+   "tags": [
+    "s-questions",
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "mx-s5-3",
+   "unit": "s5",
+   "t": "¿Quién es esa?",
+   "en": "Who's she?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s5-4",
+   "unit": "s5",
+   "t": "No conozco a Martín.",
+   "en": "I don't know Martín.",
+   "tags": [
+    "s-saber-conocer",
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "mx-s5-5",
+   "unit": "s5",
+   "t": "¿Qué querés comer?",
+   "en": "What do you want to eat?",
+   "tags": [
+    "s-questions",
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s5-6",
+   "unit": "s5",
+   "t": "¿Cuándo viene la abuela?",
+   "en": "When is grandma coming?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s5-7",
+   "unit": "s5",
+   "t": "¿Tenés hijos?",
+   "en": "Do you have children?",
+   "tags": [
+    "s-tener",
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s5-8",
+   "unit": "s5",
+   "t": "¿Por qué llora el bebé?",
+   "en": "Why is the baby crying?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s5-9",
+   "unit": "s5",
+   "t": "No sé dónde vive.",
+   "en": "I don't know where he lives.",
+   "tags": [
+    "s-saber-conocer"
+   ]
+  },
+  {
+   "id": "mx-s6-1",
+   "unit": "s6",
+   "t": "La casa del tío es grande.",
+   "en": "My uncle's house is big.",
+   "tags": [
+    "s-de"
+   ]
+  },
+  {
+   "id": "mx-s6-2",
+   "unit": "s6",
+   "t": "¿Cuántos años tiene tu hijo?",
+   "en": "How old is your son?",
+   "tags": [
+    "s-age",
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "mx-s6-3",
+   "unit": "s6",
+   "t": "Mi hermano vive en Londres.",
+   "en": "My brother lives in London.",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "mx-s6-4",
+   "unit": "s6",
+   "t": "Tenemos dos hijos.",
+   "en": "We have two children.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "mx-s6-5",
+   "unit": "s6",
+   "t": "Mi hermana tiene dos hijos.",
+   "en": "My sister has two children.",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "mx-s6-6",
+   "unit": "s6",
+   "t": "Es de la abuela.",
+   "en": "It's grandma's.",
+   "tags": [
+    "s-de"
+   ]
+  },
+  {
+   "id": "mx-s6-7",
+   "unit": "s6",
+   "t": "¿Cómo se llama tu hermana?",
+   "en": "What's your sister's name?",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "mx-s6-8",
+   "unit": "s6",
+   "t": "Extraño a la abuela.",
+   "en": "I miss grandma.",
+   "tags": [
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "mx-s7-1",
+   "unit": "s7",
+   "t": "¿A qué hora te levantás?",
+   "en": "What time do you get up?",
+   "tags": [
+    "s-time",
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "mx-s7-2",
+   "unit": "s7",
+   "t": "El bebé se acuesta a las siete.",
+   "en": "The baby goes to bed at seven.",
+   "tags": [
+    "s-reflexive",
+    "s-time"
+   ]
+  },
+  {
+   "id": "mx-s7-3",
+   "unit": "s7",
+   "t": "Comemos a las dos.",
+   "en": "We eat at two.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "mx-s7-4",
+   "unit": "s7",
+   "t": "Hoy no trabajo.",
+   "en": "I'm not working today.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "mx-s7-5",
+   "unit": "s7",
+   "t": "Tomo mate a la tarde.",
+   "en": "I drink mate in the afternoon.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "mx-s7-6",
+   "unit": "s7",
+   "t": "Hoy es domingo.",
+   "en": "Today is Sunday.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "mx-s7-7",
+   "unit": "s7",
+   "t": "El tío viene el viernes.",
+   "en": "My uncle is coming on Friday.",
+   "tags": [
+    "s-time"
+   ]
+  },
+  {
+   "id": "mx-s7-8",
+   "unit": "s7",
+   "t": "Nunca trabajo a la mañana.",
+   "en": "I never work in the morning.",
+   "tags": [
+    "s-time"
+   ],
+   "alt": [
+    "No trabajo nunca a la mañana."
+   ]
+  },
+  {
+   "id": "mx-s8-1",
+   "unit": "s8",
+   "t": "Mañana vamos a ir al parque.",
+   "en": "Tomorrow we're going to go to the park.",
+   "tags": [
+    "s-future"
+   ],
+   "alt": [
+    "Vamos a ir al parque mañana."
+   ]
+  },
+  {
+   "id": "mx-s8-2",
+   "unit": "s8",
+   "t": "El viernes no puedo ir.",
+   "en": "I can't go on Friday.",
+   "tags": [
+    "s-ir-venir"
+   ],
+   "alt": [
+    "No puedo ir el viernes."
+   ]
+  },
+  {
+   "id": "mx-s8-3",
+   "unit": "s8",
+   "t": "¿Qué vamos a comer?",
+   "en": "What are we going to eat?",
+   "tags": [
+    "s-future"
+   ]
+  },
+  {
+   "id": "mx-s8-4",
+   "unit": "s8",
+   "t": "¿Adónde van en verano?",
+   "en": "Where are you going in the summer? (to two or more people)",
+   "tags": [
+    "s-ir-venir",
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s8-5",
+   "unit": "s8",
+   "t": "El tío va a venir a la noche.",
+   "en": "My uncle is going to come in the evening.",
+   "tags": [
+    "s-future"
+   ]
+  },
+  {
+   "id": "mx-s8-6",
+   "unit": "s8",
+   "t": "¿Querés venir a la playa?",
+   "en": "Do you want to come to the beach?",
+   "tags": [
+    "s-ir-venir",
+    "s-voseo"
+   ]
+  },
+  {
+   "id": "mx-s8-7",
+   "unit": "s8",
+   "t": "Voy a trabajar mañana.",
+   "en": "I'm going to work tomorrow.",
+   "tags": [
+    "s-future"
+   ],
+   "alt": [
+    "Mañana voy a trabajar."
+   ]
+  },
+  {
+   "id": "mx-s8-8",
+   "unit": "s8",
+   "t": "¿Qué vas a hacer el domingo?",
+   "en": "What are you going to do on Sunday?",
+   "tags": [
+    "s-future"
+   ]
+  },
+  {
+   "id": "mx-s9-1",
+   "unit": "s9",
+   "t": "¿Dónde está la leche?",
+   "en": "Where's the milk?",
+   "tags": [
+    "s-hay"
+   ]
+  },
+  {
+   "id": "mx-s9-2",
+   "unit": "s9",
+   "t": "Las llaves están en la mesa.",
+   "en": "The keys are on the table.",
+   "tags": [
+    "s-hay"
+   ]
+  },
+  {
+   "id": "mx-s9-3",
+   "unit": "s9",
+   "t": "Traé el agua, por favor.",
+   "en": "Bring the water, please.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "mx-s9-4",
+   "unit": "s9",
+   "t": "El bebé está abajo de la mesa.",
+   "en": "The baby is under the table.",
+   "tags": [
+    "s-hay"
+   ],
+   "alt": [
+    "El bebé está debajo de la mesa."
+   ]
+  },
+  {
+   "id": "mx-s9-5",
+   "unit": "s9",
+   "t": "Cerrá la puerta.",
+   "en": "Close the door.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "mx-s9-6",
+   "unit": "s9",
+   "t": "Dame una cuchara.",
+   "en": "Give me a spoon.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "mx-s9-7",
+   "unit": "s9",
+   "t": "La abuela está en la cocina.",
+   "en": "Grandma is in the kitchen.",
+   "tags": [
+    "s-hay"
+   ]
+  },
+  {
+   "id": "mx-s9-8",
+   "unit": "s9",
+   "t": "¿Hay leche en la heladera?",
+   "en": "Is there any milk in the fridge?",
+   "tags": [
+    "s-hay"
+   ]
+  },
+  {
+   "id": "mx-s10-1",
+   "unit": "s10",
+   "t": "El bebé tiene que comer.",
+   "en": "The baby has to eat.",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "mx-s10-2",
+   "unit": "s10",
+   "t": "Todavía no habla.",
+   "en": "He doesn't talk yet.",
+   "tags": [
+    "s-ya"
+   ]
+  },
+  {
+   "id": "mx-s10-3",
+   "unit": "s10",
+   "t": "¿Podés venir mañana?",
+   "en": "Can you come tomorrow?",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "mx-s10-4",
+   "unit": "s10",
+   "t": "¿Dónde está la mamadera?",
+   "en": "Where's the baby's bottle?",
+   "tags": [
+    "s-hay"
+   ]
+  },
+  {
+   "id": "mx-s10-5",
+   "unit": "s10",
+   "t": "Le gustan las frutas.",
+   "en": "He likes fruit.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "mx-s10-6",
+   "unit": "s10",
+   "t": "No te preocupes, todavía duerme.",
+   "en": "Don't worry, he's still asleep.",
+   "tags": [
+    "s-ya"
+   ]
+  },
+  {
+   "id": "mx-s10-7",
+   "unit": "s10",
+   "t": "Juega con el abuelo.",
+   "en": "He plays with grandpa.",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "mx-s10-8",
+   "unit": "s10",
+   "t": "El juguete está abajo de la cama.",
+   "en": "The toy is under the bed.",
+   "tags": [
+    "s-hay"
+   ],
+   "alt": [
+    "El juguete está debajo de la cama."
+   ]
+  },
+  {
+   "id": "mx-s11-1",
+   "unit": "s11",
+   "t": "El bebé no se siente bien.",
+   "en": "The baby doesn't feel well.",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "mx-s11-2",
+   "unit": "s11",
+   "t": "Tengo fiebre.",
+   "en": "I have a temperature.",
+   "tags": [
+    "s-tener"
+   ]
+  },
+  {
+   "id": "mx-s11-3",
+   "unit": "s11",
+   "t": "Me duele el pie.",
+   "en": "My foot hurts.",
+   "tags": [
+    "s-doler"
+   ]
+  },
+  {
+   "id": "mx-s11-4",
+   "unit": "s11",
+   "t": "Le duele la oreja.",
+   "en": "His ear hurts.",
+   "tags": [
+    "s-doler"
+   ]
+  },
+  {
+   "id": "mx-s11-5",
+   "unit": "s11",
+   "t": "¿Te sentís mejor?",
+   "en": "Do you feel better?",
+   "tags": [
+    "s-reflexive"
+   ]
+  },
+  {
+   "id": "mx-s11-6",
+   "unit": "s11",
+   "t": "Ayer fuimos al médico.",
+   "en": "Yesterday we went to the doctor.",
+   "tags": [
+    "s-preterite-irr"
+   ]
+  },
+  {
+   "id": "mx-s11-7",
+   "unit": "s11",
+   "t": "Me duelen los pies.",
+   "en": "My feet hurt.",
+   "tags": [
+    "s-doler"
+   ]
+  },
+  {
+   "id": "mx-s11-8",
+   "unit": "s11",
+   "t": "Hace una semana que no trabajo.",
+   "en": "I haven't worked for a week.",
+   "tags": [
+    "s-hace"
+   ]
+  },
+  {
+   "id": "mx-s12-1",
+   "unit": "s12",
+   "t": "¿Cuántos huevos necesitamos?",
+   "en": "How many eggs do we need?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s12-2",
+   "unit": "s12",
+   "t": "Poné un poco de sal.",
+   "en": "Put in a little salt.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "mx-s12-3",
+   "unit": "s12",
+   "t": "No me gusta la cebolla.",
+   "en": "I don't like onion.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "mx-s12-4",
+   "unit": "s12",
+   "t": "Cortá la cebolla.",
+   "en": "Cut the onion.",
+   "tags": [
+    "s-imperative"
+   ]
+  },
+  {
+   "id": "mx-s12-5",
+   "unit": "s12",
+   "t": "La carne ya está.",
+   "en": "The meat is ready.",
+   "tags": [
+    "s-ya"
+   ],
+   "alt": [
+    "La carne está lista.",
+    "Ya está la carne."
+   ]
+  },
+  {
+   "id": "mx-s12-6",
+   "unit": "s12",
+   "t": "La abuela cocina todos los días.",
+   "en": "Grandma cooks every day.",
+   "tags": [
+    "s-imp-pronoun"
+   ]
+  },
+  {
+   "id": "mx-s12-7",
+   "unit": "s12",
+   "t": "Falta la sal.",
+   "en": "The salt is missing.",
+   "tags": [
+    "s-gustar"
+   ]
+  },
+  {
+   "id": "mx-s12-8",
+   "unit": "s12",
+   "t": "El queso está muy salado.",
+   "en": "The cheese is very salty.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "mx-s13-1",
+   "unit": "s13",
+   "t": "¿Cuánto sale el pan?",
+   "en": "How much is the bread?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s13-2",
+   "unit": "s13",
+   "t": "Quería un vaso de agua, por favor.",
+   "en": "I'd like a glass of water, please.",
+   "tags": [
+    "s-polite"
+   ],
+   "alt": [
+    "Quisiera un vaso de agua, por favor."
+   ]
+  },
+  {
+   "id": "mx-s13-3",
+   "unit": "s13",
+   "t": "¿Dónde está la panadería?",
+   "en": "Where's the bakery?",
+   "tags": [
+    "s-questions"
+   ]
+  },
+  {
+   "id": "mx-s13-4",
+   "unit": "s13",
+   "t": "La farmacia está a la derecha.",
+   "en": "The chemist's is on the right.",
+   "tags": [
+    "s-directions"
+   ]
+  },
+  {
+   "id": "mx-s13-5",
+   "unit": "s13",
+   "t": "¿Está lejos?",
+   "en": "Is it far?",
+   "tags": [
+    "s-directions"
+   ]
+  },
+  {
+   "id": "mx-s13-6",
+   "unit": "s13",
+   "t": "Busco mis llaves.",
+   "en": "I'm looking for my keys.",
+   "tags": [
+    "s-possessive"
+   ]
+  },
+  {
+   "id": "mx-s13-7",
+   "unit": "s13",
+   "t": "Quería pagar.",
+   "en": "I'd like to pay.",
+   "tags": [
+    "s-polite"
+   ],
+   "alt": [
+    "Quisiera pagar."
+   ]
+  },
+  {
+   "id": "mx-s13-8",
+   "unit": "s13",
+   "t": "El negocio está en la esquina.",
+   "en": "The shop is on the corner.",
+   "tags": [
+    "s-directions"
+   ]
+  },
+  {
+   "id": "mx-s14-1",
+   "unit": "s14",
+   "t": "Vivíamos en el pueblo.",
+   "en": "We used to live in the village.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "mx-s14-2",
+   "unit": "s14",
+   "t": "No teníamos auto.",
+   "en": "We didn't have a car.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "mx-s14-3",
+   "unit": "s14",
+   "t": "La abuela tenía un jardín grande.",
+   "en": "Grandma had a big garden.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "mx-s14-4",
+   "unit": "s14",
+   "t": "¿Cómo era la escuela?",
+   "en": "What was school like?",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "mx-s14-5",
+   "unit": "s14",
+   "t": "¿Vivías en Argentina?",
+   "en": "Did you use to live in Argentina?",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "mx-s14-6",
+   "unit": "s14",
+   "t": "El tío trabajaba en Londres.",
+   "en": "My uncle used to work in London.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "mx-s14-7",
+   "unit": "s14",
+   "t": "En verano jugábamos en el jardín.",
+   "en": "In the summer we used to play in the garden.",
+   "tags": [
+    "s-imperfect"
+   ]
+  },
+  {
+   "id": "mx-s14-8",
+   "unit": "s14",
+   "t": "¿Cómo estuvo el casamiento?",
+   "en": "How was the wedding?",
+   "tags": [
+    "s-imp-pret"
+   ]
+  },
+  {
+   "id": "mx-s15-1",
+   "unit": "s15",
+   "t": "Creo que tiene hambre.",
+   "en": "I think he's hungry.",
+   "tags": [
+    "s-que"
+   ],
+   "alt": [
+    "Me parece que tiene hambre."
+   ]
+  },
+  {
+   "id": "mx-s15-2",
+   "unit": "s15",
+   "t": "Este es mejor.",
+   "en": "This one's better.",
+   "tags": [
+    "s-compare"
+   ]
+  },
+  {
+   "id": "mx-s15-3",
+   "unit": "s15",
+   "t": "Buenos Aires es más grande que Londres.",
+   "en": "Buenos Aires is bigger than London.",
+   "tags": [
+    "s-compare"
+   ]
+  },
+  {
+   "id": "mx-s15-4",
+   "unit": "s15",
+   "t": "Prefiero el café.",
+   "en": "I prefer coffee.",
+   "tags": [
+    "s-compare"
+   ]
+  },
+  {
+   "id": "mx-s15-5",
+   "unit": "s15",
+   "t": "Creo que el bebé está durmiendo.",
+   "en": "I think the baby is sleeping.",
+   "tags": [
+    "s-que"
+   ],
+   "alt": [
+    "Me parece que el bebé está durmiendo."
+   ]
+  },
+  {
+   "id": "mx-s15-6",
+   "unit": "s15",
+   "t": "No es fácil.",
+   "en": "It isn't easy.",
+   "tags": [
+    "s-ser-estar"
+   ]
+  },
+  {
+   "id": "mx-s15-7",
+   "unit": "s15",
+   "t": "Sé que tenés razón.",
+   "en": "I know you're right.",
+   "tags": [
+    "s-que"
+   ]
+  },
+  {
+   "id": "mx-s15-8",
+   "unit": "s15",
+   "t": "El asado es mejor que las empanadas.",
+   "en": "Barbecue is better than empanadas.",
+   "tags": [
+    "s-compare"
+   ]
+  },
+  {
+   "id": "mx-s16-1",
+   "unit": "s16",
+   "t": "El regalo es para la abuela.",
+   "en": "The present is for grandma.",
+   "tags": [
+    "s-por-para"
+   ]
+  },
+  {
+   "id": "mx-s16-2",
+   "unit": "s16",
+   "t": "Gracias por la comida.",
+   "en": "Thank you for the food.",
+   "tags": [
+    "s-por-para"
+   ]
+  },
+  {
+   "id": "mx-s16-3",
+   "unit": "s16",
+   "t": "Hoy es el cumpleaños de la abuela.",
+   "en": "Today is grandma's birthday.",
+   "tags": [
+    "s-de"
+   ]
+  },
+  {
+   "id": "mx-s16-4",
+   "unit": "s16",
+   "t": "¡Feliz cumpleaños, abuela!",
+   "en": "Happy birthday, grandma!",
+   "tags": [
+    "s-wish"
+   ],
+   "alt": [
+    "¡Feliz cumple, abuela!"
+   ]
+  },
+  {
+   "id": "mx-s16-5",
+   "unit": "s16",
+   "t": "Si querés, vamos al parque.",
+   "en": "If you want, let's go to the park.",
+   "tags": [
+    "s-if-when"
+   ]
+  },
+  {
+   "id": "mx-s16-6",
+   "unit": "s16",
+   "t": "Tenemos que irnos, es tarde.",
+   "en": "We have to leave, it's late.",
+   "tags": [
+    "s-can"
+   ]
+  },
+  {
+   "id": "mx-s16-7",
+   "unit": "s16",
+   "t": "Vamos a extrañar a la abuela.",
+   "en": "We're going to miss grandma.",
+   "tags": [
+    "s-future",
+    "s-personal-a"
+   ]
+  },
+  {
+   "id": "mx-s16-8",
+   "unit": "s16",
+   "t": "Te quiero mucho.",
+   "en": "I love you very much.",
+   "tags": [
+    "s-pronouns"
+   ]
   }
- ]
+ ],
+ "starter": [
+  "sa01",
+  "sa03",
+  "sa04"
+ ],
+ "roles": {
+  "Abuela": "grandma",
+  "Abuelo": "grandpa",
+  "Cuñada": "the sister-in-law",
+  "Cuñado": "the brother-in-law",
+  "Farmacéutica": "the pharmacist",
+  "Mozo": "the waiter",
+  "Prima": "the cousin",
+  "Señora": "a passer-by",
+  "Suegra": "the mother-in-law",
+  "Suegro": "the father-in-law",
+  "Tía": "the aunt",
+  "Tío": "the uncle",
+  "Vecina": "the neighbour"
+ }
 }

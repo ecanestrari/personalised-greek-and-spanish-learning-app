@@ -22,7 +22,7 @@ export function words(s) {
 
 const isGreek = s => /[\u0370-\u03ff\u1f00-\u1fff]/.test(s);
 
-// A rough phonetic skeleton so "Greeklish" input ("me lene ezekiel") can be matched.
+// A rough phonetic skeleton so "Greeklish" input ("me lene nikifore") can be matched.
 const GR_DIGRAPHS = [
   ['ου', 'u'], ['αι', 'e'], ['ει', 'i'], ['οι', 'i'], ['υι', 'i'],
   ['μπ', 'b'], ['ντ', 'd'], ['γκ', 'g'], ['γγ', 'g'], ['τσ', 'ts'], ['τζ', 'tz'],

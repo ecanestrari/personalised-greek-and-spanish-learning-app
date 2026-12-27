@@ -6,7 +6,7 @@ It's an installable web app (PWA) with no accounts, no server, no tracking and n
 
 ## Layout
 
-- `content/el.json`, `content/es-AR.json`: the courses (units, grammar, phrases, drills, dialogues, missions). `{me}` / `{child}` placeholders are filled from device settings.
+- `content/el.json`, `content/es-AR.json`: the courses (units, grammar, phrases, drills, dialogues, missions). `{me}` / `{child}` placeholders are filled from device settings. 17 units each, about 300 phrases. Units were written by an AI and still need a native speaker's check (Course → Look through it).
 - `js/course.js`: session builder (reviews, new material, drills, dialogues, missions)
 - `js/srs.js`: FSRS-4.5 spaced repetition
 - `js/text.js`: answer checking (accents, Greeklish, typos; never forgives grammar errors)

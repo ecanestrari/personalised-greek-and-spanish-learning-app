@@ -42,7 +42,7 @@ function migrate(p) {
   if ('cypriot' in s) { s.variants ??= s.cypriot; delete s.cypriot; }
   s.compare ??= true; s.variants ??= true; s.rate ??= 1; s.gender ??= 'f';
   p.cards ||= {}; p.seen ||= {}; p.tags ||= {}; p.missions ||= {}; p.log ||= [];
-  p.custom ||= []; p.gaps ||= []; p.checks ||= {}; p.familyChecks ||= [];
+  p.custom ||= []; p.gaps ||= []; p.checks ||= {}; p.familyChecks ||= []; p.duos ||= []; p.flags ||= {}; p.checkedBy ||= {};
   return p;
 }
 
@@ -95,11 +95,13 @@ export function removeProfile(id) {
 export const todayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-export function logSession(p, ms, n, right) {
+/** `words`: how many words the learner can use today, kept per day to show weekly growth. */
+export function logSession(p, ms, n, right, words) {
   const day = todayKey();
   const e = p.log.find(x => x.day === day);
   if (e) { e.ms += ms; e.n += n; e.right += right; }
   else p.log.push({ day, ms, n, right });
+  if (words !== undefined) p.log.find(x => x.day === day).w = words;
   if (p.log.length > 400) p.log.splice(0, p.log.length - 400);
   save();
 }

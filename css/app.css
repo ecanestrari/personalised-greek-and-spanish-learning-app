@@ -55,7 +55,7 @@ p { margin: 0 0 .6em }
 .band { margin: calc(-8px - var(--safe-t)) -16px 0; padding: calc(var(--safe-t) + 22px) 22px 22px; background: var(--sea); color: #fff; position: relative; overflow: hidden; border-radius: 0 0 28px 28px }
 .band h1 { font-size: 32px; position: relative }
 .band p { position: relative; opacity: .9; margin: 0 }
-.band .art { position: absolute; right: -20px; bottom: -6px; width: 300px; opacity: .55 }
+.band .art { position: absolute; right: -20px; bottom: -6px; width: 300px; opacity: .55; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%) }
 .art .sun { fill: var(--sun) } .art .sea1 { fill: #3f7fd6 } .art .sea2 { fill: #2a64b8 }
 .art .house { fill: #fff } .art .door { fill: #2a64b8 } .art .roof { stroke: #fff; stroke-width: 4; fill: none; stroke-linejoin: round }
 .onboard .hero { text-align: center; padding: 40px 10px 10px }
@@ -101,11 +101,10 @@ p { margin: 0 0 .6em }
 .stats span { font-size: 12px; color: var(--muted) }
 
 /* course */
-.unit-h { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px }
+.unit-h { display: flex; gap: 12px; align-items: center; width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 0; min-height: 44px }
 .num { width: 36px; height: 36px; border-radius: 50%; background: var(--sea-2); display: grid; place-items: center; font-weight: 700; flex: none }
 .unit.now .num { background: var(--sea); color: #fff }
 .unit.done .num { background: var(--sun); color: #14213a }
-.unit.later { opacity: .75 }
 .mission { border-left: 0; background: light-dark(#fff8e1, #2b2410) }
 
 /* library */
@@ -274,3 +273,13 @@ fieldset.rate .seg button { min-height: 44px; font-weight: 700 }
 .stats.inline { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .nailed { list-style: none; padding: 0; margin: 8px 0 18px } .nailed li { display: flex; gap: 12px; align-items: center; margin: 0 0 10px } .nailed p { margin: 0 } .nailed .play { width: 40px; height: 40px }
 .summary h2 { text-align: center } .summary .lead { text-align: center }
+.ut { flex: 1; min-width: 0 } .ut b { display: block; font-size: 17px; line-height: 1.25 } .ut small { color: var(--muted); font-size: 13.5px }
+.unit { padding-top: 12px; padding-bottom: 12px; margin-bottom: 8px } .unit .bar { margin: 10px 0 0 } .unit-body { margin-top: 12px } .unit-body .row { margin-top: 14px }
+.num { font-size: 19px } .chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px 0; flex: none } [aria-expanded=true] .chev { transform: rotate(225deg); margin-bottom: -4px }
+.pic { font-size: 64px; line-height: 1.1; margin: 0 0 6px; text-align: center } .small-pic { font-size: 44px }
+.words { display: flex; gap: 12px; align-items: center; margin: 0 0 10px } .words > b { flex: none; font-size: 34px; line-height: 1 } .words span { font-size: 15px } .up { color: var(--ok) }
+.ticks { list-style: none; padding: 0; margin: 4px 0 14px; font-size: 15px } .ticks li { padding-left: 24px; position: relative; margin-bottom: 4px } .ticks li::before { content: '✓'; position: absolute; left: 2px; color: var(--ok); font-weight: 700 }
+.duo-pick { display: flex; gap: 12px; align-items: center; width: 100%; border: 0; color: inherit; font: inherit; text-align: left; margin-bottom: 8px; padding: 14px }
+.duo .bar { margin-bottom: 16px } .duo .learner { background: var(--sea-2) } .duo .card .row { margin-top: 10px }
+.lib li.flagged { outline: 2px solid var(--sun) } .lib .flagnote { margin: 4px 0 0 } input[type=month] { width: 100%; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: inherit; margin-bottom: 10px; min-height: 48px }
+#fix { font-size: 19px }

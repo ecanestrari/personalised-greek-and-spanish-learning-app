@@ -15,7 +15,8 @@
    "grammar": [
     "g-sounds"
    ],
-   "mission": "Read three words aloud from a Greek label, menu or sign this week, then check them with your partner."
+   "mission": "Read three words aloud from a Greek label, menu or sign this week, then check them with your partner.",
+   "emoji": "🔤"
   },
   {
    "id": "u1",
@@ -32,7 +33,22 @@
     "g-clitic",
     "g-negation"
    ],
-   "mission": "At the next visit, greet yiayia with “Γεια σας, τι κάνετε;”. Then point at one object and ask “Πώς το λένε αυτό στα ελληνικά;”."
+   "mission": "At the next visit, greet yiayia with “Γεια σας, τι κάνετε;”. Then point at one object and ask “Πώς το λένε αυτό στα ελληνικά;”.",
+   "emoji": "👋",
+   "talk": [
+    {
+     "t": "Τι κάνετε; Πώς είστε σήμερα;",
+     "en": "How are you? How are you today?"
+    },
+    {
+     "t": "Μιλάς ελληνικά; Πού έμαθες;",
+     "en": "Do you speak Greek? Where did you learn?"
+    },
+    {
+     "t": "Πώς σε λένε;",
+     "en": "What's your name?"
+    }
+   ]
   },
   {
    "id": "u2",
@@ -47,7 +63,22 @@
     "g-gender",
     "g-aresei"
    ],
-   "mission": "At the next family meal: say “Καλή όρεξη”, compliment one dish, decline a third helping with “Όχι, ευχαριστώ, χόρτασα”, and ask yiayia how she makes something. Try to catch two ingredients."
+   "mission": "At the next family meal: say “Καλή όρεξη”, compliment one dish, decline a third helping with “Όχι, ευχαριστώ, χόρτασα”, and ask yiayia how she makes something. Try to catch two ingredients.",
+   "emoji": "🍽️",
+   "talk": [
+    {
+     "t": "Σου αρέσει το φαγητό;",
+     "en": "Do you like the food?"
+    },
+    {
+     "t": "Τι θέλεις να πιεις; Νερό ή κρασί;",
+     "en": "What do you want to drink? Water or wine?"
+    },
+    {
+     "t": "Τι φαγητό σου αρέσει;",
+     "en": "What food do you like?"
+    }
+   ]
   },
   {
    "id": "u3",
@@ -63,7 +94,22 @@
     "g-na",
     "g-middle"
    ],
-   "mission": "Introduce the baby in Greek to a relative and offer them a hold: “Θέλετε να τον κρατήσετε;”."
+   "mission": "Introduce the baby in Greek to a relative and offer them a hold: “Θέλετε να τον κρατήσετε;”.",
+   "emoji": "👶",
+   "talk": [
+    {
+     "t": "Πώς λένε το μωρό;",
+     "en": "What's the baby called?"
+    },
+    {
+     "t": "Κοιμάται καλά το μωρό;",
+     "en": "Does the baby sleep well?"
+    },
+    {
+     "t": "Σε ποιον μοιάζει;",
+     "en": "Who does he look like?"
+    }
+   ]
   },
   {
    "id": "u4",
@@ -79,7 +125,381 @@
     "g-aorist-irr",
     "g-past-be"
    ],
-   "mission": "Ask a relative “Τι κάνατε το Σαββατοκύριακο;”, answer the same question with two things you did, and when you leave say “Περάσαμε πολύ ωραία!”."
+   "mission": "Ask a relative “Τι κάνατε το Σαββατοκύριακο;”, answer the same question with two things you did, and when you leave say “Περάσαμε πολύ ωραία!”.",
+   "emoji": "🗣️",
+   "talk": [
+    {
+     "t": "Τι έκανες το Σαββατοκύριακο;",
+     "en": "What did you do at the weekend?"
+    },
+    {
+     "t": "Τι έφαγες χθες;",
+     "en": "What did you eat yesterday?"
+    },
+    {
+     "t": "Πού πήγατε; Ήταν ωραία;",
+     "en": "Where did you go? Was it nice?"
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "emoji": "❓",
+   "title": "Asking questions",
+   "subtitle": "Who, where, when, why",
+   "objectives": [
+    "Ask a relative where they live and what they do",
+    "Ask who someone is and what something is",
+    "Ask what someone wants to drink"
+   ],
+   "grammar": [
+    "g-questions",
+    "g-accusative"
+   ],
+   "mission": "At the next visit, ask a relative two things you don't know: “Τι δουλειά κάνεις;”, or “Πόσα παιδιά έχετε;”. Listen for one word you recognise in the answer.",
+   "talk": [
+    {
+     "t": "Πού μένετε τώρα;",
+     "en": "Where do you live now?"
+    },
+    {
+     "t": "Τι δουλειά κάνεις;",
+     "en": "What do you do for a living?"
+    },
+    {
+     "t": "Τι σου αρέσει στην Κύπρο;",
+     "en": "What do you like about Cyprus?"
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "emoji": "👪",
+   "title": "The family",
+   "subtitle": "Who's who, ages, whose is it",
+   "objectives": [
+    "Say who's who in your family",
+    "Ask and say how old someone is",
+    "Say whose something is"
+   ],
+   "grammar": [
+    "g-genitive",
+    "g-age"
+   ],
+   "mission": "Look at a family photo with a relative. Ask “Ποιος είναι αυτός;” about one person, and say one thing about your own family.",
+   "talk": [
+    {
+     "t": "Έχεις μεγάλη οικογένεια;",
+     "en": "Do you have a big family?"
+    },
+    {
+     "t": "Πόσο χρονών είναι το μωρό;",
+     "en": "How old is the baby?"
+    },
+    {
+     "t": "Σε ποιον μοιάζει το μωρό;",
+     "en": "Who does the baby look like?"
+    }
+   ]
+  },
+  {
+   "id": "u7",
+   "emoji": "🕘",
+   "title": "My day",
+   "subtitle": "Numbers, the time, days of the week",
+   "objectives": [
+    "Ask and tell the time",
+    "Say which day something is on",
+    "Describe your morning with a baby"
+   ],
+   "grammar": [
+    "g-time",
+    "g-often"
+   ],
+   "mission": "Before the next family meal, ask “Τι ώρα τρώμε;” and repeat the time back.",
+   "talk": [
+    {
+     "t": "Τι ώρα ξυπνάς;",
+     "en": "What time do you wake up?"
+    },
+    {
+     "t": "Τι κάνεις την Κυριακή;",
+     "en": "What do you do on Sundays?"
+    },
+    {
+     "t": "Πώς είναι το πρωί στο σπίτι σας;",
+     "en": "What are mornings like at your place?"
+    }
+   ]
+  },
+  {
+   "id": "u8",
+   "emoji": "🗓️",
+   "title": "Making plans",
+   "subtitle": "The future: what we'll do",
+   "objectives": [
+    "Say what you're going to do",
+    "Invite someone and agree a time",
+    "Say no without offending"
+   ],
+   "grammar": [
+    "g-future"
+   ],
+   "mission": "Make one small plan in Greek with a relative: “Θα έρθουμε την Κυριακή”, and agree a time.",
+   "talk": [
+    {
+     "t": "Τι θα κάνεις το Σάββατο;",
+     "en": "What are you going to do on Saturday?"
+    },
+    {
+     "t": "Πού θα πάτε το καλοκαίρι;",
+     "en": "Where are you going in the summer?"
+    },
+    {
+     "t": "Πότε θα έρθετε να μας δείτε;",
+     "en": "When are you coming to see us?"
+    }
+   ]
+  },
+  {
+   "id": "u9",
+   "emoji": "🧹",
+   "title": "Around the house",
+   "subtitle": "Helping, finding, fetching",
+   "objectives": [
+    "Offer to help and understand what you're asked to do",
+    "Ask where something is and follow the answer",
+    "Say where things are"
+   ],
+   "grammar": [
+    "g-place",
+    "g-imperative"
+   ],
+   "mission": "At the next family meal, offer “Να βοηθήσω;” before anyone asks, and follow one instruction in Greek.",
+   "talk": [
+    {
+     "t": "Τι έχεις στο ψυγείο;",
+     "en": "What's in your fridge?"
+    },
+    {
+     "t": "Πού είναι το τηλέφωνό σου;",
+     "en": "Where's your phone?"
+    },
+    {
+     "t": "Ποιος πλένει τα πιάτα στο σπίτι σας;",
+     "en": "Who washes the dishes at your place?"
+    }
+   ]
+  },
+  {
+   "id": "u10",
+   "emoji": "🍼",
+   "title": "Looking after the baby",
+   "subtitle": "Can, must, and what he's learning",
+   "objectives": [
+    "Say what the baby can and can't do yet",
+    "Tell someone what he needs",
+    "Ask a relative to help with him"
+   ],
+   "grammar": [
+    "g-can",
+    "g-still"
+   ],
+   "mission": "Tell a relative one new thing the baby does, and ask them in Greek to hold, feed or play with him.",
+   "talk": [
+    {
+     "t": "Τι του αρέσει του μωρού;",
+     "en": "What does the baby like?"
+    },
+    {
+     "t": "Τι τρώει το μωρό;",
+     "en": "What does the baby eat?"
+    },
+    {
+     "t": "Τι έμαθε να κάνει τώρα;",
+     "en": "What has he learned to do now?"
+    }
+   ]
+  },
+  {
+   "id": "u11",
+   "emoji": "🤒",
+   "title": "Not feeling well",
+   "subtitle": "The body, symptoms, the doctor",
+   "objectives": [
+    "Say what hurts and how you feel",
+    "Say what's wrong with the baby",
+    "Understand simple advice"
+   ],
+   "grammar": [
+    "g-hurts",
+    "g-plural"
+   ],
+   "mission": "At bath time, name five parts of the baby's body aloud in Greek: μύτη, χέρι, πόδι, αυτί, κοιλιά.",
+   "talk": [
+    {
+     "t": "Πώς νιώθεις σήμερα;",
+     "en": "How do you feel today?"
+    },
+    {
+     "t": "Τι κάνεις όταν το μωρό έχει πυρετό;",
+     "en": "What do you do when the baby has a temperature?"
+    },
+    {
+     "t": "Τι σε πονάει στο τέλος της μέρας;",
+     "en": "What hurts at the end of the day?"
+    }
+   ]
+  },
+  {
+   "id": "u12",
+   "emoji": "🍋",
+   "title": "Cooking with yiayia",
+   "subtitle": "Ingredients, amounts, steps",
+   "objectives": [
+    "Ask how much of something goes in",
+    "Follow simple cooking steps",
+    "Say what's missing"
+   ],
+   "grammar": [
+    "g-imp-obj",
+    "g-amounts"
+   ],
+   "mission": "Ask yiayia to show you one dish. Write down three steps in Greek, in her words.",
+   "talk": [
+    {
+     "t": "Τι μαγειρεύεις στο σπίτι;",
+     "en": "What do you cook at home?"
+    },
+    {
+     "t": "Ποιο φαγητό σου αρέσει πιο πολύ;",
+     "en": "What food do you like most?"
+    },
+    {
+     "t": "Πώς φτιάχνεις το αγαπημένο σου φαγητό;",
+     "en": "How do you make your favourite dish?"
+    }
+   ]
+  },
+  {
+   "id": "u13",
+   "emoji": "🛍️",
+   "title": "Out and about",
+   "subtitle": "Cafés, shops, directions",
+   "objectives": [
+    "Order politely in a café or bakery",
+    "Ask how much something is and pay",
+    "Ask the way and follow simple directions"
+   ],
+   "grammar": [
+    "g-would",
+    "g-directions"
+   ],
+   "mission": "Order something in Greek, in Cyprus or at a Greek bakery near you: “Θα ήθελα…”, then “Πόσο κάνει;”.",
+   "talk": [
+    {
+     "t": "Τι καφέ πίνεις;",
+     "en": "What kind of coffee do you drink?"
+    },
+    {
+     "t": "Πώς πάμε στο σπίτι σου;",
+     "en": "How do we get to your house?"
+    },
+    {
+     "t": "Τι σου αρέσει να αγοράζεις;",
+     "en": "What do you like buying?"
+    }
+   ]
+  },
+  {
+   "id": "u14",
+   "emoji": "📻",
+   "title": "When yiayia was young",
+   "subtitle": "The past that went on: used to",
+   "objectives": [
+    "Ask someone about their childhood",
+    "Say what you used to do",
+    "Follow the thread of a family story"
+   ],
+   "grammar": [
+    "g-imperfect",
+    "g-when"
+   ],
+   "mission": "Ask yiayia “Πού μένατε παλιά;” and catch three things from the answer. Tell your partner what you understood.",
+   "talk": [
+    {
+     "t": "Τι έπαιζες όταν ήσουν παιδί;",
+     "en": "What did you play when you were a child?"
+    },
+    {
+     "t": "Πώς γνωριστήκατε;",
+     "en": "How did you two meet?"
+    },
+    {
+     "t": "Πώς ήταν το σπίτι σας παλιά;",
+     "en": "What was your home like in the old days?"
+    }
+   ]
+  },
+  {
+   "id": "u15",
+   "emoji": "💬",
+   "title": "What do you think?",
+   "subtitle": "Opinions, comparing, agreeing",
+   "objectives": [
+    "Say what you think",
+    "Compare two things",
+    "Agree or disagree without offending"
+   ],
+   "grammar": [
+    "g-that",
+    "g-compare"
+   ],
+   "mission": "At the next family meal, give one opinion that starts with “Νομίζω ότι…”, then ask someone “Εσύ τι λες;”.",
+   "talk": [
+    {
+     "t": "Τι είναι καλύτερο, το χαλλούμι ή η φέτα;",
+     "en": "Which is better, halloumi or feta?"
+    },
+    {
+     "t": "Είναι δύσκολα τα ελληνικά;",
+     "en": "Is Greek difficult?"
+    },
+    {
+     "t": "Τι προτιμάς, τη θάλασσα ή το βουνό;",
+     "en": "Which do you prefer, the sea or the mountains?"
+    }
+   ]
+  },
+  {
+   "id": "u16",
+   "emoji": "🎉",
+   "title": "Celebrations and goodbyes",
+   "subtitle": "Wishes, name days, Easter, presents",
+   "objectives": [
+    "Give the right wish at the right moment",
+    "Thank someone properly for a present or a stay",
+    "Say a warm goodbye"
+   ],
+   "grammar": [
+    "g-wishes",
+    "g-if"
+   ],
+   "mission": "At the next birthday, name day or holiday, give the wish in Greek: “Χρόνια πολλά!”.",
+   "talk": [
+    {
+     "t": "Πότε είναι τα γενέθλιά σου;",
+     "en": "When is your birthday?"
+    },
+    {
+     "t": "Τι κάνετε τα Χριστούγεννα;",
+     "en": "What do you do at Christmas?"
+    },
+    {
+     "t": "Τι δώρο θέλεις φέτος;",
+     "en": "What present would you like this year?"
+    }
+   ]
   }
  ],
  "grammar": [
@@ -710,6 +1130,1073 @@
    "spanish": [
     "One choice fewer than in Spanish: no ser/estar and no era/fue. ήταν does it all."
    ]
+  },
+  {
+   "id": "g-questions",
+   "unit": "u5",
+   "title": "Question words",
+   "summary": "The question word goes first and the rest stays as it is. There is no ‘do’ or ‘does’.",
+   "body": [
+    {
+     "table": [
+      [
+       "ποιος / ποια / ποιο",
+       "who, which",
+       "quién, cuál"
+      ],
+      [
+       "τι",
+       "what",
+       "qué"
+      ],
+      [
+       "πού",
+       "where",
+       "dónde"
+      ],
+      [
+       "πότε",
+       "when",
+       "cuándo"
+      ],
+      [
+       "γιατί",
+       "why",
+       "por qué"
+      ],
+      [
+       "πώς",
+       "how",
+       "cómo"
+      ],
+      [
+       "πόσο / πόσα",
+       "how much / how many",
+       "cuánto / cuántos"
+      ]
+     ]
+    },
+    {
+     "p": "Ποιος changes with the person: ποιος for a man, ποια for a woman, ποιο for a neuter word."
+    },
+    {
+     "p": "The accent matters on two of them: πού is ‘where’, but που is ‘that’. The Greek question mark looks like a semicolon."
+    }
+   ],
+   "spanish": [
+    "Same order as Spanish: Πού μένετε; = ¿Dónde vive?",
+    "Γιατί is both por qué and porque."
+   ]
+  },
+  {
+   "id": "g-accusative",
+   "unit": "u5",
+   "title": "The object form: τον Ανδρέα",
+   "summary": "When someone receives the action, ο becomes τον, η becomes την, and masculine names lose their -ς.",
+   "body": [
+    {
+     "table": [
+      [
+       "Subject",
+       "Object"
+      ],
+      [
+       "ο Ανδρέας",
+       "τον Ανδρέα"
+      ],
+      [
+       "ο θείος",
+       "τον θείο"
+      ],
+      [
+       "η γιαγιά",
+       "τη γιαγιά"
+      ],
+      [
+       "η Μαρία",
+       "τη Μαρία"
+      ],
+      [
+       "το μωρό",
+       "το μωρό"
+      ]
+     ]
+    },
+    {
+     "p": "Ο Ανδρέας μιλάει = Andreas is speaking. Ξέρω τον Ανδρέα = I know Andreas."
+    },
+    {
+     "p": "The same form follows με, σε, από and για: με τον Ανδρέα, από την Αργεντινή, με τον παππού."
+    },
+    {
+     "p": "The ν of την often drops: τη γιαγιά, but την Ελένη. People understand either."
+    }
+   ],
+   "spanish": [
+    "It does the job of the personal a: conozco a Andrés = ξέρω τον Ανδρέα. Greek does it with every noun, by changing the article."
+   ]
+  },
+  {
+   "id": "g-genitive",
+   "unit": "u6",
+   "title": "Whose is it? Του, της, των",
+   "summary": "‘Of the’ is one word: του for a man or neuter word, της for a woman, των for several.",
+   "body": [
+    {
+     "table": [
+      [
+       "Subject",
+       "Of…"
+      ],
+      [
+       "ο Ανδρέας",
+       "του Ανδρέα"
+      ],
+      [
+       "ο θείος",
+       "του θείου"
+      ],
+      [
+       "η Μαρία",
+       "της Μαρίας"
+      ],
+      [
+       "η γιαγιά",
+       "της γιαγιάς"
+      ],
+      [
+       "το μωρό",
+       "του μωρού"
+      ],
+      [
+       "τα παιδιά",
+       "των παιδιών"
+      ]
+     ]
+    },
+    {
+     "p": "Το σπίτι της γιαγιάς = grandma's house. The owner comes second."
+    },
+    {
+     "p": "Feminine words gain an -ς here and masculine names lose theirs: the reverse of the subject form."
+    }
+   ],
+   "spanish": [
+    "Same order as la casa de la abuela, but της already contains ‘de la’."
+   ]
+  },
+  {
+   "id": "g-age",
+   "unit": "u6",
+   "title": "How old? Χρονών",
+   "summary": "Age is ‘to be’ plus a number plus χρονών (years) or μηνών (months).",
+   "body": [
+    {
+     "table": [
+      [
+       "Πόσο χρονών είσαι;",
+       "How old are you?"
+      ],
+      [
+       "Είμαι σαράντα χρονών.",
+       "I'm forty."
+      ],
+      [
+       "Είναι δύο χρονών.",
+       "He's two."
+      ]
+     ]
+    },
+    {
+     "p": "One changes with gender: ένας αδελφός, μια αδελφή, ένα παιδί."
+    },
+    {
+     "table": [
+      [
+       "ένα 1",
+       "δύο 2",
+       "τρία 3",
+       "τέσσερα 4",
+       "πέντε 5"
+      ],
+      [
+       "έξι 6",
+       "εφτά 7",
+       "οκτώ 8",
+       "εννιά 9",
+       "δέκα 10"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "είκοσι 20",
+       "τριάντα 30",
+       "σαράντα 40",
+       "πενήντα 50"
+      ],
+      [
+       "εξήντα 60",
+       "εβδομήντα 70",
+       "ογδόντα 80",
+       "ενενήντα 90"
+      ]
+     ]
+    },
+    {
+     "p": "Three and four change before χρονών: τριών χρονών, τεσσάρων χρονών."
+    }
+   ],
+   "spanish": [
+    "Spanish has age (tengo cuarenta años); Greek is age, like English: είμαι σαράντα χρονών."
+   ]
+  },
+  {
+   "id": "g-time",
+   "unit": "u7",
+   "title": "The time and the days",
+   "summary": "‘At’ is στις plus the hour, and στη only for one o'clock. Hours are feminine: μία, τρεις, τέσσερις.",
+   "body": [
+    {
+     "table": [
+      [
+       "Τι ώρα είναι;",
+       "What time is it?"
+      ],
+      [
+       "Είναι μία.",
+       "It's one o'clock."
+      ],
+      [
+       "Είναι τρεις και μισή.",
+       "It's half past three."
+      ],
+      [
+       "Είναι πέντε και τέταρτο.",
+       "It's quarter past five."
+      ],
+      [
+       "Είναι πέντε παρά τέταρτο.",
+       "It's quarter to five."
+      ],
+      [
+       "στις οκτώ",
+       "at eight"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Δευτέρα",
+       "Monday"
+      ],
+      [
+       "Τρίτη",
+       "Tuesday"
+      ],
+      [
+       "Τετάρτη",
+       "Wednesday"
+      ],
+      [
+       "Πέμπτη",
+       "Thursday"
+      ],
+      [
+       "Παρασκευή",
+       "Friday"
+      ],
+      [
+       "Σάββατο",
+       "Saturday"
+      ],
+      [
+       "Κυριακή",
+       "Sunday"
+      ]
+     ]
+    },
+    {
+     "p": "‘On’ a day is just the article: την Τρίτη, την Κυριακή, but το Σάββατο."
+    },
+    {
+     "p": "Parts of the day the same way: το πρωί (in the morning), το μεσημέρι, το απόγευμα, το βράδυ. After ten come έντεκα (11) and δώδεκα (12)."
+    }
+   ],
+   "spanish": [
+    "στις οκτώ = a las ocho. τρεις και μισή = las tres y media. παρά = menos."
+   ]
+  },
+  {
+   "id": "g-often",
+   "unit": "u7",
+   "title": "How often: πάντα, κάθε μέρα, ποτέ",
+   "summary": "Words for how often. Ποτέ (never) also needs δεν.",
+   "body": [
+    {
+     "table": [
+      [
+       "πάντα",
+       "always"
+      ],
+      [
+       "συνήθως",
+       "usually"
+      ],
+      [
+       "μερικές φορές",
+       "sometimes"
+      ],
+      [
+       "κάθε μέρα",
+       "every day"
+      ],
+      [
+       "δεν … ποτέ",
+       "never"
+      ]
+     ]
+    },
+    {
+     "p": "Δεν πίνω ποτέ καφέ = I never drink coffee. Two negatives, and that's correct."
+    }
+   ],
+   "spanish": [
+    "Same double negative as Spanish: no tomo nunca café."
+   ]
+  },
+  {
+   "id": "g-future",
+   "unit": "u8",
+   "title": "The future: θα",
+   "summary": "Put θα before the verb. For a one-off action the verb keeps the stem of the past: έφαγα → θα φάω.",
+   "body": [
+    {
+     "table": [
+      [
+       "Present",
+       "Past",
+       "Future (I)",
+       "Spanish"
+      ],
+      [
+       "πάω",
+       "πήγα",
+       "θα πάω",
+       "voy a ir"
+      ],
+      [
+       "τρώω",
+       "έφαγα",
+       "θα φάω",
+       "voy a comer"
+      ],
+      [
+       "κάνω",
+       "έκανα",
+       "θα κάνω",
+       "voy a hacer"
+      ],
+      [
+       "έρχομαι",
+       "ήρθα",
+       "θα έρθω",
+       "voy a venir"
+      ],
+      [
+       "φέρνω",
+       "έφερα",
+       "θα φέρω",
+       "voy a traer"
+      ],
+      [
+       "βλέπω",
+       "είδα",
+       "θα δω",
+       "voy a ver"
+      ],
+      [
+       "μιλάω",
+       "μίλησα",
+       "θα μιλήσω",
+       "voy a hablar"
+      ]
+     ]
+    },
+    {
+     "p": "Θα never changes. The ending tells you who: θα πάω, θα πας, θα πάει, θα πάμε, θα πάτε, θα πάνε."
+    },
+    {
+     "p": "You already know these forms from να: θέλω να φάω, so θα φάω."
+    },
+    {
+     "p": "To say no: δεν θα έρθω."
+    }
+   ],
+   "spanish": [
+    "Think of θα as a ‘voy a’ that never conjugates."
+   ]
+  },
+  {
+   "id": "g-place",
+   "unit": "u9",
+   "title": "Where things are",
+   "summary": "Σε joins the article: στο, στη, στον. For exact places, put a word in front.",
+   "body": [
+    {
+     "table": [
+      [
+       "στο τραπέζι",
+       "at or on the table"
+      ],
+      [
+       "πάνω στο τραπέζι",
+       "on top of the table"
+      ],
+      [
+       "μέσα στο ψυγείο",
+       "inside the fridge"
+      ],
+      [
+       "δίπλα στην πόρτα",
+       "next to the door"
+      ],
+      [
+       "κάτω από το τραπέζι",
+       "under the table"
+      ],
+      [
+       "πίσω από την πόρτα",
+       "behind the door"
+      ]
+     ]
+    },
+    {
+     "p": "On, inside and next to go with σε. Under and behind go with από."
+    }
+   ],
+   "spanish": [
+    "Where Spanish uses de (debajo de, al lado de), Greek uses από or σε."
+   ]
+  },
+  {
+   "id": "g-imperative",
+   "unit": "u9",
+   "title": "Do this! Φέρε, βάλε, δώσε",
+   "summary": "To one person you know, commands end in -ε. To several people, or politely, in -τε.",
+   "body": [
+    {
+     "table": [
+      [
+       "",
+       "one person",
+       "several, or polite"
+      ],
+      [
+       "bring",
+       "φέρε",
+       "φέρτε"
+      ],
+      [
+       "put",
+       "βάλε",
+       "βάλτε"
+      ],
+      [
+       "give",
+       "δώσε",
+       "δώστε"
+      ],
+      [
+       "open",
+       "άνοιξε",
+       "ανοίξτε"
+      ],
+      [
+       "close",
+       "κλείσε",
+       "κλείστε"
+      ],
+      [
+       "take",
+       "πάρε",
+       "πάρτε"
+      ],
+      [
+       "sit",
+       "κάθισε",
+       "καθίστε"
+      ],
+      [
+       "come",
+       "έλα",
+       "ελάτε"
+      ]
+     ]
+    },
+    {
+     "p": "‘Don't’ is μην plus the form you use after να: μην ανοίξεις την πόρτα."
+    },
+    {
+     "p": "Within the family a bare command isn't rude. Σε παρακαλώ makes it softer."
+    }
+   ],
+   "spanish": [
+    "φέρε = traé, βάλε = poné. And as in Spanish, the negative changes form: μην ανοίξεις = no abras."
+   ]
+  },
+  {
+   "id": "g-can",
+   "unit": "u10",
+   "title": "Can and must, both with να",
+   "summary": "Μπορώ (I can) and πρέπει (must) are followed by να and a second verb with its own ending.",
+   "body": [
+    {
+     "table": [
+      [
+       "Μπορώ να έρθω.",
+       "I can come."
+      ],
+      [
+       "Μπορείς να βοηθήσεις;",
+       "Can you help?"
+      ],
+      [
+       "Πρέπει να φάω.",
+       "I have to eat."
+      ],
+      [
+       "Πρέπει να φάει.",
+       "He has to eat."
+      ],
+      [
+       "Πρέπει να φύγουμε.",
+       "We have to go."
+      ]
+     ]
+    },
+    {
+     "p": "Πρέπει never changes. The person shows only on the second verb."
+    },
+    {
+     "p": "Δεν πρέπει να… means ‘mustn't’."
+    }
+   ],
+   "spanish": [
+    "Spanish uses an infinitive: puedo ir, tengo que comer. Greek conjugates both halves: puedo que vaya."
+   ]
+  },
+  {
+   "id": "g-still",
+   "unit": "u10",
+   "title": "Already, still, not yet",
+   "summary": "Κιόλας = already, ακόμα = still, δεν … ακόμα = not yet.",
+   "body": [
+    {
+     "table": [
+      [
+       "Περπατάει κιόλας!",
+       "He's walking already!"
+      ],
+      [
+       "Κοιμάται ακόμα.",
+       "He's still asleep."
+      ],
+      [
+       "Δεν περπατάει ακόμα.",
+       "He isn't walking yet."
+      ]
+     ]
+    },
+    {
+     "p": "With food, ακόμα means ‘more’: λίγο ακόμα = a little more."
+    }
+   ],
+   "spanish": [
+    "ya, todavía, todavía no. The same three ideas."
+   ]
+  },
+  {
+   "id": "g-hurts",
+   "unit": "u11",
+   "title": "It hurts me: με πονάει",
+   "summary": "What hurts is the subject; the person is με, σε, τον: με πονάει το κεφάλι.",
+   "body": [
+    {
+     "table": [
+      [
+       "Με πονάει το κεφάλι.",
+       "My head hurts."
+      ],
+      [
+       "Σε πονάει;",
+       "Does it hurt you?"
+      ],
+      [
+       "Τον πονάει το αυτί.",
+       "His ear hurts."
+      ],
+      [
+       "Με πονάνε τα πόδια μου.",
+       "My legs hurt."
+      ]
+     ]
+    },
+    {
+     "p": "One thing: πονάει. Several: πονάνε."
+    },
+    {
+     "p": "Being ill is an adjective: είμαι άρρωστη (a woman), είμαι άρρωστος (a man)."
+    }
+   ],
+   "spanish": [
+    "Built like me duele la cabeza. One trap: Greek uses με here, not μου."
+   ]
+  },
+  {
+   "id": "g-plural",
+   "unit": "u11",
+   "title": "One or many",
+   "summary": "Each gender has its own plural, and the article changes too: ο and η become οι, το becomes τα.",
+   "body": [
+    {
+     "table": [
+      [
+       "ο φίλος",
+       "οι φίλοι",
+       "friends"
+      ],
+      [
+       "η μέρα",
+       "οι μέρες",
+       "days"
+      ],
+      [
+       "το χέρι",
+       "τα χέρια",
+       "hands"
+      ],
+      [
+       "το μήλο",
+       "τα μήλα",
+       "apples"
+      ],
+      [
+       "το μωρό",
+       "τα μωρά",
+       "babies"
+      ]
+     ]
+    },
+    {
+     "p": "Adjectives follow: μικρό χέρι, μικρά χέρια."
+    }
+   ],
+   "spanish": [
+    "Spanish adds an -s. Greek swaps the ending."
+   ]
+  },
+  {
+   "id": "g-imp-obj",
+   "unit": "u12",
+   "title": "After a command, the pronoun goes behind",
+   "summary": "Normally το and μου come before the verb. After a command they come after: δώσε μου, κόψε το.",
+   "body": [
+    {
+     "table": [
+      [
+       "Statement",
+       "Command",
+       ""
+      ],
+      [
+       "το κόβω",
+       "κόψε το",
+       "cut it"
+      ],
+      [
+       "το βάζω",
+       "βάλε το",
+       "put it"
+      ],
+      [
+       "μου δίνεις",
+       "δώσε μου",
+       "give me"
+      ],
+      [
+       "τα φέρνω",
+       "φέρε τα",
+       "bring them"
+      ]
+     ]
+    },
+    {
+     "p": "With ‘don't’ they go back in front: μην το βάλεις."
+    },
+    {
+     "p": "Recipe order: πρώτα first, μετά then, στο τέλος at the end."
+    },
+    {
+     "p": "Fast speech drops a vowel: βάλ' το, δώσ' μου. Same meaning."
+    }
+   ],
+   "spanish": [
+    "Exactly the Spanish rule: ponelo, but no lo pongas and lo pongo."
+   ]
+  },
+  {
+   "id": "g-amounts",
+   "unit": "u12",
+   "title": "A bit of, a kilo of",
+   "summary": "Amounts go straight before the noun, with no word for ‘of’.",
+   "body": [
+    {
+     "table": [
+      [
+       "λίγο αλάτι",
+       "a little salt"
+      ],
+      [
+       "πολύ λεμόνι",
+       "a lot of lemon"
+      ],
+      [
+       "ένα κιλό ντομάτες",
+       "a kilo of tomatoes"
+      ],
+      [
+       "μισό κιλό κρέας",
+       "half a kilo of meat"
+      ],
+      [
+       "δύο κουταλιές λάδι",
+       "two spoonfuls of oil"
+      ]
+     ]
+    },
+    {
+     "p": "Πόσο for what you can't count (Πόσο αλάτι;), πόσα or πόσες for what you can (Πόσα αυγά; Πόσες ντομάτες;)."
+    }
+   ],
+   "spanish": [
+    "Drop the de: un kilo de tomates = ένα κιλό ντομάτες."
+   ]
+  },
+  {
+   "id": "g-would",
+   "unit": "u13",
+   "title": "I'd like: θα ήθελα",
+   "summary": "Θα ήθελα is the polite ‘I'd like’. It takes a thing, or να and a verb.",
+   "body": [
+    {
+     "table": [
+      [
+       "Θα ήθελα έναν καφέ.",
+       "I'd like a coffee."
+      ],
+      [
+       "Θα θέλαμε δύο καφέδες.",
+       "We'd like two coffees."
+      ],
+      [
+       "Θα ήθελα να πληρώσω.",
+       "I'd like to pay."
+      ],
+      [
+       "Μου φέρνετε τον λογαριασμό;",
+       "Could you bring me the bill?"
+      ]
+     ]
+    },
+    {
+     "p": "A plain question in the present is polite too: Μου φέρνετε…;"
+    }
+   ],
+   "spanish": [
+    "= quisiera. And Μου φέρνετε…; works like ¿Me trae…?"
+   ]
+  },
+  {
+   "id": "g-directions",
+   "unit": "u13",
+   "title": "Left, right, straight on",
+   "summary": "A handful of words gets you anywhere.",
+   "body": [
+    {
+     "table": [
+      [
+       "αριστερά",
+       "left"
+      ],
+      [
+       "δεξιά",
+       "right"
+      ],
+      [
+       "ευθεία",
+       "straight on"
+      ],
+      [
+       "κοντά",
+       "near"
+      ],
+      [
+       "μακριά",
+       "far"
+      ],
+      [
+       "στη γωνία",
+       "on the corner"
+      ],
+      [
+       "απέναντι",
+       "opposite"
+      ]
+     ]
+    },
+    {
+     "p": "Πώς πάμε στην παραλία; asks the way. Listen for στρίψτε (turn) and πηγαίνετε (go)."
+    }
+   ],
+   "spanish": [
+    "στρίψτε = doble, ευθεία = derecho, δεξιά = a la derecha."
+   ]
+  },
+  {
+   "id": "g-imperfect",
+   "unit": "u14",
+   "title": "Used to: the ongoing past",
+   "summary": "For habits and background, keep the present stem and add past endings: έπαιζα, έμενα, δούλευα.",
+   "body": [
+    {
+     "table": [
+      [
+       "Present",
+       "It happened",
+       "Used to, was"
+      ],
+      [
+       "παίζω",
+       "έπαιξα",
+       "έπαιζα"
+      ],
+      [
+       "μένω",
+       "έμεινα",
+       "έμενα"
+      ],
+      [
+       "δουλεύω",
+       "δούλεψα",
+       "δούλευα"
+      ],
+      [
+       "τρώω",
+       "έφαγα",
+       "έτρωγα"
+      ],
+      [
+       "κάνω",
+       "έκανα",
+       "έκανα"
+      ],
+      [
+       "μιλάω",
+       "μίλησα",
+       "μιλούσα"
+      ],
+      [
+       "έχω",
+       "είχα",
+       "είχα"
+      ]
+     ]
+    },
+    {
+     "p": "Έφαγα = I ate, once. Έτρωγα = I used to eat, or I was eating."
+    },
+    {
+     "p": "Verbs in -άω take -ούσα: μιλούσα, γελούσα."
+    }
+   ],
+   "spanish": [
+    "This is the Spanish imperfecto: έπαιζα = jugaba, έμενα = vivía. You already feel the difference between jugué and jugaba. Trust it."
+   ]
+  },
+  {
+   "id": "g-when",
+   "unit": "u14",
+   "title": "When: πότε or όταν",
+   "summary": "Πότε asks. Όταν joins two halves of a sentence.",
+   "body": [
+    {
+     "table": [
+      [
+       "Πότε ήρθες;",
+       "When did you come?"
+      ],
+      [
+       "Όταν ήμουν μικρός, έμενα εδώ.",
+       "When I was little (a man), I lived here."
+      ],
+      [
+       "Όταν ήμουν μικρή, έμενα εδώ.",
+       "The same, said by a woman."
+      ]
+     ]
+    }
+   ],
+   "spanish": [
+    "πότε = ¿cuándo?, όταν = cuando."
+   ]
+  },
+  {
+   "id": "g-that",
+   "unit": "u15",
+   "title": "Ότι and που: two words for ‘that’",
+   "summary": "Ότι reports a thought or a fact. Που describes, or gives the reason for a feeling.",
+   "body": [
+    {
+     "table": [
+      [
+       "Νομίζω ότι έχεις δίκιο.",
+       "I think (that) you're right."
+      ],
+      [
+       "Ξέρω ότι πεινάει.",
+       "I know (that) he's hungry."
+      ],
+      [
+       "το φαγητό που μου αρέσει",
+       "the food (that) I like"
+      ],
+      [
+       "Χαίρομαι που ήρθατε.",
+       "I'm glad (that) you came."
+      ]
+     ]
+    },
+    {
+     "p": "English often drops ‘that’. Greek never does."
+    },
+    {
+     "p": "Που without an accent. With one, πού, it means ‘where’."
+    }
+   ],
+   "spanish": [
+    "Both are que in Spanish. If it follows creer, saber or decir, use ότι. If it follows a noun or an emotion, use που."
+   ]
+  },
+  {
+   "id": "g-compare",
+   "unit": "u15",
+   "title": "More, better, the best",
+   "summary": "Πιο plus the adjective, and από for ‘than’.",
+   "body": [
+    {
+     "table": [
+      [
+       "μεγάλο",
+       "πιο μεγάλο",
+       "το πιο μεγάλο",
+       "big"
+      ],
+      [
+       "ωραίο",
+       "πιο ωραίο",
+       "το πιο ωραίο",
+       "nice"
+      ],
+      [
+       "καλό",
+       "καλύτερο",
+       "το καλύτερο",
+       "good"
+      ]
+     ]
+    },
+    {
+     "p": "They agree like any adjective: η σούπα είναι καλύτερη, το ψωμί είναι καλύτερο."
+    },
+    {
+     "p": "Η Κύπρος είναι πιο μικρή από την Αργεντινή = Cyprus is smaller than Argentina."
+    }
+   ],
+   "spanish": [
+    "πιο = más, από = que. And καλύτερο = mejor: irregular in both."
+   ]
+  },
+  {
+   "id": "g-wishes",
+   "unit": "u16",
+   "title": "Wishes: καλό, and να",
+   "summary": "Greek has a wish for every moment. Most are καλό, καλή or καλά plus the occasion, or να plus a verb.",
+   "body": [
+    {
+     "table": [
+      [
+       "Χρόνια πολλά!",
+       "birthdays, name days and holidays"
+      ],
+      [
+       "Να ζήσετε!",
+       "to newlyweds"
+      ],
+      [
+       "Καλό ταξίδι!",
+       "before a journey"
+      ],
+      [
+       "Με γεια!",
+       "for new clothes or a haircut"
+      ],
+      [
+       "Να είστε καλά!",
+       "a warm reply to thanks"
+      ],
+      [
+       "Καλή δύναμη!",
+       "to someone going through a lot"
+      ]
+     ]
+    },
+    {
+     "p": "At Easter: Χριστός Ανέστη! The answer is Αληθώς Ανέστη!"
+    }
+   ],
+   "spanish": [
+    "Να plus a verb is que plus subjuntivo: να είστε καλά = que estén bien."
+   ]
+  },
+  {
+   "id": "g-if",
+   "unit": "u16",
+   "title": "If and when you come",
+   "summary": "After αν (if) and όταν (when) there is no θα. The other half takes it.",
+   "body": [
+    {
+     "table": [
+      [
+       "Αν έρθετε, θα χαρούμε.",
+       "If you come, we'll be happy."
+      ],
+      [
+       "Όταν έρθετε, θα φάμε μαζί.",
+       "When you come, we'll eat together."
+      ],
+      [
+       "Αν θέλεις, πάμε.",
+       "If you want, let's go."
+      ]
+     ]
+    }
+   ],
+   "spanish": [
+    "Όταν έρθετε = cuando vengan: same feeling as the subjuntivo. But after αν Greek uses that form too, where Spanish says si vienen."
+   ]
   }
  ],
  "items": [
@@ -722,7 +2209,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "γιαγιά"
+   "t": "γιαγιά",
+   "pic": "👵"
   },
   {
    "id": "r02",
@@ -733,7 +2221,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "παππούς"
+   "t": "παππούς",
+   "pic": "👴"
   },
   {
    "id": "r03",
@@ -744,7 +2233,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "ψωμί"
+   "t": "ψωμί",
+   "pic": "🍞"
   },
   {
    "id": "r04",
@@ -755,7 +2245,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "νερό"
+   "t": "νερό",
+   "pic": "💧"
   },
   {
    "id": "r05",
@@ -766,7 +2257,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "μωρό"
+   "t": "μωρό",
+   "pic": "👶"
   },
   {
    "id": "r06",
@@ -788,7 +2280,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "ντομάτα"
+   "t": "ντομάτα",
+   "pic": "🍅"
   },
   {
    "id": "r08",
@@ -854,7 +2347,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "αυγό"
+   "t": "αυγό",
+   "pic": "🥚"
   },
   {
    "id": "r14",
@@ -865,7 +2359,8 @@
    "tags": [
     "g-sounds"
    ],
-   "t": "καφές"
+   "t": "καφές",
+   "pic": "☕"
   },
   {
    "id": "a01",
@@ -880,7 +2375,8 @@
    "t": "Γεια σας.",
    "alt": [
     "Χαίρετε."
-   ]
+   ],
+   "tr": "Ya sas"
   },
   {
    "id": "a02",
@@ -946,7 +2442,8 @@
     "Είμαι ο {me}.",
     "Είμαι η {me}.",
     "Το όνομά μου είναι {me}."
-   ]
+   ],
+   "tr": "Me léne {ME}"
   },
   {
    "id": "a06",
@@ -959,7 +2456,8 @@
    "alt": [
     "Χάρηκα.",
     "Χάρηκα πολύ."
-   ]
+   ],
+   "tr": "Héro polí"
   },
   {
    "id": "a07",
@@ -1255,12 +2753,12 @@
   {
    "id": "c03",
    "unit": "u3",
-   "en": "He's six months old.",
-   "es": "Tiene seis meses.",
-   "lit": "he-is of-six months",
+   "en": "He's {AGE} old.",
+   "es": "Tiene {ageEs}.",
+   "lit": "he-is of-{AGE}",
    "tags": [],
    "note": "Age of babies uses ‘of … months’: δέκα μηνών, ενός έτους (one year).",
-   "t": "Είναι έξι μηνών."
+   "t": "Είναι {age}."
   },
   {
    "id": "c04",
@@ -1585,6 +3083,2599 @@
    "lit": "them we-say",
    "alt": [
     "Θα τα πούμε!"
+   ]
+  },
+  {
+   "id": "u5-01",
+   "unit": "u5",
+   "t": "Πού μένετε;",
+   "en": "Where do you live? (polite)",
+   "es": "¿Dónde vive?",
+   "tags": [
+    "g-questions",
+    "g-formal"
+   ]
+  },
+  {
+   "id": "u5-02",
+   "unit": "u5",
+   "t": "Από πού είστε;",
+   "en": "Where are you from? (polite)",
+   "es": "¿De dónde es usted?",
+   "tags": [
+    "g-questions",
+    "g-formal"
+   ],
+   "lit": "from where are-you"
+  },
+  {
+   "id": "u5-03",
+   "unit": "u5",
+   "t": "Είμαι από την Αργεντινή.",
+   "en": "I'm from Argentina.",
+   "es": "Soy de Argentina.",
+   "tags": [
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "u5-04",
+   "unit": "u5",
+   "t": "Τι είναι αυτό;",
+   "en": "What's this?",
+   "es": "¿Qué es esto?",
+   "tags": [
+    "g-questions"
+   ],
+   "variant": {
+    "t": "Ίντα που εν τούτο;",
+    "note": "Cypriot: ίντα που = τι, εν = είναι, τούτο = αυτό."
+   }
+  },
+  {
+   "id": "u5-05",
+   "unit": "u5",
+   "t": "Ποιος είναι αυτός;",
+   "en": "Who's that? (a man)",
+   "es": "¿Quién es ese?",
+   "tags": [
+    "g-questions"
+   ],
+   "note": "For a woman: Ποια είναι αυτή;"
+  },
+  {
+   "id": "u5-06",
+   "unit": "u5",
+   "t": "το σπίτι",
+   "en": "the house, home",
+   "es": "la casa",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🏠"
+  },
+  {
+   "id": "u5-07",
+   "unit": "u5",
+   "t": "Τι δουλειά κάνεις;",
+   "en": "What do you do for a living? (to one person you know)",
+   "es": "¿De qué trabajás?",
+   "tags": [
+    "g-questions"
+   ],
+   "lit": "what work you-do"
+  },
+  {
+   "id": "u5-08",
+   "unit": "u5",
+   "t": "Δουλεύω σε γραφείο.",
+   "en": "I work in an office.",
+   "es": "Trabajo en una oficina.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u5-09",
+   "unit": "u5",
+   "t": "Πόσα παιδιά έχετε;",
+   "en": "How many children do you have? (polite)",
+   "es": "¿Cuántos hijos tiene?",
+   "tags": [
+    "g-questions",
+    "g-formal"
+   ]
+  },
+  {
+   "id": "u5-10",
+   "unit": "u5",
+   "t": "Έχουμε ένα παιδί.",
+   "en": "We have one child.",
+   "es": "Tenemos un hijo.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u5-11",
+   "unit": "u5",
+   "t": "το αυτοκίνητο",
+   "en": "the car",
+   "es": "el auto",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🚗"
+  },
+  {
+   "id": "u5-12",
+   "unit": "u5",
+   "t": "Πότε έρχεστε;",
+   "en": "When are you coming? (to two or more people)",
+   "es": "¿Cuándo vienen?",
+   "tags": [
+    "g-questions",
+    "g-middle"
+   ]
+  },
+  {
+   "id": "u5-13",
+   "unit": "u5",
+   "t": "Γιατί γελάτε;",
+   "en": "Why are you laughing? (to two or more people)",
+   "es": "¿Por qué se ríen?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u5-14",
+   "unit": "u5",
+   "t": "Ποιον περιμένεις;",
+   "en": "Who are you waiting for?",
+   "es": "¿A quién esperás?",
+   "tags": [
+    "g-questions",
+    "g-accusative"
+   ],
+   "note": "Ποιος becomes ποιον because the person is the object. English ‘whom’ is the same idea."
+  },
+  {
+   "id": "u5-15",
+   "unit": "u5",
+   "t": "Περιμένω τον θείο.",
+   "en": "I'm waiting for my uncle.",
+   "es": "Espero al tío.",
+   "tags": [
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "u5-16",
+   "unit": "u5",
+   "t": "Ξέρεις τον Ανδρέα;",
+   "en": "Do you know Andreas?",
+   "es": "¿Conocés a Andrés?",
+   "tags": [
+    "g-accusative"
+   ],
+   "alt": [
+    "Γνωρίζεις τον Ανδρέα;"
+   ]
+  },
+  {
+   "id": "u5-17",
+   "unit": "u5",
+   "t": "η θάλασσα",
+   "en": "the sea",
+   "es": "el mar",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🌊"
+  },
+  {
+   "id": "u5-18",
+   "unit": "u5",
+   "t": "Τι θέλεις να πιεις;",
+   "en": "What do you want to drink?",
+   "es": "¿Qué querés tomar?",
+   "tags": [
+    "g-questions",
+    "g-na"
+   ],
+   "alt": [
+    "Τι θες να πιεις;"
+   ]
+  },
+  {
+   "id": "u5-19",
+   "unit": "u5",
+   "t": "Πού είναι η τουαλέτα;",
+   "en": "Where's the toilet?",
+   "es": "¿Dónde está el baño?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u5-20",
+   "unit": "u5",
+   "t": "το τηλέφωνο",
+   "en": "the phone",
+   "es": "el teléfono",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "📱"
+  },
+  {
+   "id": "u6-01",
+   "unit": "u6",
+   "t": "Έχω έναν αδελφό.",
+   "en": "I have a brother.",
+   "es": "Tengo un hermano.",
+   "tags": [
+    "g-accusative"
+   ],
+   "alt": [
+    "Έχω έναν αδερφό."
+   ],
+   "variant": {
+    "t": "Έχω έναν αρφό.",
+    "note": "Cypriot: αρφός = αδελφός."
+   }
+  },
+  {
+   "id": "u6-02",
+   "unit": "u6",
+   "t": "Αυτή είναι η αδελφή μου.",
+   "en": "This is my sister.",
+   "es": "Esta es mi hermana.",
+   "tags": [
+    "g-possessive"
+   ],
+   "alt": [
+    "Αυτή είναι η αδερφή μου."
+   ]
+  },
+  {
+   "id": "u6-03",
+   "unit": "u6",
+   "t": "Πόσο χρονών είναι;",
+   "en": "How old is he?",
+   "es": "¿Cuántos años tiene?",
+   "tags": [
+    "g-age"
+   ]
+  },
+  {
+   "id": "u6-04",
+   "unit": "u6",
+   "t": "Είναι δύο χρονών.",
+   "en": "He's two years old.",
+   "es": "Tiene dos años.",
+   "tags": [
+    "g-age"
+   ]
+  },
+  {
+   "id": "u6-05",
+   "unit": "u6",
+   "t": "η κόρη",
+   "en": "the daughter",
+   "es": "la hija",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "👧"
+  },
+  {
+   "id": "u6-06",
+   "unit": "u6",
+   "t": "Είμαι παντρεμένη.",
+   "en": "I'm married.",
+   "es": "Estoy casada / casado.",
+   "tags": [
+    "g-gender"
+   ],
+   "tm": "Είμαι παντρεμένος."
+  },
+  {
+   "id": "u6-07",
+   "unit": "u6",
+   "t": "Αυτή είναι η πεθερά μου.",
+   "en": "This is my mother-in-law.",
+   "es": "Esta es mi suegra.",
+   "tags": [
+    "g-possessive"
+   ]
+  },
+  {
+   "id": "u6-08",
+   "unit": "u6",
+   "t": "ο πεθερός",
+   "en": "the father-in-law",
+   "es": "el suegro",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "👴"
+  },
+  {
+   "id": "u6-09",
+   "unit": "u6",
+   "t": "ο γαμπρός",
+   "en": "the son-in-law, the groom",
+   "es": "el yerno, el novio",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🤵",
+   "note": "What the family calls the man who married in, sometimes for life. The woman is η νύφη."
+  },
+  {
+   "id": "u6-10",
+   "unit": "u6",
+   "t": "Τα ξαδέλφια μου μένουν στην Αργεντινή.",
+   "en": "My cousins live in Argentina.",
+   "es": "Mis primos viven en Argentina.",
+   "tags": [
+    "g-possessive"
+   ],
+   "alt": [
+    "Τα ξαδέρφια μου μένουν στην Αργεντινή."
+   ]
+  },
+  {
+   "id": "u6-11",
+   "unit": "u6",
+   "t": "Το σπίτι της γιαγιάς είναι μεγάλο.",
+   "en": "Grandma's house is big.",
+   "es": "La casa de la abuela es grande.",
+   "tags": [
+    "g-genitive"
+   ]
+  },
+  {
+   "id": "u6-12",
+   "unit": "u6",
+   "t": "Τίνος είναι αυτό;",
+   "en": "Whose is this?",
+   "es": "¿De quién es esto?",
+   "tags": [
+    "g-genitive",
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u6-13",
+   "unit": "u6",
+   "t": "Είναι του μωρού.",
+   "en": "It's the baby's.",
+   "es": "Es del bebé.",
+   "tags": [
+    "g-genitive"
+   ]
+  },
+  {
+   "id": "u6-14",
+   "unit": "u6",
+   "t": "Πώς λένε τον αδελφό σου;",
+   "en": "What's your brother's name?",
+   "es": "¿Cómo se llama tu hermano?",
+   "tags": [
+    "g-accusative",
+    "g-clitic"
+   ],
+   "alt": [
+    "Πώς λένε τον αδερφό σου;"
+   ]
+  },
+  {
+   "id": "u6-15",
+   "unit": "u6",
+   "t": "οι γονείς",
+   "en": "the parents",
+   "es": "los padres",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "👫"
+  },
+  {
+   "id": "u6-16",
+   "unit": "u6",
+   "t": "Οι γονείς μου είναι στην Αργεντινή.",
+   "en": "My parents are in Argentina.",
+   "es": "Mis padres están en Argentina.",
+   "tags": [
+    "g-possessive"
+   ]
+  },
+  {
+   "id": "u6-17",
+   "unit": "u6",
+   "t": "Έχουμε μεγάλη οικογένεια.",
+   "en": "We have a big family.",
+   "es": "Tenemos una familia grande.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u6-18",
+   "unit": "u6",
+   "t": "Είμαστε πέντε στην οικογένεια.",
+   "en": "There are five of us in the family.",
+   "es": "Somos cinco en la familia.",
+   "tags": [
+    "g-age"
+   ]
+  },
+  {
+   "id": "u6-19",
+   "unit": "u6",
+   "t": "Μου λείπει η οικογένειά μου.",
+   "en": "I miss my family.",
+   "es": "Extraño a mi familia.",
+   "tags": [
+    "g-aresei"
+   ],
+   "lit": "to-me is-missing the family my",
+   "note": "Built like μου αρέσει. The extra accent on οικογένειά is a rule: μου leans on the word before it."
+  },
+  {
+   "id": "u6-20",
+   "unit": "u6",
+   "t": "τα εγγόνια",
+   "en": "the grandchildren",
+   "es": "los nietos",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🧒"
+  },
+  {
+   "id": "u7-01",
+   "unit": "u7",
+   "t": "Τι ώρα είναι;",
+   "en": "What time is it?",
+   "es": "¿Qué hora es?",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "u7-02",
+   "unit": "u7",
+   "t": "Είναι οκτώ και μισή.",
+   "en": "It's half past eight.",
+   "es": "Son las ocho y media.",
+   "tags": [
+    "g-time"
+   ],
+   "alt": [
+    "Είναι οχτώ και μισή.",
+    "Είναι οκτώμισι.",
+    "Είναι οχτώμισι."
+   ]
+  },
+  {
+   "id": "u7-03",
+   "unit": "u7",
+   "t": "Τι ώρα τρώμε;",
+   "en": "What time are we eating?",
+   "es": "¿A qué hora comemos?",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "u7-04",
+   "unit": "u7",
+   "t": "Στις δύο.",
+   "en": "At two o'clock.",
+   "es": "A las dos.",
+   "tags": [
+    "g-time"
+   ],
+   "alt": [
+    "Στις δύο η ώρα."
+   ]
+  },
+  {
+   "id": "u7-05",
+   "unit": "u7",
+   "t": "το πρωί",
+   "en": "the morning, in the morning",
+   "es": "la mañana, a la mañana",
+   "tags": [
+    "g-time"
+   ],
+   "pic": "🌅"
+  },
+  {
+   "id": "u7-06",
+   "unit": "u7",
+   "t": "Ξυπνάω στις έξι.",
+   "en": "I wake up at six.",
+   "es": "Me despierto a las seis.",
+   "tags": [
+    "g-time"
+   ],
+   "alt": [
+    "Ξυπνώ στις έξι."
+   ]
+  },
+  {
+   "id": "u7-07",
+   "unit": "u7",
+   "t": "Το μωρό ξυπνάει πολύ νωρίς.",
+   "en": "The baby wakes up very early.",
+   "es": "El bebé se despierta muy temprano.",
+   "tags": [
+    "g-often"
+   ],
+   "alt": [
+    "Το μωρό ξυπνά πολύ νωρίς."
+   ]
+  },
+  {
+   "id": "u7-08",
+   "unit": "u7",
+   "t": "Πίνω καφέ κάθε πρωί.",
+   "en": "I drink coffee every morning.",
+   "es": "Tomo café todas las mañanas.",
+   "tags": [
+    "g-often"
+   ]
+  },
+  {
+   "id": "u7-09",
+   "unit": "u7",
+   "t": "Τι μέρα είναι σήμερα;",
+   "en": "What day is it today?",
+   "es": "¿Qué día es hoy?",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "u7-10",
+   "unit": "u7",
+   "t": "Σήμερα είναι Τρίτη.",
+   "en": "Today is Tuesday.",
+   "es": "Hoy es martes.",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "u7-11",
+   "unit": "u7",
+   "t": "το απόγευμα",
+   "en": "the afternoon, in the afternoon",
+   "es": "la tarde, a la tarde",
+   "tags": [
+    "g-time"
+   ],
+   "pic": "🌇"
+  },
+  {
+   "id": "u7-12",
+   "unit": "u7",
+   "t": "Δουλεύω από Δευτέρα μέχρι Παρασκευή.",
+   "en": "I work Monday to Friday.",
+   "es": "Trabajo de lunes a viernes.",
+   "tags": [
+    "g-time"
+   ],
+   "alt": [
+    "Δουλεύω από Δευτέρα έως Παρασκευή.",
+    "Δουλεύω Δευτέρα με Παρασκευή."
+   ]
+  },
+  {
+   "id": "u7-13",
+   "unit": "u7",
+   "t": "Την Κυριακή ξεκουραζόμαστε.",
+   "en": "On Sunday we rest.",
+   "es": "El domingo descansamos.",
+   "tags": [
+    "g-time",
+    "g-middle"
+   ]
+  },
+  {
+   "id": "u7-14",
+   "unit": "u7",
+   "t": "Τρώμε αργά το βράδυ.",
+   "en": "We eat late in the evening.",
+   "es": "Comemos tarde a la noche.",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "u7-15",
+   "unit": "u7",
+   "t": "Δεν πίνω ποτέ καφέ το βράδυ.",
+   "en": "I never drink coffee in the evening.",
+   "es": "Nunca tomo café a la noche.",
+   "tags": [
+    "g-often",
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u7-16",
+   "unit": "u7",
+   "t": "Κοιμάμαι νωρίς.",
+   "en": "I go to sleep early.",
+   "es": "Me duermo temprano.",
+   "tags": [
+    "g-middle",
+    "g-often"
+   ]
+  },
+  {
+   "id": "u7-17",
+   "unit": "u7",
+   "t": "Αύριο δεν δουλεύω.",
+   "en": "I'm not working tomorrow.",
+   "es": "Mañana no trabajo.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u7-18",
+   "unit": "u7",
+   "t": "η εβδομάδα",
+   "en": "the week",
+   "es": "la semana",
+   "tags": [
+    "g-time"
+   ],
+   "pic": "📅"
+  },
+  {
+   "id": "u7-19",
+   "unit": "u7",
+   "t": "Είναι αργά.",
+   "en": "It's late.",
+   "es": "Es tarde.",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "u7-20",
+   "unit": "u7",
+   "t": "Συγγνώμη, άργησα.",
+   "en": "Sorry I'm late.",
+   "es": "Perdón, llegué tarde.",
+   "tags": [
+    "g-aorist"
+   ],
+   "lit": "sorry I-was-late"
+  },
+  {
+   "id": "u8-01",
+   "unit": "u8",
+   "t": "Τι θα κάνετε αύριο;",
+   "en": "What are you going to do tomorrow? (to two or more people)",
+   "es": "¿Qué van a hacer mañana?",
+   "tags": [
+    "g-future"
+   ],
+   "variant": {
+    "t": "Ίντα που εννά κάμετε αύριο;",
+    "note": "Cypriot: εννά = θα, κάμνω = κάνω."
+   }
+  },
+  {
+   "id": "u8-02",
+   "unit": "u8",
+   "t": "Θα πάμε στη θάλασσα.",
+   "en": "We're going to go to the sea.",
+   "es": "Vamos a ir al mar.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "u8-03",
+   "unit": "u8",
+   "t": "Θα έρθουμε την Κυριακή.",
+   "en": "We'll come on Sunday.",
+   "es": "Vamos a ir el domingo.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "u8-04",
+   "unit": "u8",
+   "t": "το καλοκαίρι",
+   "en": "the summer, in the summer",
+   "es": "el verano, en verano",
+   "tags": [
+    "g-time"
+   ],
+   "pic": "☀️"
+  },
+  {
+   "id": "u8-05",
+   "unit": "u8",
+   "t": "Θέλετε να έρθετε μαζί μας;",
+   "en": "Do you want to come with us? (polite, or to several people)",
+   "es": "¿Quieren venir con nosotros?",
+   "tags": [
+    "g-na",
+    "g-formal"
+   ]
+  },
+  {
+   "id": "u8-06",
+   "unit": "u8",
+   "t": "Πάμε μια βόλτα;",
+   "en": "Shall we go for a walk?",
+   "es": "¿Vamos a dar una vuelta?",
+   "tags": [
+    "g-future"
+   ],
+   "alt": [
+    "Πάμε βόλτα;",
+    "Πάμε καμιά βόλτα;"
+   ]
+  },
+  {
+   "id": "u8-07",
+   "unit": "u8",
+   "t": "Τι ώρα να έρθουμε;",
+   "en": "What time should we come?",
+   "es": "¿A qué hora vamos?",
+   "tags": [
+    "g-na",
+    "g-time"
+   ]
+  },
+  {
+   "id": "u8-08",
+   "unit": "u8",
+   "t": "Δεν μπορώ αύριο.",
+   "en": "I can't tomorrow.",
+   "es": "Mañana no puedo.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u8-09",
+   "unit": "u8",
+   "t": "Ίσως την άλλη εβδομάδα.",
+   "en": "Maybe next week.",
+   "es": "Quizás la semana que viene.",
+   "tags": [
+    "g-time"
+   ],
+   "alt": [
+    "Ίσως την επόμενη εβδομάδα.",
+    "Μπορεί την άλλη εβδομάδα."
+   ]
+  },
+  {
+   "id": "u8-10",
+   "unit": "u8",
+   "t": "Θα σε πάρω τηλέφωνο.",
+   "en": "I'll phone you.",
+   "es": "Te llamo.",
+   "tags": [
+    "g-future",
+    "g-clitic"
+   ],
+   "lit": "will you I-take phone",
+   "variant": {
+    "t": "Εννά σε πιάσω τηλέφωνο.",
+    "note": "Cypriot: πιάννω τηλέφωνο = παίρνω τηλέφωνο."
+   }
+  },
+  {
+   "id": "u8-11",
+   "unit": "u8",
+   "t": "η παραλία",
+   "en": "the beach",
+   "es": "la playa",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🏖️"
+  },
+  {
+   "id": "u8-12",
+   "unit": "u8",
+   "t": "Θα δούμε.",
+   "en": "We'll see.",
+   "es": "Vamos a ver.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "u8-13",
+   "unit": "u8",
+   "t": "Θα φέρουμε το γλυκό.",
+   "en": "We'll bring the dessert.",
+   "es": "Llevamos el postre.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "u8-14",
+   "unit": "u8",
+   "t": "Να βρεθούμε το Σάββατο;",
+   "en": "Shall we meet on Saturday?",
+   "es": "¿Nos vemos el sábado?",
+   "tags": [
+    "g-na"
+   ]
+  },
+  {
+   "id": "u8-15",
+   "unit": "u8",
+   "t": "Θα είμαστε εκεί στις πέντε.",
+   "en": "We'll be there at five.",
+   "es": "Vamos a estar ahí a las cinco.",
+   "tags": [
+    "g-future",
+    "g-time"
+   ]
+  },
+  {
+   "id": "u8-16",
+   "unit": "u8",
+   "t": "το αεροπλάνο",
+   "en": "the plane",
+   "es": "el avión",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "✈️"
+  },
+  {
+   "id": "u8-17",
+   "unit": "u8",
+   "t": "Μην ανησυχείς.",
+   "en": "Don't worry.",
+   "es": "No te preocupes.",
+   "tags": [
+    "g-negation"
+   ],
+   "note": "Μην is ‘don't’ in front of a command. δεν is for statements."
+  },
+  {
+   "id": "u8-18",
+   "unit": "u8",
+   "t": "Το καλοκαίρι θα πάμε στην Κύπρο.",
+   "en": "In the summer we're going to Cyprus.",
+   "es": "En verano vamos a Chipre.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "u8-19",
+   "unit": "u8",
+   "t": "Ανυπομονώ!",
+   "en": "I can't wait!",
+   "es": "¡No veo la hora!",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u8-20",
+   "unit": "u8",
+   "t": "Εντάξει, σύμφωνοι.",
+   "en": "OK, agreed.",
+   "es": "Dale, de acuerdo.",
+   "tags": [],
+   "note": "Σύμφωνοι on its own means ‘deal!’."
+  },
+  {
+   "id": "u9-01",
+   "unit": "u9",
+   "t": "Να βοηθήσω;",
+   "en": "Can I help?",
+   "es": "¿Ayudo?",
+   "tags": [
+    "g-na"
+   ]
+  },
+  {
+   "id": "u9-02",
+   "unit": "u9",
+   "t": "Φέρε τα πιάτα, σε παρακαλώ.",
+   "en": "Bring the plates, please. (to one person you know)",
+   "es": "Traé los platos, por favor.",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u9-03",
+   "unit": "u9",
+   "t": "Πού να τα βάλω;",
+   "en": "Where should I put them?",
+   "es": "¿Dónde los pongo?",
+   "tags": [
+    "g-na",
+    "g-clitic"
+   ]
+  },
+  {
+   "id": "u9-04",
+   "unit": "u9",
+   "t": "Βάλε τα πιάτα στο τραπέζι.",
+   "en": "Put the plates on the table.",
+   "es": "Poné los platos en la mesa.",
+   "tags": [
+    "g-imperative",
+    "g-place"
+   ],
+   "alt": [
+    "Βάλε τα πιάτα πάνω στο τραπέζι."
+   ]
+  },
+  {
+   "id": "u9-05",
+   "unit": "u9",
+   "t": "το ποτήρι",
+   "en": "the glass",
+   "es": "el vaso",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🥛"
+  },
+  {
+   "id": "u9-06",
+   "unit": "u9",
+   "t": "Πού είναι τα κλειδιά;",
+   "en": "Where are the keys?",
+   "es": "¿Dónde están las llaves?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u9-07",
+   "unit": "u9",
+   "t": "Είναι κάτω από το τραπέζι.",
+   "en": "They're under the table.",
+   "es": "Están debajo de la mesa.",
+   "tags": [
+    "g-place"
+   ]
+  },
+  {
+   "id": "u9-08",
+   "unit": "u9",
+   "t": "Το γάλα είναι στο ψυγείο.",
+   "en": "The milk is in the fridge.",
+   "es": "La leche está en la heladera.",
+   "tags": [
+    "g-place"
+   ],
+   "alt": [
+    "Το γάλα είναι μέσα στο ψυγείο."
+   ]
+  },
+  {
+   "id": "u9-09",
+   "unit": "u9",
+   "t": "το κουτάλι",
+   "en": "the spoon",
+   "es": "la cuchara",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🥄"
+  },
+  {
+   "id": "u9-10",
+   "unit": "u9",
+   "t": "Δώσε μου το μωρό.",
+   "en": "Give me the baby. (to one person you know)",
+   "es": "Dame al bebé.",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u9-11",
+   "unit": "u9",
+   "t": "Άνοιξε την πόρτα!",
+   "en": "Open the door! (to one person you know)",
+   "es": "¡Abrí la puerta!",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u9-12",
+   "unit": "u9",
+   "t": "Κλείσε το παράθυρο, κάνει κρύο.",
+   "en": "Close the window, it's cold. (to one person you know)",
+   "es": "Cerrá la ventana, hace frío.",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u9-13",
+   "unit": "u9",
+   "t": "η καρέκλα",
+   "en": "the chair",
+   "es": "la silla",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🪑"
+  },
+  {
+   "id": "u9-14",
+   "unit": "u9",
+   "t": "Κάθισε, θα το κάνω εγώ.",
+   "en": "Sit down, I'll do it. (to one person you know)",
+   "es": "Sentate, lo hago yo.",
+   "tags": [
+    "g-imperative",
+    "g-future"
+   ]
+  },
+  {
+   "id": "u9-15",
+   "unit": "u9",
+   "t": "Έλα εδώ!",
+   "en": "Come here!",
+   "es": "¡Vení acá!",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u9-16",
+   "unit": "u9",
+   "t": "Θα πλύνω τα πιάτα.",
+   "en": "I'll wash the dishes.",
+   "es": "Yo lavo los platos.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "u9-17",
+   "unit": "u9",
+   "t": "Πρόσεχε, καίει!",
+   "en": "Careful, it's hot!",
+   "es": "¡Cuidado, quema!",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u9-18",
+   "unit": "u9",
+   "t": "Δεν το βρίσκω.",
+   "en": "I can't find it.",
+   "es": "No lo encuentro.",
+   "tags": [
+    "g-clitic",
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u9-19",
+   "unit": "u9",
+   "t": "η κουζίνα",
+   "en": "the kitchen",
+   "es": "la cocina",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🍳"
+  },
+  {
+   "id": "u9-20",
+   "unit": "u9",
+   "t": "το κρεβάτι",
+   "en": "the bed",
+   "es": "la cama",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🛏️"
+  },
+  {
+   "id": "u10-01",
+   "unit": "u10",
+   "t": "Πρέπει να φάει.",
+   "en": "He has to eat.",
+   "es": "Tiene que comer.",
+   "tags": [
+    "g-can"
+   ]
+  },
+  {
+   "id": "u10-02",
+   "unit": "u10",
+   "t": "Πρέπει να τον αλλάξω.",
+   "en": "I have to change him.",
+   "es": "Tengo que cambiarlo.",
+   "tags": [
+    "g-can",
+    "g-clitic"
+   ]
+  },
+  {
+   "id": "u10-03",
+   "unit": "u10",
+   "t": "η πάνα",
+   "en": "the nappy",
+   "es": "el pañal",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🧷"
+  },
+  {
+   "id": "u10-04",
+   "unit": "u10",
+   "t": "Μπορείς να τον κρατήσεις;",
+   "en": "Can you hold him? (to one person you know)",
+   "es": "¿Lo podés tener?",
+   "tags": [
+    "g-can",
+    "g-clitic"
+   ]
+  },
+  {
+   "id": "u10-05",
+   "unit": "u10",
+   "t": "Δεν περπατάει ακόμα.",
+   "en": "He isn't walking yet.",
+   "es": "Todavía no camina.",
+   "tags": [
+    "g-still"
+   ]
+  },
+  {
+   "id": "u10-06",
+   "unit": "u10",
+   "t": "Μπουσουλάει παντού!",
+   "en": "He crawls everywhere!",
+   "es": "¡Gatea por todos lados!",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u10-07",
+   "unit": "u10",
+   "t": "Κοιμάται ακόμα.",
+   "en": "He's still asleep.",
+   "es": "Todavía duerme.",
+   "tags": [
+    "g-still",
+    "g-middle"
+   ],
+   "alt": [
+    "Ακόμα κοιμάται."
+   ]
+  },
+  {
+   "id": "u10-08",
+   "unit": "u10",
+   "t": "Έβγαλε δόντι!",
+   "en": "He's got a tooth!",
+   "es": "¡Le salió un diente!",
+   "tags": [
+    "g-aorist"
+   ],
+   "lit": "he-took-out tooth"
+  },
+  {
+   "id": "u10-09",
+   "unit": "u10",
+   "t": "το μπιμπερό",
+   "en": "the baby's bottle",
+   "es": "la mamadera",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🍼"
+  },
+  {
+   "id": "u10-10",
+   "unit": "u10",
+   "t": "Πού είναι η πιπίλα;",
+   "en": "Where's the dummy?",
+   "es": "¿Dónde está el chupete?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u10-11",
+   "unit": "u10",
+   "t": "Θέλει αγκαλιά.",
+   "en": "He wants a cuddle.",
+   "es": "Quiere upa.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u10-12",
+   "unit": "u10",
+   "t": "Μην κλαις, αγάπη μου.",
+   "en": "Don't cry, my love.",
+   "es": "No llores, mi amor.",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u10-13",
+   "unit": "u10",
+   "t": "το παιχνίδι",
+   "en": "the toy, the game",
+   "es": "el juguete, el juego",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🧸"
+  },
+  {
+   "id": "u10-14",
+   "unit": "u10",
+   "t": "Τρώει φρούτα και λαχανικά.",
+   "en": "He eats fruit and vegetables.",
+   "es": "Come frutas y verduras.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u10-15",
+   "unit": "u10",
+   "t": "Του αρέσει η μουσική.",
+   "en": "He likes music.",
+   "es": "Le gusta la música.",
+   "tags": [
+    "g-aresei"
+   ]
+  },
+  {
+   "id": "u10-16",
+   "unit": "u10",
+   "t": "Γελάει όλη μέρα.",
+   "en": "He laughs all day.",
+   "es": "Se ríe todo el día.",
+   "tags": [
+    "g-present"
+   ],
+   "alt": [
+    "Γελάει όλη τη μέρα."
+   ]
+  },
+  {
+   "id": "u10-17",
+   "unit": "u10",
+   "t": "Μεγαλώνει πολύ γρήγορα.",
+   "en": "He's growing up so fast.",
+   "es": "Crece muy rápido.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u10-18",
+   "unit": "u10",
+   "t": "Πάμε να παίξουμε;",
+   "en": "Shall we go and play?",
+   "es": "¿Vamos a jugar?",
+   "tags": [
+    "g-na"
+   ]
+  },
+  {
+   "id": "u10-19",
+   "unit": "u10",
+   "t": "το παραμύθι",
+   "en": "the story, the fairy tale",
+   "es": "el cuento",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "📖"
+  },
+  {
+   "id": "u10-20",
+   "unit": "u10",
+   "t": "Καληνύχτα, μωρό μου.",
+   "en": "Good night, my baby.",
+   "es": "Buenas noches, mi bebé.",
+   "tags": [
+    "g-possessive"
+   ]
+  },
+  {
+   "id": "u11-01",
+   "unit": "u11",
+   "t": "Δεν είμαι καλά.",
+   "en": "I don't feel well.",
+   "es": "No me siento bien.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u11-02",
+   "unit": "u11",
+   "t": "Με πονάει το κεφάλι.",
+   "en": "My head hurts.",
+   "es": "Me duele la cabeza.",
+   "tags": [
+    "g-hurts"
+   ],
+   "alt": [
+    "Με πονάει το κεφάλι μου.",
+    "Έχω πονοκέφαλο."
+   ],
+   "variant": {
+    "t": "Πονεί με η κκελλέ μου.",
+    "note": "Cypriot: η κκελλέ = το κεφάλι, and με goes after the verb."
+   }
+  },
+  {
+   "id": "u11-03",
+   "unit": "u11",
+   "t": "Με πονάει η κοιλιά μου.",
+   "en": "My tummy hurts.",
+   "es": "Me duele la panza.",
+   "tags": [
+    "g-hurts"
+   ],
+   "alt": [
+    "Με πονάει η κοιλιά."
+   ]
+  },
+  {
+   "id": "u11-04",
+   "unit": "u11",
+   "t": "το χέρι",
+   "en": "the hand, the arm",
+   "es": "la mano, el brazo",
+   "tags": [
+    "g-plural"
+   ],
+   "pic": "✋"
+  },
+  {
+   "id": "u11-05",
+   "unit": "u11",
+   "t": "το πόδι",
+   "en": "the foot, the leg",
+   "es": "el pie, la pierna",
+   "tags": [
+    "g-plural"
+   ],
+   "pic": "🦶"
+  },
+  {
+   "id": "u11-06",
+   "unit": "u11",
+   "t": "Το μωρό έχει πυρετό.",
+   "en": "The baby has a temperature.",
+   "es": "El bebé tiene fiebre.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u11-07",
+   "unit": "u11",
+   "t": "Βήχει όλη νύχτα.",
+   "en": "He coughs all night.",
+   "es": "Tose toda la noche.",
+   "tags": [
+    "g-present"
+   ],
+   "alt": [
+    "Βήχει όλη τη νύχτα."
+   ]
+  },
+  {
+   "id": "u11-08",
+   "unit": "u11",
+   "t": "Είναι κρυωμένος.",
+   "en": "He's got a cold.",
+   "es": "Está resfriado.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u11-09",
+   "unit": "u11",
+   "t": "η μύτη",
+   "en": "the nose",
+   "es": "la nariz",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "👃"
+  },
+  {
+   "id": "u11-10",
+   "unit": "u11",
+   "t": "το αυτί",
+   "en": "the ear",
+   "es": "la oreja",
+   "tags": [
+    "g-plural"
+   ],
+   "pic": "👂"
+  },
+  {
+   "id": "u11-11",
+   "unit": "u11",
+   "t": "Πρέπει να πάμε στον γιατρό.",
+   "en": "We have to go to the doctor.",
+   "es": "Tenemos que ir al médico.",
+   "tags": [
+    "g-can"
+   ]
+  },
+  {
+   "id": "u11-12",
+   "unit": "u11",
+   "t": "Πήρες φάρμακο;",
+   "en": "Did you take any medicine?",
+   "es": "¿Tomaste algún remedio?",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "u11-13",
+   "unit": "u11",
+   "t": "Πιες πολύ νερό.",
+   "en": "Drink lots of water. (to one person you know)",
+   "es": "Tomá mucha agua.",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u11-14",
+   "unit": "u11",
+   "t": "Περαστικά!",
+   "en": "Get well soon!",
+   "es": "¡Que te mejores!",
+   "tags": []
+  },
+  {
+   "id": "u11-15",
+   "unit": "u11",
+   "t": "Νιώθω καλύτερα.",
+   "en": "I feel better.",
+   "es": "Me siento mejor.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u11-16",
+   "unit": "u11",
+   "t": "Τι έπαθες;",
+   "en": "What happened to you?",
+   "es": "¿Qué te pasó?",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "u11-17",
+   "unit": "u11",
+   "t": "Έπεσε, αλλά είναι καλά.",
+   "en": "He fell, but he's fine.",
+   "es": "Se cayó, pero está bien.",
+   "tags": [
+    "g-aorist"
+   ]
+  },
+  {
+   "id": "u11-18",
+   "unit": "u11",
+   "t": "Δεν είναι τίποτα.",
+   "en": "It's nothing.",
+   "es": "No es nada.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u11-19",
+   "unit": "u11",
+   "t": "το μάτι",
+   "en": "the eye",
+   "es": "el ojo",
+   "tags": [
+    "g-plural"
+   ],
+   "pic": "👁️"
+  },
+  {
+   "id": "u11-20",
+   "unit": "u11",
+   "t": "Πού είναι το φαρμακείο;",
+   "en": "Where's the chemist's?",
+   "es": "¿Dónde está la farmacia?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u12-01",
+   "unit": "u12",
+   "t": "το αλάτι",
+   "en": "the salt",
+   "es": "la sal",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🧂"
+  },
+  {
+   "id": "u12-02",
+   "unit": "u12",
+   "t": "Πόσο αλάτι να βάλω;",
+   "en": "How much salt should I put in?",
+   "es": "¿Cuánta sal pongo?",
+   "tags": [
+    "g-amounts",
+    "g-na"
+   ]
+  },
+  {
+   "id": "u12-03",
+   "unit": "u12",
+   "t": "Με το μάτι.",
+   "en": "By eye.",
+   "es": "A ojo.",
+   "tags": [
+    "g-amounts"
+   ],
+   "note": "The answer to every question about quantities."
+  },
+  {
+   "id": "u12-04",
+   "unit": "u12",
+   "t": "Βάλε λίγο λάδι.",
+   "en": "Put in a little oil. (to one person you know)",
+   "es": "Poné un poco de aceite.",
+   "tags": [
+    "g-imperative",
+    "g-amounts"
+   ]
+  },
+  {
+   "id": "u12-05",
+   "unit": "u12",
+   "t": "Κόψε τις ντομάτες.",
+   "en": "Cut the tomatoes. (to one person you know)",
+   "es": "Cortá los tomates.",
+   "tags": [
+    "g-imperative",
+    "g-plural"
+   ]
+  },
+  {
+   "id": "u12-06",
+   "unit": "u12",
+   "t": "το κρεμμύδι",
+   "en": "the onion",
+   "es": "la cebolla",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🧅"
+  },
+  {
+   "id": "u12-07",
+   "unit": "u12",
+   "t": "Ανακάτεψε τη σούπα.",
+   "en": "Stir the soup. (to one person you know)",
+   "es": "Revolvé la sopa.",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u12-08",
+   "unit": "u12",
+   "t": "Χρειαζόμαστε τρία αυγά.",
+   "en": "We need three eggs.",
+   "es": "Necesitamos tres huevos.",
+   "tags": [
+    "g-middle",
+    "g-amounts"
+   ]
+  },
+  {
+   "id": "u12-09",
+   "unit": "u12",
+   "t": "Χρειάζεται κι άλλο λεμόνι.",
+   "en": "It needs more lemon.",
+   "es": "Le falta más limón.",
+   "tags": [
+    "g-amounts"
+   ],
+   "alt": [
+    "Θέλει κι άλλο λεμόνι."
+   ]
+  },
+  {
+   "id": "u12-10",
+   "unit": "u12",
+   "t": "το κρέας",
+   "en": "the meat",
+   "es": "la carne",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🥩"
+  },
+  {
+   "id": "u12-11",
+   "unit": "u12",
+   "t": "Δοκίμασε λίγο.",
+   "en": "Try a bit. (to one person you know)",
+   "es": "Probá un poco.",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u12-12",
+   "unit": "u12",
+   "t": "Λείπει κάτι.",
+   "en": "Something's missing.",
+   "es": "Falta algo.",
+   "tags": [
+    "g-present"
+   ],
+   "alt": [
+    "Κάτι λείπει."
+   ]
+  },
+  {
+   "id": "u12-13",
+   "unit": "u12",
+   "t": "Είναι πολύ αλμυρό.",
+   "en": "It's very salty.",
+   "es": "Está muy salado.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u12-14",
+   "unit": "u12",
+   "t": "το ψάρι",
+   "en": "the fish",
+   "es": "el pescado",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🐟"
+  },
+  {
+   "id": "u12-15",
+   "unit": "u12",
+   "t": "Μία ώρα στον φούρνο.",
+   "en": "One hour in the oven.",
+   "es": "Una hora en el horno.",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "u12-16",
+   "unit": "u12",
+   "t": "Είναι έτοιμο;",
+   "en": "Is it ready?",
+   "es": "¿Está listo?",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u12-17",
+   "unit": "u12",
+   "t": "Μυρίζει υπέροχα!",
+   "en": "It smells wonderful!",
+   "es": "¡Huele riquísimo!",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u12-18",
+   "unit": "u12",
+   "t": "Δώσε μου τη συνταγή!",
+   "en": "Give me the recipe! (to one person you know)",
+   "es": "¡Pasame la receta!",
+   "tags": [
+    "g-imp-obj"
+   ]
+  },
+  {
+   "id": "u12-19",
+   "unit": "u12",
+   "t": "Μου αρέσει να μαγειρεύω.",
+   "en": "I like cooking.",
+   "es": "Me gusta cocinar.",
+   "tags": [
+    "g-aresei",
+    "g-na"
+   ]
+  },
+  {
+   "id": "u12-20",
+   "unit": "u12",
+   "t": "το τυρί",
+   "en": "the cheese",
+   "es": "el queso",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🧀"
+  },
+  {
+   "id": "u13-01",
+   "unit": "u13",
+   "t": "Θα ήθελα έναν καφέ, παρακαλώ.",
+   "en": "I'd like a coffee, please.",
+   "es": "Quisiera un café, por favor.",
+   "tags": [
+    "g-would",
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "u13-02",
+   "unit": "u13",
+   "t": "Έναν μέτριο, παρακαλώ.",
+   "en": "A medium-sweet one, please.",
+   "es": "Uno con poca azúcar, por favor.",
+   "tags": [
+    "g-accusative"
+   ],
+   "note": "For Greek coffee: σκέτο = no sugar, μέτριο = a little, γλυκό = sweet. In Cyprus, call it κυπριακό καφέ."
+  },
+  {
+   "id": "u13-03",
+   "unit": "u13",
+   "t": "Πόσο κάνει;",
+   "en": "How much is it?",
+   "es": "¿Cuánto sale?",
+   "tags": [
+    "g-questions"
+   ],
+   "alt": [
+    "Πόσο κοστίζει;",
+    "Πόσο έχει;"
+   ]
+  },
+  {
+   "id": "u13-04",
+   "unit": "u13",
+   "t": "το μαγαζί",
+   "en": "the shop",
+   "es": "el negocio",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🏪"
+  },
+  {
+   "id": "u13-05",
+   "unit": "u13",
+   "t": "Κάτι άλλο;",
+   "en": "Anything else?",
+   "es": "¿Algo más?",
+   "tags": []
+  },
+  {
+   "id": "u13-06",
+   "unit": "u13",
+   "t": "Τίποτα άλλο, ευχαριστώ.",
+   "en": "Nothing else, thank you.",
+   "es": "Nada más, gracias.",
+   "tags": []
+  },
+  {
+   "id": "u13-07",
+   "unit": "u13",
+   "t": "Τον λογαριασμό, παρακαλώ.",
+   "en": "The bill, please.",
+   "es": "La cuenta, por favor.",
+   "tags": [
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "u13-08",
+   "unit": "u13",
+   "t": "τα λεφτά",
+   "en": "the money",
+   "es": "la plata",
+   "tags": [
+    "g-plural"
+   ],
+   "pic": "💶"
+  },
+  {
+   "id": "u13-09",
+   "unit": "u13",
+   "t": "Μπορώ να πληρώσω με κάρτα;",
+   "en": "Can I pay by card?",
+   "es": "¿Puedo pagar con tarjeta?",
+   "tags": [
+    "g-can"
+   ]
+  },
+  {
+   "id": "u13-10",
+   "unit": "u13",
+   "t": "Κερνάω εγώ!",
+   "en": "It's my treat!",
+   "es": "¡Invito yo!",
+   "tags": [
+    "g-present"
+   ],
+   "alt": [
+    "Κερνώ εγώ!"
+   ],
+   "note": "Expect a friendly fight over the bill. You may lose."
+  },
+  {
+   "id": "u13-11",
+   "unit": "u13",
+   "t": "Συγγνώμη, πώς πάμε στην παραλία;",
+   "en": "Excuse me, how do we get to the beach?",
+   "es": "Disculpe, ¿cómo llegamos a la playa?",
+   "tags": [
+    "g-directions",
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u13-12",
+   "unit": "u13",
+   "t": "ο φούρνος",
+   "en": "the bakery, the oven",
+   "es": "la panadería, el horno",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🥖"
+  },
+  {
+   "id": "u13-13",
+   "unit": "u13",
+   "t": "Πηγαίνετε ευθεία.",
+   "en": "Go straight on. (polite)",
+   "es": "Siga derecho.",
+   "tags": [
+    "g-directions",
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u13-14",
+   "unit": "u13",
+   "t": "Στρίψτε αριστερά.",
+   "en": "Turn left. (polite)",
+   "es": "Doble a la izquierda.",
+   "tags": [
+    "g-directions",
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "u13-15",
+   "unit": "u13",
+   "t": "Είναι κοντά;",
+   "en": "Is it near?",
+   "es": "¿Está cerca?",
+   "tags": [
+    "g-directions"
+   ]
+  },
+  {
+   "id": "u13-16",
+   "unit": "u13",
+   "t": "το λεωφορείο",
+   "en": "the bus",
+   "es": "el colectivo",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🚌"
+  },
+  {
+   "id": "u13-17",
+   "unit": "u13",
+   "t": "Χαθήκαμε.",
+   "en": "We're lost.",
+   "es": "Nos perdimos.",
+   "tags": [
+    "g-aorist"
+   ],
+   "lit": "we-got-lost"
+  },
+  {
+   "id": "u13-18",
+   "unit": "u13",
+   "t": "Ψάχνω ένα φαρμακείο.",
+   "en": "I'm looking for a chemist's.",
+   "es": "Busco una farmacia.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u13-19",
+   "unit": "u13",
+   "t": "Είναι πολύ ακριβό.",
+   "en": "It's very expensive.",
+   "es": "Es muy caro.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u13-20",
+   "unit": "u13",
+   "t": "φτηνό",
+   "en": "cheap",
+   "es": "barato",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u14-01",
+   "unit": "u14",
+   "t": "Πού μένατε παλιά;",
+   "en": "Where did you live in the old days? (polite)",
+   "es": "¿Dónde vivía antes?",
+   "tags": [
+    "g-imperfect",
+    "g-formal"
+   ]
+  },
+  {
+   "id": "u14-02",
+   "unit": "u14",
+   "t": "το χωριό",
+   "en": "the village",
+   "es": "el pueblo",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🏘️"
+  },
+  {
+   "id": "u14-03",
+   "unit": "u14",
+   "t": "Πώς ήταν το χωριό;",
+   "en": "What was the village like?",
+   "es": "¿Cómo era el pueblo?",
+   "tags": [
+    "g-past-be"
+   ]
+  },
+  {
+   "id": "u14-04",
+   "unit": "u14",
+   "t": "Όταν ήμουν μικρή, έμενα στην Αργεντινή.",
+   "en": "When I was little, I lived in Argentina.",
+   "es": "Cuando era chica / chico, vivía en Argentina.",
+   "tags": [
+    "g-when",
+    "g-imperfect"
+   ],
+   "tm": "Όταν ήμουν μικρός, έμενα στην Αργεντινή."
+  },
+  {
+   "id": "u14-05",
+   "unit": "u14",
+   "t": "Παίζαμε στον δρόμο.",
+   "en": "We used to play in the street.",
+   "es": "Jugábamos en la calle.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "u14-06",
+   "unit": "u14",
+   "t": "Δεν είχαμε τηλέφωνο.",
+   "en": "We didn't have a phone.",
+   "es": "No teníamos teléfono.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "u14-07",
+   "unit": "u14",
+   "t": "το σχολείο",
+   "en": "the school",
+   "es": "la escuela",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🏫"
+  },
+  {
+   "id": "u14-08",
+   "unit": "u14",
+   "t": "Η μαμά μου μαγείρευε κάθε μέρα.",
+   "en": "My mum used to cook every day.",
+   "es": "Mi mamá cocinaba todos los días.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "u14-09",
+   "unit": "u14",
+   "t": "Ο παππούς δούλευε πολύ.",
+   "en": "Grandpa used to work a lot.",
+   "es": "El abuelo trabajaba mucho.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "u14-10",
+   "unit": "u14",
+   "t": "Κάθε καλοκαίρι πηγαίναμε στη θάλασσα.",
+   "en": "Every summer we used to go to the sea.",
+   "es": "Todos los veranos íbamos al mar.",
+   "tags": [
+    "g-imperfect",
+    "g-often"
+   ]
+  },
+  {
+   "id": "u14-11",
+   "unit": "u14",
+   "t": "ο κήπος",
+   "en": "the garden",
+   "es": "el jardín",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🌿"
+  },
+  {
+   "id": "u14-12",
+   "unit": "u14",
+   "t": "Τι έκανες όταν ήσουν μικρός;",
+   "en": "What did you do when you were little? (to a man)",
+   "es": "¿Qué hacías cuando eras chico?",
+   "tags": [
+    "g-when",
+    "g-imperfect"
+   ],
+   "note": "To a woman: όταν ήσουν μικρή."
+  },
+  {
+   "id": "u14-13",
+   "unit": "u14",
+   "t": "Πώς γνωριστήκατε;",
+   "en": "How did you two meet?",
+   "es": "¿Cómo se conocieron?",
+   "tags": [
+    "g-aorist"
+   ]
+  },
+  {
+   "id": "u14-14",
+   "unit": "u14",
+   "t": "ο γάμος",
+   "en": "the wedding",
+   "es": "el casamiento",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "💒"
+  },
+  {
+   "id": "u14-15",
+   "unit": "u14",
+   "t": "Θυμάσαι;",
+   "en": "Do you remember?",
+   "es": "¿Te acordás?",
+   "tags": [
+    "g-middle"
+   ]
+  },
+  {
+   "id": "u14-16",
+   "unit": "u14",
+   "t": "Δεν θυμάμαι.",
+   "en": "I don't remember.",
+   "es": "No me acuerdo.",
+   "tags": [
+    "g-middle",
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u14-17",
+   "unit": "u14",
+   "t": "Πες μου μια ιστορία.",
+   "en": "Tell me a story. (to one person you know)",
+   "es": "Contame una historia.",
+   "tags": [
+    "g-imp-obj"
+   ]
+  },
+  {
+   "id": "u14-18",
+   "unit": "u14",
+   "t": "Και μετά τι έγινε;",
+   "en": "And then what happened?",
+   "es": "¿Y después qué pasó?",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "u14-19",
+   "unit": "u14",
+   "t": "Αλήθεια;",
+   "en": "Really?",
+   "es": "¿En serio?",
+   "tags": []
+  },
+  {
+   "id": "u14-20",
+   "unit": "u14",
+   "t": "η φωτογραφία",
+   "en": "the photo",
+   "es": "la foto",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "📷"
+  },
+  {
+   "id": "u15-01",
+   "unit": "u15",
+   "t": "Εσύ τι λες;",
+   "en": "What do you think? (to one person you know)",
+   "es": "¿Vos qué decís?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "u15-02",
+   "unit": "u15",
+   "t": "Νομίζω ότι έχεις δίκιο.",
+   "en": "I think you're right. (to one person you know)",
+   "es": "Creo que tenés razón.",
+   "tags": [
+    "g-that"
+   ]
+  },
+  {
+   "id": "u15-03",
+   "unit": "u15",
+   "t": "Δεν συμφωνώ.",
+   "en": "I don't agree.",
+   "es": "No estoy de acuerdo.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u15-04",
+   "unit": "u15",
+   "t": "Εξαρτάται.",
+   "en": "It depends.",
+   "es": "Depende.",
+   "tags": [
+    "g-middle"
+   ]
+  },
+  {
+   "id": "u15-05",
+   "unit": "u15",
+   "t": "Αυτό είναι πιο ωραίο.",
+   "en": "This one's nicer.",
+   "es": "Este es más lindo.",
+   "tags": [
+    "g-compare"
+   ]
+  },
+  {
+   "id": "u15-06",
+   "unit": "u15",
+   "t": "Το χαλλούμι είναι καλύτερο από τη φέτα.",
+   "en": "Halloumi is better than feta.",
+   "es": "El halloumi es mejor que la feta.",
+   "tags": [
+    "g-compare"
+   ],
+   "note": "In a Cypriot house, this is a fact."
+  },
+  {
+   "id": "u15-07",
+   "unit": "u15",
+   "t": "Είναι το καλύτερο φαγητό στον κόσμο!",
+   "en": "It's the best food in the world!",
+   "es": "¡Es la mejor comida del mundo!",
+   "tags": [
+    "g-compare"
+   ]
+  },
+  {
+   "id": "u15-08",
+   "unit": "u15",
+   "t": "εύκολο",
+   "en": "easy",
+   "es": "fácil",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u15-09",
+   "unit": "u15",
+   "t": "δύσκολο",
+   "en": "difficult",
+   "es": "difícil",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u15-10",
+   "unit": "u15",
+   "t": "Προτιμώ το τσάι.",
+   "en": "I prefer tea.",
+   "es": "Prefiero el té.",
+   "tags": [
+    "g-accusative"
+   ],
+   "alt": [
+    "Προτιμάω το τσάι."
+   ]
+  },
+  {
+   "id": "u15-11",
+   "unit": "u15",
+   "t": "Δεν πειράζει.",
+   "en": "Never mind.",
+   "es": "No importa.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u15-12",
+   "unit": "u15",
+   "t": "Δεν με πειράζει.",
+   "en": "I don't mind.",
+   "es": "No me molesta.",
+   "tags": [
+    "g-negation",
+    "g-clitic"
+   ]
+  },
+  {
+   "id": "u15-13",
+   "unit": "u15",
+   "t": "Χαίρομαι που ήρθατε.",
+   "en": "I'm glad you came. (polite, or to several people)",
+   "es": "Me alegro de que hayan venido.",
+   "tags": [
+    "g-that",
+    "g-middle"
+   ]
+  },
+  {
+   "id": "u15-14",
+   "unit": "u15",
+   "t": "η αλήθεια",
+   "en": "the truth",
+   "es": "la verdad",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u15-15",
+   "unit": "u15",
+   "t": "Δεν είμαι σίγουρη.",
+   "en": "I'm not sure.",
+   "es": "No estoy segura / seguro.",
+   "tags": [
+    "g-negation",
+    "g-gender"
+   ],
+   "tm": "Δεν είμαι σίγουρος."
+  },
+  {
+   "id": "u15-16",
+   "unit": "u15",
+   "t": "Κάνεις πλάκα;",
+   "en": "Are you joking?",
+   "es": "¿Me estás cargando?",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u15-17",
+   "unit": "u15",
+   "t": "Έχει πλάκα!",
+   "en": "It's funny!",
+   "es": "¡Es gracioso!",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u15-18",
+   "unit": "u15",
+   "t": "Μάλλον ναι.",
+   "en": "Probably, yes.",
+   "es": "Probablemente sí.",
+   "tags": []
+  },
+  {
+   "id": "u15-19",
+   "unit": "u15",
+   "t": "η ομάδα",
+   "en": "the team",
+   "es": "el equipo",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "⚽"
+  },
+  {
+   "id": "u16-01",
+   "unit": "u16",
+   "t": "Χρόνια πολλά!",
+   "en": "Happy birthday! / Happy name day!",
+   "es": "¡Feliz cumpleaños!",
+   "tags": [
+    "g-wishes"
+   ],
+   "lit": "years many",
+   "note": "Also at Christmas and Easter."
+  },
+  {
+   "id": "u16-02",
+   "unit": "u16",
+   "t": "το δώρο",
+   "en": "the present, gift",
+   "es": "el regalo",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🎁"
+  },
+  {
+   "id": "u16-03",
+   "unit": "u16",
+   "t": "Αυτό είναι για σένα.",
+   "en": "This is for you. (to one person you know)",
+   "es": "Esto es para vos.",
+   "tags": [
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "u16-04",
+   "unit": "u16",
+   "t": "Δεν έπρεπε!",
+   "en": "You shouldn't have!",
+   "es": "¡No hacía falta!",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "u16-05",
+   "unit": "u16",
+   "t": "Τι ωραίο δώρο!",
+   "en": "What a lovely present!",
+   "es": "¡Qué lindo regalo!",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "u16-06",
+   "unit": "u16",
+   "t": "τα γενέθλια",
+   "en": "the birthday",
+   "es": "el cumpleaños",
+   "tags": [
+    "g-plural"
+   ],
+   "pic": "🎂"
+  },
+  {
+   "id": "u16-07",
+   "unit": "u16",
+   "t": "Καλά Χριστούγεννα!",
+   "en": "Merry Christmas!",
+   "es": "¡Feliz Navidad!",
+   "tags": [
+    "g-wishes"
+   ]
+  },
+  {
+   "id": "u16-08",
+   "unit": "u16",
+   "t": "Καλή χρονιά!",
+   "en": "Happy New Year!",
+   "es": "¡Feliz Año Nuevo!",
+   "tags": [
+    "g-wishes"
+   ]
+  },
+  {
+   "id": "u16-09",
+   "unit": "u16",
+   "t": "Καλό Πάσχα!",
+   "en": "Happy Easter!",
+   "es": "¡Felices Pascuas!",
+   "tags": [
+    "g-wishes"
+   ]
+  },
+  {
+   "id": "u16-10",
+   "unit": "u16",
+   "t": "Χριστός Ανέστη!",
+   "en": "Christ is risen! (the Easter greeting)",
+   "es": "¡Cristo ha resucitado!",
+   "tags": [
+    "g-wishes"
+   ],
+   "note": "The answer: Αληθώς Ανέστη! Used for weeks after Easter Sunday, instead of hello."
+  },
+  {
+   "id": "u16-11",
+   "unit": "u16",
+   "t": "το κρασί",
+   "en": "the wine",
+   "es": "el vino",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🍷"
+  },
+  {
+   "id": "u16-12",
+   "unit": "u16",
+   "t": "Ευχαριστούμε για όλα.",
+   "en": "Thank you for everything. (from us)",
+   "es": "Gracias por todo.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "u16-13",
+   "unit": "u16",
+   "t": "Πρέπει να φύγουμε.",
+   "en": "We have to leave.",
+   "es": "Tenemos que irnos.",
+   "tags": [
+    "g-can"
+   ]
+  },
+  {
+   "id": "u16-14",
+   "unit": "u16",
+   "t": "Θα μας λείψετε.",
+   "en": "We'll miss you. (polite, or to several people)",
+   "es": "Los vamos a extrañar.",
+   "tags": [
+    "g-future",
+    "g-aresei"
+   ],
+   "note": "One person, or grandma: θα μας λείψει η γιαγιά."
+  },
+  {
+   "id": "u16-15",
+   "unit": "u16",
+   "t": "Αν έρθετε, θα χαρούμε πολύ.",
+   "en": "If you come, we'll be very happy. (polite, or to several people)",
+   "es": "Si vienen, nos vamos a poner muy contentos.",
+   "tags": [
+    "g-if",
+    "g-future"
+   ]
+  },
+  {
+   "id": "u16-16",
+   "unit": "u16",
+   "t": "Καλό ταξίδι!",
+   "en": "Have a good trip!",
+   "es": "¡Buen viaje!",
+   "tags": [
+    "g-wishes"
+   ]
+  },
+  {
+   "id": "u16-17",
+   "unit": "u16",
+   "t": "η γιορτή",
+   "en": "the celebration, the name day",
+   "es": "la fiesta, el santo",
+   "tags": [
+    "g-gender"
+   ],
+   "pic": "🎊"
+  },
+  {
+   "id": "u16-18",
+   "unit": "u16",
+   "t": "Φιλιά σε όλους!",
+   "en": "Kisses to everyone!",
+   "es": "¡Besos a todos!",
+   "tags": []
+  },
+  {
+   "id": "u16-19",
+   "unit": "u16",
+   "t": "Να προσέχετε!",
+   "en": "Take care! (polite, or to several people)",
+   "es": "¡Cuídense!",
+   "tags": [
+    "g-wishes",
+    "g-na"
+   ]
+  },
+  {
+   "id": "u16-20",
+   "unit": "u16",
+   "t": "Σας αγαπάμε πολύ.",
+   "en": "We love you very much. (to several people)",
+   "es": "Los queremos mucho.",
+   "tags": [
+    "g-clitic"
    ]
   }
  ],
@@ -1974,6 +6065,930 @@
      "why": "We ate. ‘I’ ends in -α."
     }
    ]
+  },
+  {
+   "id": "d-u5-1",
+   "unit": "u5",
+   "tag": "g-questions",
+   "prompt": "___ είναι η γιαγιά;",
+   "hint": "‘Where is grandma?’",
+   "options": [
+    {
+     "t": "Πού",
+     "why": "πού = where.",
+     "ok": true
+    },
+    {
+     "t": "Πώς",
+     "why": "πώς = how. ‘How is grandma?’"
+    },
+    {
+     "t": "Ποια",
+     "why": "ποια = who or which: ‘Which one is grandma?’"
+    }
+   ]
+  },
+  {
+   "id": "d-u5-2",
+   "unit": "u5",
+   "tag": "g-questions",
+   "prompt": "___ είναι αυτή;",
+   "hint": "‘Who's she?’",
+   "options": [
+    {
+     "t": "Ποια",
+     "why": "The feminine form, for a woman.",
+     "ok": true
+    },
+    {
+     "t": "Ποιος",
+     "why": "That's for a man: Ποιος είναι αυτός;"
+    },
+    {
+     "t": "Πού",
+     "why": "πού = where."
+    }
+   ]
+  },
+  {
+   "id": "d-u5-3",
+   "unit": "u5",
+   "tag": "g-accusative",
+   "prompt": "Περιμένω ___ Ανδρέα.",
+   "hint": "‘I'm waiting for Andreas.’",
+   "options": [
+    {
+     "t": "τον",
+     "why": "He's the one being waited for: the object form.",
+     "ok": true
+    },
+    {
+     "t": "ο",
+     "why": "ο is for the subject: Ο Ανδρέας περιμένει, he is the one waiting."
+    },
+    {
+     "t": "του",
+     "why": "του means ‘of’: Andreas's."
+    }
+   ]
+  },
+  {
+   "id": "d-u5-4",
+   "unit": "u5",
+   "tag": "g-accusative",
+   "prompt": "Ξέρεις ___ Μαρία;",
+   "hint": "‘Do you know Maria?’",
+   "options": [
+    {
+     "t": "τη",
+     "why": "The feminine object form (την, losing its ν before μ).",
+     "ok": true
+    },
+    {
+     "t": "η",
+     "why": "η is for the subject: Η Μαρία ξέρει."
+    },
+    {
+     "t": "τον",
+     "why": "τον is masculine."
+    }
+   ]
+  },
+  {
+   "id": "d-u6-1",
+   "unit": "u6",
+   "tag": "g-genitive",
+   "prompt": "Το σπίτι ___ γιαγιάς.",
+   "hint": "‘Grandma's house.’",
+   "options": [
+    {
+     "t": "της",
+     "why": "Feminine ‘of the’, and γιαγιά gains an -ς.",
+     "ok": true
+    },
+    {
+     "t": "η",
+     "why": "η is the subject form: η γιαγιά μιλάει."
+    },
+    {
+     "t": "του",
+     "why": "του is masculine or neuter."
+    }
+   ]
+  },
+  {
+   "id": "d-u6-2",
+   "unit": "u6",
+   "tag": "g-genitive",
+   "prompt": "Είναι το αυτοκίνητο ___.",
+   "hint": "‘It's Andreas's car.’",
+   "options": [
+    {
+     "t": "του Ανδρέα",
+     "why": "Masculine ‘of’: του, and the name drops its -ς.",
+     "ok": true
+    },
+    {
+     "t": "ο Ανδρέας",
+     "why": "The subject form. ‘Of’ needs του."
+    },
+    {
+     "t": "τον Ανδρέα",
+     "why": "The object form: ξέρω τον Ανδρέα."
+    }
+   ]
+  },
+  {
+   "id": "d-u6-3",
+   "unit": "u6",
+   "tag": "g-age",
+   "prompt": "___ δύο χρονών.",
+   "hint": "‘He's two.’",
+   "options": [
+    {
+     "t": "Είναι",
+     "why": "Greek uses ‘to be’ for age.",
+     "ok": true
+    },
+    {
+     "t": "Έχει",
+     "why": "That's the Spanish pattern (tiene). Greek says ‘he is’."
+    },
+    {
+     "t": "Κάνει",
+     "why": "κάνει = he does or makes."
+    }
+   ]
+  },
+  {
+   "id": "d-u6-4",
+   "unit": "u6",
+   "tag": "g-genitive",
+   "prompt": "Τα παιχνίδια ___ παιδιών.",
+   "hint": "‘The children's toys.’",
+   "options": [
+    {
+     "t": "των",
+     "why": "Plural ‘of the’, for every gender.",
+     "ok": true
+    },
+    {
+     "t": "τα",
+     "why": "τα is the plain plural: τα παιδιά."
+    },
+    {
+     "t": "του",
+     "why": "του is for one: του παιδιού."
+    }
+   ]
+  },
+  {
+   "id": "d-u7-1",
+   "unit": "u7",
+   "tag": "g-time",
+   "prompt": "Τρώμε ___ δύο.",
+   "hint": "‘We eat at two.’",
+   "options": [
+    {
+     "t": "στις",
+     "why": "‘At’ plus any hour from two on.",
+     "ok": true
+    },
+    {
+     "t": "στη",
+     "why": "Only for one o'clock: στη μία."
+    },
+    {
+     "t": "το",
+     "why": "το goes with parts of the day: το βράδυ."
+    }
+   ]
+  },
+  {
+   "id": "d-u7-2",
+   "unit": "u7",
+   "tag": "g-time",
+   "prompt": "Είναι ___ και μισή.",
+   "hint": "‘It's half past three.’",
+   "options": [
+    {
+     "t": "τρεις",
+     "why": "Hours are feminine, so τρεις, not τρία.",
+     "ok": true
+    },
+    {
+     "t": "τρία",
+     "why": "τρία is for counting and neuter things: τρία παιδιά."
+    },
+    {
+     "t": "Τρίτη",
+     "why": "Τρίτη is Tuesday."
+    }
+   ]
+  },
+  {
+   "id": "d-u7-3",
+   "unit": "u7",
+   "tag": "g-often",
+   "prompt": "___ πίνω ποτέ μπίρα.",
+   "hint": "‘I never drink beer.’",
+   "options": [
+    {
+     "t": "Δεν",
+     "why": "Ποτέ needs δεν before the verb.",
+     "ok": true
+    },
+    {
+     "t": "Όχι",
+     "why": "όχι is the answer ‘no’. Before a verb it's δεν."
+    },
+    {
+     "t": "Πάντα",
+     "why": "πάντα = always, the opposite."
+    }
+   ]
+  },
+  {
+   "id": "d-u7-4",
+   "unit": "u7",
+   "tag": "g-time",
+   "prompt": "Έρχονται ___ Κυριακή.",
+   "hint": "‘They're coming on Sunday.’",
+   "options": [
+    {
+     "t": "την",
+     "why": "Days are feminine: την Κυριακή.",
+     "ok": true
+    },
+    {
+     "t": "το",
+     "why": "Only Saturday is neuter: το Σάββατο."
+    },
+    {
+     "t": "στις",
+     "why": "στις is for hours."
+    }
+   ]
+  },
+  {
+   "id": "d-u8-1",
+   "unit": "u8",
+   "tag": "g-future",
+   "prompt": "Αύριο ___ στη θάλασσα.",
+   "hint": "‘Tomorrow we'll go to the sea.’",
+   "options": [
+    {
+     "t": "θα πάμε",
+     "why": "θα plus πάμε.",
+     "ok": true
+    },
+    {
+     "t": "πήγαμε",
+     "why": "That's the past: we went."
+    },
+    {
+     "t": "θα πάω",
+     "why": "θα πάω is ‘I will go’."
+    }
+   ]
+  },
+  {
+   "id": "d-u8-2",
+   "unit": "u8",
+   "tag": "g-future",
+   "prompt": "Δεν ___ έρθω αύριο.",
+   "hint": "‘I won't come tomorrow.’",
+   "options": [
+    {
+     "t": "θα",
+     "why": "Order: δεν, then θα, then the verb.",
+     "ok": true
+    },
+    {
+     "t": "να",
+     "why": "να follows another verb: θέλω να έρθω."
+    },
+    {
+     "t": "είναι",
+     "why": "είναι = is."
+    }
+   ]
+  },
+  {
+   "id": "d-u8-3",
+   "unit": "u8",
+   "tag": "g-future",
+   "prompt": "Την Κυριακή θα ___ μαζί.",
+   "hint": "‘On Sunday we'll eat together.’",
+   "options": [
+    {
+     "t": "φάμε",
+     "why": "The stem of the past (έφαγα, φάγαμε), with present endings.",
+     "ok": true
+    },
+    {
+     "t": "τρώμε",
+     "why": "That's the present: we eat, we're eating."
+    },
+    {
+     "t": "φάγαμε",
+     "why": "That's the past: we ate."
+    }
+   ]
+  },
+  {
+   "id": "d-u9-1",
+   "unit": "u9",
+   "tag": "g-place",
+   "prompt": "Το γάλα είναι ___ ψυγείο.",
+   "hint": "‘The milk is in the fridge.’",
+   "options": [
+    {
+     "t": "στο",
+     "why": "σε + το = στο.",
+     "ok": true
+    },
+    {
+     "t": "το",
+     "why": "You need σε for ‘in’: σε + το = στο."
+    },
+    {
+     "t": "από",
+     "why": "από = from."
+    }
+   ]
+  },
+  {
+   "id": "d-u9-2",
+   "unit": "u9",
+   "tag": "g-place",
+   "prompt": "Τα κλειδιά είναι κάτω ___ το τραπέζι.",
+   "hint": "‘The keys are under the table.’",
+   "options": [
+    {
+     "t": "από",
+     "why": "κάτω από = under.",
+     "ok": true
+    },
+    {
+     "t": "σε",
+     "why": "πάνω σε, μέσα σε, but κάτω από."
+    },
+    {
+     "t": "με",
+     "why": "με = with."
+    }
+   ]
+  },
+  {
+   "id": "d-u9-3",
+   "unit": "u9",
+   "tag": "g-imperative",
+   "prompt": "___ μου το κουτάλι.",
+   "hint": "‘Give me the spoon’, to your partner.",
+   "options": [
+    {
+     "t": "Δώσε",
+     "why": "One person you know: -ε.",
+     "ok": true
+    },
+    {
+     "t": "Δώστε",
+     "why": "That's to several people, or polite."
+    },
+    {
+     "t": "Δίνω",
+     "why": "δίνω = I give. A command drops the -ω."
+    }
+   ]
+  },
+  {
+   "id": "d-u9-4",
+   "unit": "u9",
+   "tag": "g-imperative",
+   "prompt": "___ εδώ!",
+   "hint": "‘Come here!’, to two people.",
+   "options": [
+    {
+     "t": "Ελάτε",
+     "why": "Several people: -τε.",
+     "ok": true
+    },
+    {
+     "t": "Έλα",
+     "why": "That's to one person."
+    },
+    {
+     "t": "Έρχομαι",
+     "why": "έρχομαι = I'm coming."
+    }
+   ]
+  },
+  {
+   "id": "d-u10-1",
+   "unit": "u10",
+   "tag": "g-can",
+   "prompt": "Πρέπει ___ φάει.",
+   "hint": "‘He has to eat.’",
+   "options": [
+    {
+     "t": "να",
+     "why": "Πρέπει is always followed by να.",
+     "ok": true
+    },
+    {
+     "t": "θα",
+     "why": "θα makes the future: θα φάει, he will eat."
+    },
+    {
+     "t": "ότι",
+     "why": "ότι joins a thought: ξέρω ότι…"
+    }
+   ]
+  },
+  {
+   "id": "d-u10-2",
+   "unit": "u10",
+   "tag": "g-can",
+   "prompt": "Δεν ___ να έρθω.",
+   "hint": "‘I can't come.’",
+   "options": [
+    {
+     "t": "μπορώ",
+     "why": "The ‘I’ form, matching έρθω.",
+     "ok": true
+    },
+    {
+     "t": "μπορεί",
+     "why": "That's he or she."
+    },
+    {
+     "t": "μπορείς",
+     "why": "That's you."
+    }
+   ]
+  },
+  {
+   "id": "d-u10-3",
+   "unit": "u10",
+   "tag": "g-still",
+   "prompt": "Δεν μιλάει ___.",
+   "hint": "‘He doesn't talk yet.’",
+   "options": [
+    {
+     "t": "ακόμα",
+     "why": "δεν … ακόμα = not yet.",
+     "ok": true
+    },
+    {
+     "t": "κιόλας",
+     "why": "κιόλας = already."
+    },
+    {
+     "t": "ποτέ",
+     "why": "δεν … ποτέ = never. A bit harsh!"
+    }
+   ]
+  },
+  {
+   "id": "d-u11-1",
+   "unit": "u11",
+   "tag": "g-hurts",
+   "prompt": "___ πονάει το κεφάλι.",
+   "hint": "‘My head hurts.’",
+   "options": [
+    {
+     "t": "Με",
+     "why": "The person is the object: με.",
+     "ok": true
+    },
+    {
+     "t": "Μου",
+     "why": "Spanish makes you expect μου. Greek uses με here."
+    },
+    {
+     "t": "Εγώ",
+     "why": "εγώ is the subject. Here the head is the subject."
+    }
+   ]
+  },
+  {
+   "id": "d-u11-2",
+   "unit": "u11",
+   "tag": "g-hurts",
+   "prompt": "Με ___ τα πόδια μου.",
+   "hint": "‘My legs hurt.’",
+   "options": [
+    {
+     "t": "πονάνε",
+     "why": "Several things hurt, so the plural.",
+     "ok": true
+    },
+    {
+     "t": "πονάει",
+     "why": "That's for one: με πονάει το πόδι."
+    },
+    {
+     "t": "πονάω",
+     "why": "πονάω = I am in pain."
+    }
+   ]
+  },
+  {
+   "id": "d-u11-3",
+   "unit": "u11",
+   "tag": "g-plural",
+   "prompt": "Έχει μικρά ___.",
+   "hint": "‘He has small hands.’",
+   "options": [
+    {
+     "t": "χέρια",
+     "why": "-ι becomes -ια.",
+     "ok": true
+    },
+    {
+     "t": "χέρι",
+     "why": "That's one hand."
+    },
+    {
+     "t": "χέρες",
+     "why": "-ες is for feminine words. χέρι is neuter."
+    }
+   ]
+  },
+  {
+   "id": "d-u11-4",
+   "unit": "u11",
+   "tag": "g-plural",
+   "prompt": "___ φίλοι μου είναι εδώ.",
+   "hint": "‘My friends are here.’",
+   "options": [
+    {
+     "t": "Οι",
+     "why": "ο becomes οι in the plural.",
+     "ok": true
+    },
+    {
+     "t": "Ο",
+     "why": "ο is for one friend: ο φίλος μου."
+    },
+    {
+     "t": "Τα",
+     "why": "τα is the neuter plural: τα παιδιά."
+    }
+   ]
+  },
+  {
+   "id": "d-u12-1",
+   "unit": "u12",
+   "tag": "g-imp-obj",
+   "prompt": "Δώσε ___ το αλάτι.",
+   "hint": "‘Give me the salt.’",
+   "options": [
+    {
+     "t": "μου",
+     "why": "After a command, μου goes behind the verb.",
+     "ok": true
+    },
+    {
+     "t": "με",
+     "why": "με is ‘me’ as a direct object. Something is given to you: μου."
+    },
+    {
+     "t": "εγώ",
+     "why": "εγώ is only for the subject."
+    }
+   ]
+  },
+  {
+   "id": "d-u12-2",
+   "unit": "u12",
+   "tag": "g-imp-obj",
+   "prompt": "Το κρεμμύδι; ___.",
+   "hint": "‘The onion? Cut it.’",
+   "options": [
+    {
+     "t": "Κόψε το",
+     "why": "Command first, pronoun after.",
+     "ok": true
+    },
+    {
+     "t": "Το κόψε",
+     "why": "Before the verb only in statements: το κόβω."
+    },
+    {
+     "t": "Κόψε τον",
+     "why": "το κρεμμύδι is neuter, so το."
+    }
+   ]
+  },
+  {
+   "id": "d-u12-3",
+   "unit": "u12",
+   "tag": "g-amounts",
+   "prompt": "Θέλω ένα κιλό ___.",
+   "hint": "‘I want a kilo of tomatoes.’",
+   "options": [
+    {
+     "t": "ντομάτες",
+     "why": "Straight after the amount, no word for ‘of’.",
+     "ok": true
+    },
+    {
+     "t": "των ντοματών",
+     "why": "Spanish makes you expect ‘of’. Greek doesn't use it here."
+    },
+    {
+     "t": "ντομάτα",
+     "why": "That's one tomato."
+    }
+   ]
+  },
+  {
+   "id": "d-u13-1",
+   "unit": "u13",
+   "tag": "g-would",
+   "prompt": "___ έναν καφέ, παρακαλώ.",
+   "hint": "The polite way to order.",
+   "options": [
+    {
+     "t": "Θα ήθελα",
+     "why": "I'd like.",
+     "ok": true
+    },
+    {
+     "t": "Θέλω",
+     "why": "Correct, but it sounds blunt, like ‘I want’."
+    },
+    {
+     "t": "Θα θέλω",
+     "why": "θα θέλω = I will want."
+    }
+   ]
+  },
+  {
+   "id": "d-u13-2",
+   "unit": "u13",
+   "tag": "g-directions",
+   "prompt": "Στρίψτε ___.",
+   "hint": "‘Turn left.’",
+   "options": [
+    {
+     "t": "αριστερά",
+     "why": "αριστερά = left.",
+     "ok": true
+    },
+    {
+     "t": "δεξιά",
+     "why": "δεξιά = right."
+    },
+    {
+     "t": "ευθεία",
+     "why": "ευθεία = straight on. You can't turn straight on."
+    }
+   ]
+  },
+  {
+   "id": "d-u13-3",
+   "unit": "u13",
+   "tag": "g-would",
+   "prompt": "Θα ήθελα ___ πληρώσω.",
+   "hint": "‘I'd like to pay.’",
+   "options": [
+    {
+     "t": "να",
+     "why": "Before a second verb, always να.",
+     "ok": true
+    },
+    {
+     "t": "θα",
+     "why": "θα is already there, before ήθελα."
+    },
+    {
+     "t": "με",
+     "why": "με = with: με κάρτα."
+    }
+   ]
+  },
+  {
+   "id": "d-u14-1",
+   "unit": "u14",
+   "tag": "g-imperfect",
+   "prompt": "Κάθε καλοκαίρι ___ στη θάλασσα.",
+   "hint": "‘Every summer we used to go to the sea.’",
+   "options": [
+    {
+     "t": "πηγαίναμε",
+     "why": "A habit in the past.",
+     "ok": true
+    },
+    {
+     "t": "πήγαμε",
+     "why": "πήγαμε = we went, once."
+    },
+    {
+     "t": "πάμε",
+     "why": "πάμε is the present: we go."
+    }
+   ]
+  },
+  {
+   "id": "d-u14-2",
+   "unit": "u14",
+   "tag": "g-imperfect",
+   "prompt": "Χθες ___ στο πάρκο.",
+   "hint": "‘Yesterday we went to the park.’ Once.",
+   "options": [
+    {
+     "t": "πήγαμε",
+     "why": "One finished trip.",
+     "ok": true
+    },
+    {
+     "t": "πηγαίναμε",
+     "why": "That's a habit: we used to go."
+    },
+    {
+     "t": "θα πάμε",
+     "why": "That's the future."
+    }
+   ]
+  },
+  {
+   "id": "d-u14-3",
+   "unit": "u14",
+   "tag": "g-when",
+   "prompt": "___ ήμουν μικρός, έμενα εδώ.",
+   "hint": "‘When I was little, I lived here.’",
+   "options": [
+    {
+     "t": "Όταν",
+     "why": "όταν joins two halves.",
+     "ok": true
+    },
+    {
+     "t": "Πότε",
+     "why": "πότε only asks questions."
+    },
+    {
+     "t": "Αν",
+     "why": "αν = if."
+    }
+   ]
+  },
+  {
+   "id": "d-u15-1",
+   "unit": "u15",
+   "tag": "g-that",
+   "prompt": "Νομίζω ___ έχεις δίκιο.",
+   "hint": "‘I think you're right.’",
+   "options": [
+    {
+     "t": "ότι",
+     "why": "After thinking, knowing or saying: ότι.",
+     "ok": true
+    },
+    {
+     "t": "που",
+     "why": "που goes after a noun or a feeling: χαίρομαι που…"
+    },
+    {
+     "t": "να",
+     "why": "να is for wanting and being able: θέλω να…"
+    }
+   ]
+  },
+  {
+   "id": "d-u15-2",
+   "unit": "u15",
+   "tag": "g-that",
+   "prompt": "Χαίρομαι ___ ήρθατε.",
+   "hint": "‘I'm glad you came.’",
+   "options": [
+    {
+     "t": "που",
+     "why": "After a feeling: που.",
+     "ok": true
+    },
+    {
+     "t": "ότι",
+     "why": "ότι is for thoughts and facts."
+    },
+    {
+     "t": "πού",
+     "why": "With an accent it means ‘where’."
+    }
+   ]
+  },
+  {
+   "id": "d-u15-3",
+   "unit": "u15",
+   "tag": "g-compare",
+   "prompt": "Αυτό είναι ___ ωραίο.",
+   "hint": "‘This one's nicer.’",
+   "options": [
+    {
+     "t": "πιο",
+     "why": "πιο = more.",
+     "ok": true
+    },
+    {
+     "t": "πολύ",
+     "why": "πολύ ωραίο = very nice. No comparison."
+    },
+    {
+     "t": "καλύτερο",
+     "why": "καλύτερο already means ‘better’ on its own."
+    }
+   ]
+  },
+  {
+   "id": "d-u15-4",
+   "unit": "u15",
+   "tag": "g-compare",
+   "prompt": "Είναι πιο μεγάλο ___ το σπίτι μας.",
+   "hint": "‘It's bigger than our house.’",
+   "options": [
+    {
+     "t": "από",
+     "why": "‘Than’ is από.",
+     "ok": true
+    },
+    {
+     "t": "ότι",
+     "why": "Spanish que tempts you. In a comparison it's από."
+    },
+    {
+     "t": "με",
+     "why": "με = with."
+    }
+   ]
+  },
+  {
+   "id": "d-u16-1",
+   "unit": "u16",
+   "tag": "g-wishes",
+   "prompt": "___ ταξίδι!",
+   "hint": "‘Have a good trip!’",
+   "options": [
+    {
+     "t": "Καλό",
+     "why": "το ταξίδι is neuter: καλό.",
+     "ok": true
+    },
+    {
+     "t": "Καλή",
+     "why": "καλή is feminine: καλή χρονιά."
+    },
+    {
+     "t": "Καλά",
+     "why": "καλά is the neuter plural: καλά Χριστούγεννα."
+    }
+   ]
+  },
+  {
+   "id": "d-u16-2",
+   "unit": "u16",
+   "tag": "g-if",
+   "prompt": "Αν ___, θα χαρούμε.",
+   "hint": "‘If you come, we'll be happy.’",
+   "options": [
+    {
+     "t": "έρθετε",
+     "why": "After αν, the short form with no θα.",
+     "ok": true
+    },
+    {
+     "t": "θα έρθετε",
+     "why": "θα belongs only in the other half."
+    },
+    {
+     "t": "ήρθατε",
+     "why": "That's the past: you came."
+    }
+   ]
+  },
+  {
+   "id": "d-u16-3",
+   "unit": "u16",
+   "tag": "g-wishes",
+   "prompt": "___ είστε καλά!",
+   "hint": "A warm answer to ‘thank you’.",
+   "options": [
+    {
+     "t": "Να",
+     "why": "να opens a wish: may you be well.",
+     "ok": true
+    },
+    {
+     "t": "Θα",
+     "why": "θα είστε = you will be."
+    },
+    {
+     "t": "Δεν",
+     "why": "That would be ‘you are not well’!"
+    }
+   ]
   }
  ],
  "dialogues": [
@@ -2134,8 +7149,8 @@
     },
     {
      "who": "{me}",
-     "en": "Thank you! He's six months old.",
-     "t": "Ευχαριστούμε! Είναι έξι μηνών.",
+     "en": "Thank you! He's {AGE} old.",
+     "t": "Ευχαριστούμε! Είναι {age}.",
      "me": true
     },
     {
@@ -2519,6 +7534,1779 @@
      "why": "Καθίστε = sit, said to several people or politely."
     }
    ]
+  },
+  {
+   "id": "dl-u5",
+   "unit": "u5",
+   "title": "At the kitchen table",
+   "lines": [
+    {
+     "who": "Θείος",
+     "t": "Καλώς ήρθες! Κάθισε. Από πού είσαι;",
+     "en": "Welcome! Sit down. Where are you from?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είμαι από την Αργεντινή. Μένω στο Λονδίνο.",
+     "en": "I'm from Argentina. I live in London."
+    },
+    {
+     "who": "Θείος",
+     "t": "Α, μακριά! Και τι δουλειά κάνεις;",
+     "en": "Ah, that's far! And what do you do?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δουλεύω σε γραφείο. Εσείς;",
+     "en": "I work in an office. And you?"
+    },
+    {
+     "who": "Θείος",
+     "t": "Εγώ είμαι συνταξιούχος. Τώρα έχω χρόνο για καφέ!",
+     "en": "I'm retired. Now I have time for coffee!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πόσα παιδιά έχετε;",
+     "en": "How many children do you have?"
+    },
+    {
+     "who": "Θείος",
+     "t": "Τρία παιδιά και πέντε εγγόνια.",
+     "en": "Three children and five grandchildren."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πέντε εγγόνια! Μπράβο!",
+     "en": "Five grandchildren! Bravo!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does the uncle do now?",
+     "options": [
+      "He's retired",
+      "He runs a café",
+      "He works in an office"
+     ],
+     "answer": 0,
+     "why": "συνταξιούχος = retired. Coffee is what he does with his time."
+    },
+    {
+     "q": "How many grandchildren does he have?",
+     "options": [
+      "Five",
+      "Three",
+      "Eight"
+     ],
+     "answer": 0,
+     "why": "πέντε εγγόνια = five grandchildren. Τρία παιδιά are his own children."
+    }
+   ]
+  },
+  {
+   "id": "dl-u5b",
+   "unit": "u5",
+   "title": "Who's that in the photo?",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ποιος είναι αυτός;",
+     "en": "Who's that?"
+    },
+    {
+     "who": "Θεία",
+     "t": "Είναι ο αδελφός μου, ο Ανδρέας.",
+     "en": "That's my brother, Andreas."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Και ποια είναι αυτή;",
+     "en": "And who's she?"
+    },
+    {
+     "who": "Θεία",
+     "t": "Η γυναίκα του, η Μαρία. Μένουν στη Λάρνακα.",
+     "en": "His wife, Maria. They live in Larnaca."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δεν ξέρω τη Μαρία. Πότε έρχονται;",
+     "en": "I don't know Maria. When are they coming?"
+    },
+    {
+     "who": "Θεία",
+     "t": "Την Κυριακή. Θα φάμε όλοι μαζί!",
+     "en": "On Sunday. We'll all eat together!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ωραία! Και τι θέλετε;",
+     "en": "Lovely! And what would you like?"
+    },
+    {
+     "who": "Θεία",
+     "t": "Να φέρετε μόνο το μωρό!",
+     "en": "Just bring the baby!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who is Maria?",
+     "options": [
+      "Her brother's wife",
+      "Her sister",
+      "Her daughter"
+     ],
+     "answer": 0,
+     "why": "η γυναίκα του = his wife."
+    },
+    {
+     "q": "What should you bring?",
+     "options": [
+      "Only the baby",
+      "Sweets",
+      "Nothing at all, not even the baby"
+     ],
+     "answer": 0,
+     "why": "Μόνο το μωρό = only the baby. Sweets are always a safe extra."
+    }
+   ]
+  },
+  {
+   "id": "dl-u6",
+   "unit": "u6",
+   "title": "Brothers and sisters",
+   "lines": [
+    {
+     "who": "Θεία",
+     "t": "Έχεις αδέλφια;",
+     "en": "Do you have any brothers or sisters?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, έχω έναν αδελφό και μια αδελφή.",
+     "en": "Yes, I have a brother and a sister."
+    },
+    {
+     "who": "Θεία",
+     "t": "Πόσο χρονών είναι ο αδελφός σου;",
+     "en": "How old is your brother?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είναι τριάντα χρονών.",
+     "en": "He's thirty."
+    },
+    {
+     "who": "Θεία",
+     "t": "Και οι γονείς σου; Πού μένουν;",
+     "en": "And your parents? Where do they live?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Οι γονείς μου είναι στην Αργεντινή. Μου λείπουν!",
+     "en": "My parents are in Argentina. I miss them!"
+    },
+    {
+     "who": "Θεία",
+     "t": "Το φαντάζομαι. Να έρθουν εδώ το καλοκαίρι!",
+     "en": "I can imagine. They should come here in the summer!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, βέβαια! Ευχαριστώ!",
+     "en": "Yes, of course! Thank you!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does she suggest?",
+     "options": [
+      "That your parents visit in the summer",
+      "That you go to Argentina",
+      "That you phone them"
+     ],
+     "answer": 0,
+     "why": "Να έρθουν εδώ το καλοκαίρι: let them come here in the summer."
+    },
+    {
+     "q": "Μου λείπουν: why the plural?",
+     "options": [
+      "You miss two people, and they are the subject",
+      "Because it's polite",
+      "Because it's the past"
+     ],
+     "answer": 0,
+     "why": "As with μου αρέσουν, what you miss is the subject. Parents, so plural."
+    }
+   ]
+  },
+  {
+   "id": "dl-u6b",
+   "unit": "u6",
+   "title": "Whose are these?",
+   "lines": [
+    {
+     "who": "Γιαγιά",
+     "t": "Τίνος είναι αυτό το καπέλο;",
+     "en": "Whose is this hat?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είναι του μωρού.",
+     "en": "It's the baby's."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Και αυτά τα κλειδιά;",
+     "en": "And these keys?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είναι του θείου.",
+     "en": "They're my uncle's."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Πάλι τα ξέχασε!",
+     "en": "He's forgotten them again!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πού είναι ο θείος;",
+     "en": "Where is he?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Στην κουζίνα. Τρώει, όπως πάντα.",
+     "en": "In the kitchen. Eating, as always."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Και ο γιος μας πεινάει!",
+     "en": "Our son is hungry too!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What did the uncle forget?",
+     "options": [
+      "His keys",
+      "His hat",
+      "His food"
+     ],
+     "answer": 0,
+     "why": "τα κλειδιά = the keys. Τα ξέχασε = he forgot them."
+    },
+    {
+     "q": "Where is he?",
+     "options": [
+      "In the kitchen, eating",
+      "At home",
+      "In the car"
+     ],
+     "answer": 0,
+     "why": "Στην κουζίνα. Τρώει, όπως πάντα = eating, as always."
+    }
+   ]
+  },
+  {
+   "id": "dl-u7",
+   "unit": "u7",
+   "title": "What time is lunch?",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Τι ώρα τρώμε την Κυριακή;",
+     "en": "What time are we eating on Sunday?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Στις δύο. Αλλά ελάτε νωρίς!",
+     "en": "At two. But come early!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Το μωρό κοιμάται στις δώδεκα.",
+     "en": "The baby sleeps at twelve."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Κοιμάται εδώ, στο κρεβάτι μου.",
+     "en": "He can sleep here, in my bed."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ωραία. Ερχόμαστε στις έντεκα.",
+     "en": "Lovely. We'll come at eleven."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Μπράβο. Εγώ ξυπνάω στις πέντε για το φαγητό!",
+     "en": "Good. I get up at five for the food!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Στις πέντε; Είναι πολύ νωρίς!",
+     "en": "At five? That's very early!"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Για την οικογένεια, τίποτα δεν είναι νωρίς.",
+     "en": "For the family, nothing is too early."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What time are you arriving?",
+     "options": [
+      "Eleven",
+      "Twelve",
+      "Two"
+     ],
+     "answer": 0,
+     "why": "στις έντεκα = at eleven. Lunch is at two, the baby's nap at twelve."
+    },
+    {
+     "q": "Why does yiayia get up at five?",
+     "options": [
+      "To cook",
+      "To see the baby",
+      "To go to church"
+     ],
+     "answer": 0,
+     "why": "για το φαγητό = for the food."
+    }
+   ]
+  },
+  {
+   "id": "dl-u7b",
+   "unit": "u7",
+   "title": "The neighbour asks",
+   "lines": [
+    {
+     "who": "Γειτόνισσα",
+     "t": "Τι ώρα ξυπνάει το μωρό;",
+     "en": "What time does the baby wake up?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ξυπνάει στις έξι κάθε μέρα.",
+     "en": "He wakes up at six every day."
+    },
+    {
+     "who": "Γειτόνισσα",
+     "t": "Πω πω! Και εσύ κοιμάσαι;",
+     "en": "Goodness! And do you get any sleep?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Μερικές φορές! Κοιμάμαι νωρίς.",
+     "en": "Sometimes! I go to sleep early."
+    },
+    {
+     "who": "Γειτόνισσα",
+     "t": "Και δουλεύεις κάθε μέρα;",
+     "en": "And do you work every day?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Από Δευτέρα μέχρι Παρασκευή.",
+     "en": "Monday to Friday."
+    },
+    {
+     "who": "Γειτόνισσα",
+     "t": "Τότε έλα για καφέ το Σάββατο!",
+     "en": "Then come for coffee on Saturday!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστώ! Τι ώρα;",
+     "en": "Thank you! What time?"
+    },
+    {
+     "who": "Γειτόνισσα",
+     "t": "Όποτε θέλεις. Είμαι πάντα εδώ.",
+     "en": "Whenever you like. I'm always here."
+    }
+   ],
+   "questions": [
+    {
+     "q": "When are you invited?",
+     "options": [
+      "Saturday, any time",
+      "Friday at six",
+      "Every day"
+     ],
+     "answer": 0,
+     "why": "το Σάββατο, and όποτε θέλεις = whenever you like."
+    },
+    {
+     "q": "What does Πω πω! express?",
+     "options": [
+      "Surprise",
+      "Anger",
+      "Agreement"
+     ],
+     "answer": 0,
+     "why": "Goodness! Wow! You'll hear it constantly."
+    }
+   ]
+  },
+  {
+   "id": "dl-u8",
+   "unit": "u8",
+   "title": "A day at the sea",
+   "lines": [
+    {
+     "who": "Θεία",
+     "t": "Τι θα κάνετε την Κυριακή;",
+     "en": "What are you doing on Sunday?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Θα πάμε στη θάλασσα. Θέλετε να έρθετε μαζί μας;",
+     "en": "We're going to the sea. Do you want to come with us?"
+    },
+    {
+     "who": "Θεία",
+     "t": "Πολύ ωραία ιδέα! Τι ώρα;",
+     "en": "What a lovely idea! What time?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Στις δέκα το πρωί.",
+     "en": "At ten in the morning."
+    },
+    {
+     "who": "Θεία",
+     "t": "Θα φέρω φαγητό για όλους.",
+     "en": "I'll bring food for everyone."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ωραία! Θα φέρουμε το γλυκό.",
+     "en": "Lovely! We'll bring the dessert."
+    },
+    {
+     "who": "Θεία",
+     "t": "Και καπέλο για το μωρό! Θα κάνει ζέστη.",
+     "en": "And a hat for the baby! It's going to be hot."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Βέβαια! Θα είμαστε εκεί στις δέκα.",
+     "en": "Of course! We'll be there at ten."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is the aunt bringing?",
+     "options": [
+      "Food for everyone",
+      "The dessert",
+      "A hat"
+     ],
+     "answer": 0,
+     "why": "φαγητό για όλους = food for everyone. You're bringing the dessert."
+    },
+    {
+     "q": "Why does the baby need a hat?",
+     "options": [
+      "It's going to be hot",
+      "It's going to be cold",
+      "For the photos"
+     ],
+     "answer": 0,
+     "why": "Θα κάνει ζέστη = it will be hot. Literally, it will make heat, like hace calor."
+    }
+   ]
+  },
+  {
+   "id": "dl-u8b",
+   "unit": "u8",
+   "title": "Not tomorrow",
+   "lines": [
+    {
+     "who": "Νονός",
+     "t": "Θα έρθετε στο σπίτι αύριο το βράδυ;",
+     "en": "Will you come to the house tomorrow evening?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δεν μπορώ αύριο. Δουλεύω.",
+     "en": "I can't tomorrow. I'm working."
+    },
+    {
+     "who": "Νονός",
+     "t": "Κρίμα! Την Παρασκευή;",
+     "en": "What a pity! Friday?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, την Παρασκευή! Τι ώρα να έρθουμε;",
+     "en": "Yes, Friday! What time should we come?"
+    },
+    {
+     "who": "Νονός",
+     "t": "Στις οκτώ. Θα κάνουμε σουβλάκια.",
+     "en": "At eight. We'll make souvlaki."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ανυπομονώ! Θα σε πάρω τηλέφωνο την Πέμπτη.",
+     "en": "I can't wait! I'll phone you on Thursday."
+    },
+    {
+     "who": "Νονός",
+     "t": "Σύμφωνοι. Φιλιά στο μωρό!",
+     "en": "Deal. Kisses to the baby!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστώ, τα λέμε!",
+     "en": "Thanks, speak soon!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "When are you going?",
+     "options": [
+      "Friday at eight",
+      "Tomorrow evening",
+      "Thursday"
+     ],
+     "answer": 0,
+     "why": "Την Παρασκευή, στις οκτώ. Thursday is when you phone."
+    },
+    {
+     "q": "What does Κρίμα! mean?",
+     "options": [
+      "What a pity",
+      "Great",
+      "Crime"
+     ],
+     "answer": 0,
+     "why": "κρίμα is said with sympathy: what a shame."
+    }
+   ]
+  },
+  {
+   "id": "dl-u9",
+   "unit": "u9",
+   "title": "Setting the table",
+   "lines": [
+    {
+     "who": "Γιαγιά",
+     "t": "Ελάτε, το φαγητό είναι έτοιμο!",
+     "en": "Come, the food is ready!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Να βοηθήσω;",
+     "en": "Can I help?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Φέρε τα πιάτα και τα ποτήρια.",
+     "en": "Bring the plates and the glasses."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Τα ποτήρια πού είναι; Δεν τα βρίσκω.",
+     "en": "And the glasses, where are they? I can't find them."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Δίπλα στο ψυγείο, δεξιά.",
+     "en": "Next to the fridge, on the right."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Εδώ είναι! Πού να τα βάλω;",
+     "en": "Here they are! Where should I put them?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Πάνω στο τραπέζι. Πρόσεχε, η σούπα καίει!",
+     "en": "On the table. Careful, the soup's hot!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Κάθισε, γιαγιά. Θα το κάνω εγώ.",
+     "en": "Sit down, grandma. I'll do it."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where are the glasses?",
+     "options": [
+      "Next to the fridge",
+      "On the table",
+      "Under the sink"
+     ],
+     "answer": 0,
+     "why": "δίπλα στο ψυγείο = next to the fridge. The table is where they're going."
+    },
+    {
+     "q": "What is the warning about?",
+     "options": [
+      "The soup is hot",
+      "The glasses are dirty",
+      "The table is wobbly"
+     ],
+     "answer": 0,
+     "why": "καίει = it burns."
+    }
+   ]
+  },
+  {
+   "id": "dl-u9b",
+   "unit": "u9",
+   "title": "Where are my keys?",
+   "lines": [
+    {
+     "who": "Πεθερός",
+     "t": "Πού είναι τα κλειδιά μου;",
+     "en": "Where are my keys?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είναι στην κουζίνα;",
+     "en": "Are they in the kitchen?"
+    },
+    {
+     "who": "Πεθερός",
+     "t": "Όχι, δεν είναι εκεί.",
+     "en": "No, they're not there."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είναι κάτω από την καρέκλα;",
+     "en": "Are they under the chair?"
+    },
+    {
+     "who": "Πεθερός",
+     "t": "Ούτε εκεί.",
+     "en": "Not there either."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Α! Τα έχει το μωρό!",
+     "en": "Ah! The baby's got them!"
+    },
+    {
+     "who": "Πεθερός",
+     "t": "Έλα εδώ, κλέφτη! Δώσε μου τα κλειδιά!",
+     "en": "Come here, you thief! Give me the keys!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δεν τα δίνει!",
+     "en": "He won't hand them over!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where were the keys?",
+     "options": [
+      "The baby had them",
+      "Under the chair",
+      "In the kitchen"
+     ],
+     "answer": 0,
+     "why": "Τα έχει το μωρό: the baby has them."
+    },
+    {
+     "q": "What does Ούτε εκεί mean?",
+     "options": [
+      "Not there either",
+      "Over there",
+      "Somewhere else"
+     ],
+     "answer": 0,
+     "why": "ούτε = neither, nor. Like tampoco."
+    }
+   ]
+  },
+  {
+   "id": "dl-u10",
+   "unit": "u10",
+   "title": "The babysitter",
+   "lines": [
+    {
+     "who": "Θεία",
+     "t": "Πηγαίνετε! Θα τον κρατήσω εγώ.",
+     "en": "Off you go! I'll look after him."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστώ! Πρέπει να φάει στις έξι.",
+     "en": "Thank you! He has to eat at six."
+    },
+    {
+     "who": "Θεία",
+     "t": "Και τι τρώει;",
+     "en": "And what does he eat?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Τρώει φρούτα. Το μπιμπερό είναι στο ψυγείο.",
+     "en": "He eats fruit. His bottle is in the fridge."
+    },
+    {
+     "who": "Θεία",
+     "t": "Τι ώρα κοιμάται;",
+     "en": "What time does he go to sleep?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Στις εφτά. Θέλει την πιπίλα και ένα παραμύθι.",
+     "en": "At seven. He wants his dummy and a story."
+    },
+    {
+     "who": "Θεία",
+     "t": "Μην ανησυχείς. Έχω μεγαλώσει τέσσερα παιδιά!",
+     "en": "Don't worry. I've raised four children!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστούμε πολύ!",
+     "en": "Thank you so much!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What happens at six?",
+     "options": [
+      "He eats",
+      "He goes to sleep",
+      "You come back"
+     ],
+     "answer": 0,
+     "why": "Πρέπει να φάει στις έξι. Sleep is at seven."
+    },
+    {
+     "q": "Why shouldn't you worry?",
+     "options": [
+      "She has raised four children",
+      "She'll phone you",
+      "He's asleep already"
+     ],
+     "answer": 0,
+     "why": "Έχω μεγαλώσει τέσσερα παιδιά = I've raised four children."
+    }
+   ]
+  },
+  {
+   "id": "dl-u10b",
+   "unit": "u10",
+   "title": "Is he walking yet?",
+   "lines": [
+    {
+     "who": "Παππούς",
+     "t": "Περπατάει ο μικρός;",
+     "en": "Is the little one walking?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δεν περπατάει ακόμα. Μπουσουλάει παντού!",
+     "en": "Not yet. He crawls everywhere!"
+    },
+    {
+     "who": "Παππούς",
+     "t": "Έβγαλε δόντια;",
+     "en": "Has he got any teeth?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, έβγαλε δόντι!",
+     "en": "Yes, he's got a tooth!"
+    },
+    {
+     "who": "Παππούς",
+     "t": "Μπράβο! Θα φάμε σουβλάκι μαζί!",
+     "en": "Bravo! We'll have souvlaki together!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Όχι ακόμα, παππού!",
+     "en": "Not yet, grandpa!"
+    },
+    {
+     "who": "Παππούς",
+     "t": "Έλα, αγόρι μου, πάμε να παίξουμε.",
+     "en": "Come on, my boy, let's go and play."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Του αρέσει πολύ η μουσική.",
+     "en": "He really likes music."
+    },
+    {
+     "who": "Παππούς",
+     "t": "Τότε θα του τραγουδήσω!",
+     "en": "Then I'll sing to him!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does grandpa want to give him?",
+     "options": [
+      "Souvlaki",
+      "A toy",
+      "A bottle"
+     ],
+     "answer": 0,
+     "why": "Θα φάμε σουβλάκι μαζί = we'll eat souvlaki together."
+    },
+    {
+     "q": "What will he do because the baby likes music?",
+     "options": [
+      "Sing to him",
+      "Dance",
+      "Turn on the radio"
+     ],
+     "answer": 0,
+     "why": "θα του τραγουδήσω = I'll sing to him."
+    }
+   ]
+  },
+  {
+   "id": "dl-u11",
+   "unit": "u11",
+   "title": "The baby has a temperature",
+   "lines": [
+    {
+     "who": "Γιαγιά",
+     "t": "Τι έχει το μωρό; Γιατί κλαίει;",
+     "en": "What's wrong with the baby? Why is he crying?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Έχει πυρετό. Δεν κοιμήθηκε καλά.",
+     "en": "He has a temperature. He didn't sleep well."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Το καημένο! Πήγατε στον γιατρό;",
+     "en": "Poor thing! Have you been to the doctor?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Θα πάμε αύριο το πρωί.",
+     "en": "We're going tomorrow morning."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Δώσε του νερό, πολύ νερό.",
+     "en": "Give him water, lots of water."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ναι, γιαγιά. Τώρα κοιμάται.",
+     "en": "Yes, grandma. He's sleeping now."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Θα φέρω σούπα. Η σούπα κάνει καλό σε όλους!",
+     "en": "I'll bring soup. Soup does everyone good!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστούμε, γιαγιά!",
+     "en": "Thank you, grandma!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "When are you seeing the doctor?",
+     "options": [
+      "Tomorrow morning",
+      "You already went",
+      "Tonight"
+     ],
+     "answer": 0,
+     "why": "Θα πάμε αύριο το πρωί."
+    },
+    {
+     "q": "Το καημένο! is said with…",
+     "options": [
+      "sympathy",
+      "annoyance",
+      "surprise"
+     ],
+     "answer": 0,
+     "why": "Poor little thing! Like ¡Pobrecito!"
+    }
+   ]
+  },
+  {
+   "id": "dl-u11b",
+   "unit": "u11",
+   "title": "At the chemist's",
+   "lines": [
+    {
+     "who": "Φαρμακοποιός",
+     "t": "Καλημέρα σας. Τι έχετε;",
+     "en": "Good morning. What's the matter?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Γεια σας. Με πονάει το κεφάλι.",
+     "en": "Hello. My head hurts."
+    },
+    {
+     "who": "Φαρμακοποιός",
+     "t": "Έχετε πυρετό;",
+     "en": "Do you have a temperature?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Όχι, αλλά δεν είμαι καλά.",
+     "en": "No, but I don't feel well."
+    },
+    {
+     "who": "Φαρμακοποιός",
+     "t": "Πάρτε αυτό δύο φορές την ημέρα, μετά το φαγητό.",
+     "en": "Take this twice a day, after food."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Συγγνώμη, δεν κατάλαβα. Πιο σιγά, παρακαλώ.",
+     "en": "Sorry, I didn't understand. Slower, please."
+    },
+    {
+     "who": "Φαρμακοποιός",
+     "t": "Δύο φορές. Πρωί και βράδυ.",
+     "en": "Twice. Morning and evening."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πρωί και βράδυ. Ευχαριστώ πολύ!",
+     "en": "Morning and evening. Thank you very much!"
+    },
+    {
+     "who": "Φαρμακοποιός",
+     "t": "Περαστικά!",
+     "en": "Get well soon!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "How often do you take it?",
+     "options": [
+      "Morning and evening",
+      "Every two hours",
+      "Once, before food"
+     ],
+     "answer": 0,
+     "why": "δύο φορές την ημέρα = twice a day."
+    },
+    {
+     "q": "Before or after eating?",
+     "options": [
+      "After",
+      "Before",
+      "It doesn't matter"
+     ],
+     "answer": 0,
+     "why": "μετά το φαγητό = after food. ‘Before’ is πριν."
+    }
+   ]
+  },
+  {
+   "id": "dl-u12",
+   "unit": "u12",
+   "title": "The soup",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Γιαγιά, πώς τη φτιάχνεις τη σούπα;",
+     "en": "Grandma, how do you make the soup?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Πρώτα βράζω το κοτόπουλο.",
+     "en": "First I boil the chicken."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Και μετά;",
+     "en": "And then?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Μετά βάζω ρύζι, αυγό και λεμόνι.",
+     "en": "Then I put in rice, egg and lemon."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πόσο λεμόνι;",
+     "en": "How much lemon?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Με το μάτι, αγάπη μου! Δοκίμασε λίγο.",
+     "en": "By eye, my love! Try a bit."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Μου αρέσει πολύ! Δώσε μου τη συνταγή!",
+     "en": "I love it! Give me the recipe!"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Τώρα την έχεις!",
+     "en": "Now you have it!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What goes in first?",
+     "options": [
+      "The chicken",
+      "The rice",
+      "The lemon"
+     ],
+     "answer": 0,
+     "why": "Πρώτα = first: βράζω το κοτόπουλο, I boil the chicken."
+    },
+    {
+     "q": "How much lemon exactly?",
+     "options": [
+      "You judge by looking",
+      "Two spoonfuls",
+      "One lemon"
+     ],
+     "answer": 0,
+     "why": "Με το μάτι: by eye. There is no recipe."
+    }
+   ]
+  },
+  {
+   "id": "dl-u12b",
+   "unit": "u12",
+   "title": "My turn to cook",
+   "lines": [
+    {
+     "who": "Πεθερά",
+     "t": "Τι μαγειρεύεις; Μυρίζει υπέροχα!",
+     "en": "What are you cooking? It smells wonderful!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Κρέας στον φούρνο.",
+     "en": "Meat in the oven."
+    },
+    {
+     "who": "Πεθερά",
+     "t": "Έβαλες λεμόνι;",
+     "en": "Did you put lemon in?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Όχι. Στην Αργεντινή δεν βάζουμε λεμόνι!",
+     "en": "No. In Argentina we don't put lemon in!"
+    },
+    {
+     "who": "Πεθερά",
+     "t": "Χωρίς λεμόνι; Παναγία μου!",
+     "en": "Without lemon? Good heavens!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δοκίμασε λίγο!",
+     "en": "Try a bit!"
+    },
+    {
+     "who": "Πεθερά",
+     "t": "Μμμ… Είναι νόστιμο. Αλλά λείπει κάτι.",
+     "en": "Mmm… It's tasty. But something's missing."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Το λεμόνι;",
+     "en": "The lemon?"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What shocks her?",
+     "options": [
+      "There's no lemon",
+      "It's meat",
+      "It's too salty"
+     ],
+     "answer": 0,
+     "why": "Χωρίς λεμόνι = without lemon."
+    },
+    {
+     "q": "Her verdict?",
+     "options": [
+      "Tasty, but something's missing",
+      "Perfect",
+      "Too salty"
+     ],
+     "answer": 0,
+     "why": "Αλλά λείπει κάτι. You can guess what."
+    }
+   ]
+  },
+  {
+   "id": "dl-u13",
+   "unit": "u13",
+   "title": "At the café",
+   "lines": [
+    {
+     "who": "Σερβιτόρος",
+     "t": "Καλησπέρα! Τι θα πάρετε;",
+     "en": "Good evening! What will you have?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Θα ήθελα έναν καφέ, παρακαλώ.",
+     "en": "I'd like a coffee, please."
+    },
+    {
+     "who": "Σερβιτόρος",
+     "t": "Κυπριακό; Πώς τον πίνετε;",
+     "en": "Cypriot coffee? How do you take it?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Έναν μέτριο, παρακαλώ.",
+     "en": "A medium-sweet one, please."
+    },
+    {
+     "who": "Σερβιτόρος",
+     "t": "Κάτι άλλο; Έχουμε φρέσκα γλυκά.",
+     "en": "Anything else? We have fresh pastries."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Τίποτα άλλο, ευχαριστώ. Τον λογαριασμό, παρακαλώ.",
+     "en": "Nothing else, thank you. The bill, please."
+    },
+    {
+     "who": "Σερβιτόρος",
+     "t": "Είναι πληρωμένος. Κέρασε ο κύριος εκεί!",
+     "en": "It's been paid. The gentleman over there treated you!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστώ πολύ!",
+     "en": "Thank you very much!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Who paid?",
+     "options": [
+      "A man in the café",
+      "You did",
+      "The waiter"
+     ],
+     "answer": 0,
+     "why": "Κέρασε ο κύριος εκεί: the gentleman over there treated you. It really happens."
+    },
+    {
+     "q": "Πώς τον πίνετε; is asking about…",
+     "options": [
+      "the sugar",
+      "the size",
+      "the milk"
+     ],
+     "answer": 0,
+     "why": "How do you drink it: σκέτο, μέτριο or γλυκό."
+    }
+   ]
+  },
+  {
+   "id": "dl-u13b",
+   "unit": "u13",
+   "title": "Lost",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Συγγνώμη, πώς πάμε στην παραλία;",
+     "en": "Excuse me, how do we get to the beach?"
+    },
+    {
+     "who": "Κυρία",
+     "t": "Πηγαίνετε ευθεία και μετά αριστερά.",
+     "en": "Go straight on and then left."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πιο σιγά, παρακαλώ.",
+     "en": "Slower, please."
+    },
+    {
+     "who": "Κυρία",
+     "t": "Ευθεία. Και στον φούρνο, αριστερά.",
+     "en": "Straight on. And at the bakery, left."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Αριστερά στον φούρνο. Είναι μακριά;",
+     "en": "Left at the bakery. Is it far?"
+    },
+    {
+     "who": "Κυρία",
+     "t": "Όχι, πέντε λεπτά με τα πόδια.",
+     "en": "No, five minutes on foot."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστώ πολύ!",
+     "en": "Thank you very much!"
+    },
+    {
+     "who": "Κυρία",
+     "t": "Μιλάτε ωραία ελληνικά! Από πού είστε;",
+     "en": "You speak lovely Greek! Where are you from?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Είμαι από την Αργεντινή.",
+     "en": "I'm from Argentina."
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where do you turn?",
+     "options": [
+      "Left, at the bakery",
+      "Right, at the bakery",
+      "Left, at the beach"
+     ],
+     "answer": 0,
+     "why": "στον φούρνο, αριστερά."
+    },
+    {
+     "q": "με τα πόδια means…",
+     "options": [
+      "on foot",
+      "by car",
+      "with your friends"
+     ],
+     "answer": 0,
+     "why": "Literally ‘with the feet’: a pie."
+    }
+   ]
+  },
+  {
+   "id": "dl-u14",
+   "unit": "u14",
+   "title": "Yiayia's village",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Γιαγιά, πού μένατε παλιά;",
+     "en": "Grandma, where did you live in the old days?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Στο χωριό, με τους γονείς μου και έξι αδέλφια.",
+     "en": "In the village, with my parents and six brothers and sisters."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Έξι! Πώς ήταν το σπίτι;",
+     "en": "Six! What was the house like?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Μικρό, αλλά είχε μεγάλο κήπο με λεμονιές.",
+     "en": "Small, but it had a big garden with lemon trees."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Και τι κάνατε το καλοκαίρι;",
+     "en": "And what did you do in the summer?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Το πρωί δουλεύαμε, το βράδυ τραγουδούσαμε.",
+     "en": "In the morning we worked, in the evening we sang."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δεν είχατε τηλέφωνο;",
+     "en": "Didn't you have a phone?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Τηλέφωνο; Ούτε ρεύμα δεν είχαμε!",
+     "en": "A phone? We didn't even have electricity!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What did the garden have?",
+     "options": [
+      "Lemon trees",
+      "Hens",
+      "A well"
+     ],
+     "answer": 0,
+     "why": "λεμονιές = lemon trees. λεμόνι is the fruit."
+    },
+    {
+     "q": "What did they do in the evenings?",
+     "options": [
+      "Sing",
+      "Work",
+      "Phone friends"
+     ],
+     "answer": 0,
+     "why": "το βράδυ τραγουδούσαμε = in the evening we used to sing."
+    }
+   ]
+  },
+  {
+   "id": "dl-u14b",
+   "unit": "u14",
+   "title": "How did you two meet?",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πώς γνωριστήκατε με τον παππού;",
+     "en": "How did you and grandpa meet?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Σε έναν γάμο, στο χωριό. Χόρευε πολύ ωραία!",
+     "en": "At a wedding, in the village. He danced beautifully!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Αλήθεια; Και μετά τι έγινε;",
+     "en": "Really? And then what happened?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Ήρθε στο σπίτι μας με λουλούδια.",
+     "en": "He came to our house with flowers."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Τι ωραία ιστορία!",
+     "en": "What a lovely story!"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Αλλά ο μπαμπάς μου δεν τον ήθελε.",
+     "en": "But my dad didn't want him."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Γιατί;",
+     "en": "Why?"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Γιατί έτρωγε πολύ!",
+     "en": "Because he ate too much!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "Where did they meet?",
+     "options": [
+      "At a wedding",
+      "In a garden",
+      "At school"
+     ],
+     "answer": 0,
+     "why": "Σε έναν γάμο = at a wedding."
+    },
+    {
+     "q": "Why χόρευε and έτρωγε, but ήρθε?",
+     "options": [
+      "Description and habit, against one event",
+      "Two are polite forms",
+      "One is the future"
+     ],
+     "answer": 0,
+     "why": "He was dancing, he used to eat a lot: background. He came with flowers: one event."
+    }
+   ]
+  },
+  {
+   "id": "dl-u15",
+   "unit": "u15",
+   "title": "Football",
+   "lines": [
+    {
+     "who": "Κουνιάδος",
+     "t": "Ποια ομάδα είναι η καλύτερη στον κόσμο;",
+     "en": "Which team is the best in the world?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Νομίζω ότι είναι η Αργεντινή.",
+     "en": "I think it's Argentina."
+    },
+    {
+     "who": "Κουνιάδος",
+     "t": "Δεν συμφωνώ. Η Αγγλία είναι πιο δυνατή.",
+     "en": "I don't agree. England is stronger."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Κάνεις πλάκα; Η Αργεντινή είναι καλύτερη!",
+     "en": "Are you joking? Argentina is better!"
+    },
+    {
+     "who": "Κουνιάδος",
+     "t": "Εντάξει, μάλλον έχεις δίκιο. Αλλά το φαγητό στην Κύπρο είναι καλύτερο.",
+     "en": "OK, you're probably right. But the food in Cyprus is better."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Εξαρτάται. Σου αρέσει το κρέας;",
+     "en": "It depends. Do you like meat?"
+    },
+    {
+     "who": "Κουνιάδος",
+     "t": "Βέβαια! Να μαγειρέψεις εσύ και βλέπουμε!",
+     "en": "Of course! You cook, and then we'll see!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Εντάξει, σύμφωνοι. Την Κυριακή!",
+     "en": "OK, deal. On Sunday!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "How does the football argument end?",
+     "options": [
+      "He probably agrees with you",
+      "He leaves",
+      "You agree with him"
+     ],
+     "answer": 0,
+     "why": "μάλλον έχεις δίκιο = you're probably right."
+    },
+    {
+     "q": "What have you agreed to do?",
+     "options": [
+      "Cook on Sunday",
+      "Watch a match",
+      "Go to Cyprus"
+     ],
+     "answer": 0,
+     "why": "Να μαγειρέψεις εσύ: you cook."
+    }
+   ]
+  },
+  {
+   "id": "dl-u15b",
+   "unit": "u15",
+   "title": "London or Cyprus?",
+   "lines": [
+    {
+     "who": "Θεία",
+     "t": "Πού είναι καλύτερα, στο Λονδίνο ή στην Κύπρο;",
+     "en": "Where is better, London or Cyprus?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Εξαρτάται. Στην Κύπρο έχετε θάλασσα.",
+     "en": "It depends. In Cyprus you have the sea."
+    },
+    {
+     "who": "Θεία",
+     "t": "Και ήλιο. Και γιαγιά για το μωρό!",
+     "en": "And sun. And a grandma for the baby!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Έχεις δίκιο! Αλλά η δουλειά μου είναι στο Λονδίνο.",
+     "en": "You're right! But my work is in London."
+    },
+    {
+     "who": "Θεία",
+     "t": "Νομίζω ότι πρέπει να έρθετε εδώ.",
+     "en": "I think you should come here."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Δεν είναι εύκολο. Θα δούμε.",
+     "en": "It isn't easy. We'll see."
+    },
+    {
+     "who": "Θεία",
+     "t": "Δεν πειράζει. Έχουμε χρόνο.",
+     "en": "Never mind. We have time."
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Χαίρομαι που είμαστε εδώ τώρα.",
+     "en": "I'm glad we're here now."
+    }
+   ],
+   "questions": [
+    {
+     "q": "What is her winning argument?",
+     "options": [
+      "Grandma can help with the baby",
+      "There's more work",
+      "It's cheaper"
+     ],
+     "answer": 0,
+     "why": "γιαγιά για το μωρό!"
+    },
+    {
+     "q": "How do you avoid saying no?",
+     "options": [
+      "Θα δούμε",
+      "Δεν συμφωνώ",
+      "Κάνεις πλάκα;"
+     ],
+     "answer": 0,
+     "why": "Θα δούμε = we'll see. Useful in every family."
+    }
+   ]
+  },
+  {
+   "id": "dl-u16",
+   "unit": "u16",
+   "title": "The name day",
+   "lines": [
+    {
+     "who": "Θείος",
+     "t": "Καλώς ήρθατε! Περάστε, περάστε!",
+     "en": "Welcome! Come in, come in!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Χρόνια πολλά, θείε!",
+     "en": "Happy name day, uncle!"
+    },
+    {
+     "who": "Θείος",
+     "t": "Ευχαριστώ, αγάπη μου. Να είστε καλά!",
+     "en": "Thank you, my love. Bless you!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Αυτό είναι για σένα.",
+     "en": "This is for you."
+    },
+    {
+     "who": "Θείος",
+     "t": "Δεν έπρεπε! Τι είναι;",
+     "en": "You shouldn't have! What is it?"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Κρασί από την Αργεντινή.",
+     "en": "Wine from Argentina."
+    },
+    {
+     "who": "Θείος",
+     "t": "Τι ωραίο δώρο! Θα το πιούμε τώρα, όλοι μαζί!",
+     "en": "What a lovely present! We'll drink it now, all together!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Στην υγειά μας!",
+     "en": "Cheers!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "What does Δεν έπρεπε! really mean?",
+     "options": [
+      "Thank you, how kind",
+      "I don't like it",
+      "You're late"
+     ],
+     "answer": 0,
+     "why": "Literally ‘you mustn't have’. The standard warm protest, like no hacía falta."
+    },
+    {
+     "q": "What happens to the wine?",
+     "options": [
+      "You drink it together at once",
+      "He saves it",
+      "He gives it back"
+     ],
+     "answer": 0,
+     "why": "Θα το πιούμε τώρα = we'll drink it now."
+    }
+   ]
+  },
+  {
+   "id": "dl-u16b",
+   "unit": "u16",
+   "title": "Goodbye, yiayia",
+   "lines": [
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Πρέπει να φύγουμε. Το αεροπλάνο είναι στις έξι.",
+     "en": "We have to leave. The plane is at six."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Από τώρα; Πάρτε φαγητό μαζί σας!",
+     "en": "Already? Take some food with you!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Ευχαριστούμε για όλα, γιαγιά. Περάσαμε πολύ ωραία.",
+     "en": "Thank you for everything, grandma. We had a lovely time."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Θα μου λείψει ο μικρός μου!",
+     "en": "I'm going to miss my little one!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Θα μας λείψετε. Να έρθετε στο Λονδίνο!",
+     "en": "We'll miss you. Come to London!"
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Αν δεν κάνει κρύο, θα έρθω!",
+     "en": "If it isn't cold, I'll come!"
+    },
+    {
+     "who": "{me}",
+     "me": true,
+     "t": "Θα σας πάρω τηλέφωνο αύριο. Σας αγαπάμε πολύ.",
+     "en": "I'll phone you tomorrow. We love you very much."
+    },
+    {
+     "who": "Γιαγιά",
+     "t": "Κι εγώ, αγάπη μου. Καλό ταξίδι!",
+     "en": "Me too, my love. Have a good trip!"
+    }
+   ],
+   "questions": [
+    {
+     "q": "On what condition will she visit?",
+     "options": [
+      "If it isn't cold",
+      "If you pay",
+      "If the baby comes"
+     ],
+     "answer": 0,
+     "why": "Αν δεν κάνει κρύο. So, probably July."
+    },
+    {
+     "q": "Από τώρα; is said because…",
+     "options": [
+      "she thinks it's too soon to go",
+      "she wants to know the time",
+      "she's in a hurry"
+     ],
+     "answer": 0,
+     "why": "Already? From now? A small reproach, full of love."
+    }
+   ]
   }
  ],
  "lang": "el",
@@ -2803,6 +9591,438 @@
     "ήμασταν",
     "ήσασταν",
     "ήταν"
+   ]
+  },
+  {
+   "id": "v-u5-1",
+   "unit": "u5",
+   "tag": "g-present",
+   "verb": "ξέρω",
+   "en": "know",
+   "tense": "present",
+   "forms": [
+    "ξέρω",
+    "ξέρεις",
+    "ξέρει",
+    "ξέρουμε",
+    "ξέρετε",
+    "ξέρουν"
+   ]
+  },
+  {
+   "id": "v-u5-2",
+   "unit": "u5",
+   "tag": "g-present",
+   "verb": "έχω",
+   "en": "have",
+   "tense": "present",
+   "forms": [
+    "έχω",
+    "έχεις",
+    "έχει",
+    "έχουμε",
+    "έχετε",
+    "έχουν"
+   ]
+  },
+  {
+   "id": "v-u5-3",
+   "unit": "u5",
+   "tag": "g-middle",
+   "verb": "έρχομαι",
+   "en": "come",
+   "tense": "present",
+   "forms": [
+    "έρχομαι",
+    "έρχεσαι",
+    "έρχεται",
+    "ερχόμαστε",
+    "έρχεστε",
+    "έρχονται"
+   ]
+  },
+  {
+   "id": "v-u7-1",
+   "unit": "u7",
+   "tag": "g-present",
+   "verb": "πίνω",
+   "en": "drink",
+   "tense": "present",
+   "forms": [
+    "πίνω",
+    "πίνεις",
+    "πίνει",
+    "πίνουμε",
+    "πίνετε",
+    "πίνουν"
+   ]
+  },
+  {
+   "id": "v-u7-2",
+   "unit": "u7",
+   "tag": "g-present",
+   "verb": "τρώω",
+   "en": "eat",
+   "tense": "present",
+   "forms": [
+    "τρώω",
+    "τρως",
+    "τρώει",
+    "τρώμε",
+    "τρώτε",
+    "τρώνε"
+   ]
+  },
+  {
+   "id": "v-u7-3",
+   "unit": "u7",
+   "tag": "g-present",
+   "verb": "ξυπνάω",
+   "en": "wake up",
+   "tense": "present",
+   "forms": [
+    "ξυπνάω",
+    "ξυπνάς",
+    "ξυπνάει",
+    "ξυπνάμε",
+    "ξυπνάτε",
+    "ξυπνάνε"
+   ]
+  },
+  {
+   "id": "v-u8-1",
+   "unit": "u8",
+   "tag": "g-future",
+   "verb": "πάω",
+   "en": "go",
+   "tense": "future",
+   "forms": [
+    "θα πάω",
+    "θα πας",
+    "θα πάει",
+    "θα πάμε",
+    "θα πάτε",
+    "θα πάνε"
+   ]
+  },
+  {
+   "id": "v-u8-2",
+   "unit": "u8",
+   "tag": "g-future",
+   "verb": "έρχομαι",
+   "en": "come",
+   "tense": "future",
+   "forms": [
+    "θα έρθω",
+    "θα έρθεις",
+    "θα έρθει",
+    "θα έρθουμε",
+    "θα έρθετε",
+    "θα έρθουν"
+   ]
+  },
+  {
+   "id": "v-u8-3",
+   "unit": "u8",
+   "tag": "g-future",
+   "verb": "τρώω",
+   "en": "eat",
+   "tense": "future",
+   "forms": [
+    "θα φάω",
+    "θα φας",
+    "θα φάει",
+    "θα φάμε",
+    "θα φάτε",
+    "θα φάνε"
+   ]
+  },
+  {
+   "id": "v-u8-4",
+   "unit": "u8",
+   "tag": "g-future",
+   "verb": "κάνω",
+   "en": "do, make",
+   "tense": "future",
+   "forms": [
+    "θα κάνω",
+    "θα κάνεις",
+    "θα κάνει",
+    "θα κάνουμε",
+    "θα κάνετε",
+    "θα κάνουν"
+   ]
+  },
+  {
+   "id": "v-u9-1",
+   "unit": "u9",
+   "tag": "g-present",
+   "verb": "βρίσκω",
+   "en": "find",
+   "tense": "present",
+   "forms": [
+    "βρίσκω",
+    "βρίσκεις",
+    "βρίσκει",
+    "βρίσκουμε",
+    "βρίσκετε",
+    "βρίσκουν"
+   ]
+  },
+  {
+   "id": "v-u9-2",
+   "unit": "u9",
+   "tag": "g-present",
+   "verb": "δίνω",
+   "en": "give",
+   "tense": "present",
+   "forms": [
+    "δίνω",
+    "δίνεις",
+    "δίνει",
+    "δίνουμε",
+    "δίνετε",
+    "δίνουν"
+   ]
+  },
+  {
+   "id": "v-u10-1",
+   "unit": "u10",
+   "tag": "g-can",
+   "verb": "μπορώ",
+   "en": "can",
+   "tense": "present",
+   "forms": [
+    "μπορώ",
+    "μπορείς",
+    "μπορεί",
+    "μπορούμε",
+    "μπορείτε",
+    "μπορούν"
+   ]
+  },
+  {
+   "id": "v-u10-2",
+   "unit": "u10",
+   "tag": "g-present",
+   "verb": "παίζω",
+   "en": "play",
+   "tense": "present",
+   "forms": [
+    "παίζω",
+    "παίζεις",
+    "παίζει",
+    "παίζουμε",
+    "παίζετε",
+    "παίζουν"
+   ]
+  },
+  {
+   "id": "v-u11-1",
+   "unit": "u11",
+   "tag": "g-aorist-irr",
+   "verb": "παίρνω",
+   "en": "take",
+   "tense": "past",
+   "forms": [
+    "πήρα",
+    "πήρες",
+    "πήρε",
+    "πήραμε",
+    "πήρατε",
+    "πήραν"
+   ]
+  },
+  {
+   "id": "v-u11-2",
+   "unit": "u11",
+   "tag": "g-present",
+   "verb": "νιώθω",
+   "en": "feel",
+   "tense": "present",
+   "forms": [
+    "νιώθω",
+    "νιώθεις",
+    "νιώθει",
+    "νιώθουμε",
+    "νιώθετε",
+    "νιώθουν"
+   ]
+  },
+  {
+   "id": "v-u12-1",
+   "unit": "u12",
+   "tag": "g-present",
+   "verb": "φτιάχνω",
+   "en": "make",
+   "tense": "present",
+   "forms": [
+    "φτιάχνω",
+    "φτιάχνεις",
+    "φτιάχνει",
+    "φτιάχνουμε",
+    "φτιάχνετε",
+    "φτιάχνουν"
+   ]
+  },
+  {
+   "id": "v-u12-2",
+   "unit": "u12",
+   "tag": "g-present",
+   "verb": "βάζω",
+   "en": "put",
+   "tense": "present",
+   "forms": [
+    "βάζω",
+    "βάζεις",
+    "βάζει",
+    "βάζουμε",
+    "βάζετε",
+    "βάζουν"
+   ]
+  },
+  {
+   "id": "v-u12-3",
+   "unit": "u12",
+   "tag": "g-present",
+   "verb": "μαγειρεύω",
+   "en": "cook",
+   "tense": "present",
+   "forms": [
+    "μαγειρεύω",
+    "μαγειρεύεις",
+    "μαγειρεύει",
+    "μαγειρεύουμε",
+    "μαγειρεύετε",
+    "μαγειρεύουν"
+   ]
+  },
+  {
+   "id": "v-u13-1",
+   "unit": "u13",
+   "tag": "g-present",
+   "verb": "πληρώνω",
+   "en": "pay",
+   "tense": "present",
+   "forms": [
+    "πληρώνω",
+    "πληρώνεις",
+    "πληρώνει",
+    "πληρώνουμε",
+    "πληρώνετε",
+    "πληρώνουν"
+   ]
+  },
+  {
+   "id": "v-u13-2",
+   "unit": "u13",
+   "tag": "g-present",
+   "verb": "ψάχνω",
+   "en": "look for",
+   "tense": "present",
+   "forms": [
+    "ψάχνω",
+    "ψάχνεις",
+    "ψάχνει",
+    "ψάχνουμε",
+    "ψάχνετε",
+    "ψάχνουν"
+   ]
+  },
+  {
+   "id": "v-u14-1",
+   "unit": "u14",
+   "tag": "g-imperfect",
+   "verb": "παίζω",
+   "en": "play",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "έπαιζα",
+    "έπαιζες",
+    "έπαιζε",
+    "παίζαμε",
+    "παίζατε",
+    "έπαιζαν"
+   ]
+  },
+  {
+   "id": "v-u14-2",
+   "unit": "u14",
+   "tag": "g-imperfect",
+   "verb": "μένω",
+   "en": "live, stay",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "έμενα",
+    "έμενες",
+    "έμενε",
+    "μέναμε",
+    "μένατε",
+    "έμεναν"
+   ]
+  },
+  {
+   "id": "v-u14-3",
+   "unit": "u14",
+   "tag": "g-imperfect",
+   "verb": "έχω",
+   "en": "have",
+   "tense": "imperfect, ‘used to’",
+   "forms": [
+    "είχα",
+    "είχες",
+    "είχε",
+    "είχαμε",
+    "είχατε",
+    "είχαν"
+   ]
+  },
+  {
+   "id": "v-u15-1",
+   "unit": "u15",
+   "tag": "g-present",
+   "verb": "νομίζω",
+   "en": "think",
+   "tense": "present",
+   "forms": [
+    "νομίζω",
+    "νομίζεις",
+    "νομίζει",
+    "νομίζουμε",
+    "νομίζετε",
+    "νομίζουν"
+   ]
+  },
+  {
+   "id": "v-u15-2",
+   "unit": "u15",
+   "tag": "g-present",
+   "verb": "προτιμώ",
+   "en": "prefer",
+   "tense": "present",
+   "forms": [
+    "προτιμώ",
+    "προτιμάς",
+    "προτιμά",
+    "προτιμάμε",
+    "προτιμάτε",
+    "προτιμούν"
+   ]
+  },
+  {
+   "id": "v-u16-1",
+   "unit": "u16",
+   "tag": "g-present",
+   "verb": "αγαπάω",
+   "en": "love",
+   "tense": "present",
+   "forms": [
+    "αγαπάω",
+    "αγαπάς",
+    "αγαπάει",
+    "αγαπάμε",
+    "αγαπάτε",
+    "αγαπάνε"
    ]
   }
  ],
@@ -3127,6 +10347,978 @@
    "tags": [
     "g-past-be"
    ]
+  },
+  {
+   "id": "mx-u5-1",
+   "unit": "u5",
+   "t": "Πού μένει ο Ανδρέας;",
+   "en": "Where does Andreas live?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "mx-u5-2",
+   "unit": "u5",
+   "t": "Πού είναι το νερό;",
+   "en": "Where's the water?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "mx-u5-3",
+   "unit": "u5",
+   "t": "Ποια είναι αυτή;",
+   "en": "Who's she?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "mx-u5-4",
+   "unit": "u5",
+   "t": "Δεν ξέρω τον Ανδρέα.",
+   "en": "I don't know Andreas.",
+   "tags": [
+    "g-accusative",
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u5-5",
+   "unit": "u5",
+   "t": "Τι θέλεις να φας;",
+   "en": "What do you want to eat?",
+   "tags": [
+    "g-questions",
+    "g-na"
+   ],
+   "alt": [
+    "Τι θες να φας;"
+   ]
+  },
+  {
+   "id": "mx-u5-6",
+   "unit": "u5",
+   "t": "Πότε έρχεται ο θείος;",
+   "en": "When is my uncle coming?",
+   "tags": [
+    "g-questions",
+    "g-middle"
+   ]
+  },
+  {
+   "id": "mx-u5-7",
+   "unit": "u5",
+   "t": "Έχετε παιδιά;",
+   "en": "Do you have children? (polite)",
+   "tags": [
+    "g-formal"
+   ]
+  },
+  {
+   "id": "mx-u5-8",
+   "unit": "u5",
+   "t": "Γιατί κλαίει το μωρό;",
+   "en": "Why is the baby crying?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "mx-u5-9",
+   "unit": "u5",
+   "t": "Περιμένω τη γιαγιά.",
+   "en": "I'm waiting for grandma.",
+   "tags": [
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "mx-u6-1",
+   "unit": "u6",
+   "t": "Το σπίτι του θείου είναι μεγάλο.",
+   "en": "My uncle's house is big.",
+   "tags": [
+    "g-genitive"
+   ]
+  },
+  {
+   "id": "mx-u6-2",
+   "unit": "u6",
+   "t": "Πόσο χρονών είναι ο γιος σου;",
+   "en": "How old is your son?",
+   "tags": [
+    "g-age",
+    "g-possessive"
+   ]
+  },
+  {
+   "id": "mx-u6-3",
+   "unit": "u6",
+   "t": "Ο αδελφός μου μένει στο Λονδίνο.",
+   "en": "My brother lives in London.",
+   "tags": [
+    "g-possessive"
+   ],
+   "alt": [
+    "Ο αδερφός μου μένει στο Λονδίνο."
+   ]
+  },
+  {
+   "id": "mx-u6-4",
+   "unit": "u6",
+   "t": "Έχουμε δύο παιδιά.",
+   "en": "We have two children.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "mx-u6-5",
+   "unit": "u6",
+   "t": "Η αδελφή μου είναι παντρεμένη.",
+   "en": "My sister is married.",
+   "tags": [
+    "g-gender"
+   ],
+   "alt": [
+    "Η αδερφή μου είναι παντρεμένη."
+   ]
+  },
+  {
+   "id": "mx-u6-6",
+   "unit": "u6",
+   "t": "Είναι της γιαγιάς.",
+   "en": "It's grandma's.",
+   "tags": [
+    "g-genitive"
+   ]
+  },
+  {
+   "id": "mx-u6-7",
+   "unit": "u6",
+   "t": "Πώς λένε την αδελφή σου;",
+   "en": "What's your sister's name?",
+   "tags": [
+    "g-accusative"
+   ],
+   "alt": [
+    "Πώς λένε την αδερφή σου;"
+   ]
+  },
+  {
+   "id": "mx-u6-8",
+   "unit": "u6",
+   "t": "Μου λείπει η γιαγιά.",
+   "en": "I miss grandma.",
+   "tags": [
+    "g-aresei"
+   ]
+  },
+  {
+   "id": "mx-u7-1",
+   "unit": "u7",
+   "t": "Τι ώρα ξυπνάς;",
+   "en": "What time do you wake up?",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "mx-u7-2",
+   "unit": "u7",
+   "t": "Το μωρό κοιμάται στις εφτά.",
+   "en": "The baby goes to sleep at seven.",
+   "tags": [
+    "g-time",
+    "g-middle"
+   ],
+   "alt": [
+    "Το μωρό κοιμάται στις επτά."
+   ]
+  },
+  {
+   "id": "mx-u7-3",
+   "unit": "u7",
+   "t": "Τρώμε στις δύο.",
+   "en": "We eat at two.",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "mx-u7-4",
+   "unit": "u7",
+   "t": "Σήμερα δεν δουλεύω.",
+   "en": "I'm not working today.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u7-5",
+   "unit": "u7",
+   "t": "Πίνουμε καφέ το απόγευμα.",
+   "en": "We drink coffee in the afternoon.",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "mx-u7-6",
+   "unit": "u7",
+   "t": "Σήμερα είναι Κυριακή.",
+   "en": "Today is Sunday.",
+   "tags": [
+    "g-time"
+   ]
+  },
+  {
+   "id": "mx-u7-7",
+   "unit": "u7",
+   "t": "Ο θείος έρχεται την Παρασκευή.",
+   "en": "My uncle is coming on Friday.",
+   "tags": [
+    "g-time",
+    "g-middle"
+   ]
+  },
+  {
+   "id": "mx-u7-8",
+   "unit": "u7",
+   "t": "Δεν τρώω ποτέ το πρωί.",
+   "en": "I never eat in the morning.",
+   "tags": [
+    "g-often"
+   ]
+  },
+  {
+   "id": "mx-u8-1",
+   "unit": "u8",
+   "t": "Θα πάμε στο πάρκο αύριο.",
+   "en": "We'll go to the park tomorrow.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "mx-u8-2",
+   "unit": "u8",
+   "t": "Δεν θα έρθω την Παρασκευή.",
+   "en": "I won't come on Friday.",
+   "tags": [
+    "g-future",
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u8-3",
+   "unit": "u8",
+   "t": "Τι θα φάμε;",
+   "en": "What are we going to eat?",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "mx-u8-4",
+   "unit": "u8",
+   "t": "Πού θα πάτε το καλοκαίρι;",
+   "en": "Where are you going in the summer? (to two or more people)",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "mx-u8-5",
+   "unit": "u8",
+   "t": "Ο θείος θα έρθει το βράδυ.",
+   "en": "My uncle will come in the evening.",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "mx-u8-6",
+   "unit": "u8",
+   "t": "Θέλεις να έρθεις στη θάλασσα;",
+   "en": "Do you want to come to the sea?",
+   "tags": [
+    "g-na"
+   ],
+   "alt": [
+    "Θες να έρθεις στη θάλασσα;"
+   ]
+  },
+  {
+   "id": "mx-u8-7",
+   "unit": "u8",
+   "t": "Δεν μπορώ το Σάββατο.",
+   "en": "I can't on Saturday.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u8-8",
+   "unit": "u8",
+   "t": "Τι θα κάνεις την Κυριακή;",
+   "en": "What are you going to do on Sunday?",
+   "tags": [
+    "g-future"
+   ]
+  },
+  {
+   "id": "mx-u9-1",
+   "unit": "u9",
+   "t": "Πού είναι το γάλα;",
+   "en": "Where's the milk?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "mx-u9-2",
+   "unit": "u9",
+   "t": "Τα κλειδιά είναι πάνω στο τραπέζι.",
+   "en": "The keys are on the table.",
+   "tags": [
+    "g-place"
+   ],
+   "alt": [
+    "Τα κλειδιά είναι στο τραπέζι."
+   ]
+  },
+  {
+   "id": "mx-u9-3",
+   "unit": "u9",
+   "t": "Φέρε το νερό, σε παρακαλώ.",
+   "en": "Bring the water, please. (to one person you know)",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "mx-u9-4",
+   "unit": "u9",
+   "t": "Το μωρό είναι κάτω από το τραπέζι.",
+   "en": "The baby is under the table.",
+   "tags": [
+    "g-place"
+   ]
+  },
+  {
+   "id": "mx-u9-5",
+   "unit": "u9",
+   "t": "Κλείσε την πόρτα.",
+   "en": "Close the door. (to one person you know)",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "mx-u9-6",
+   "unit": "u9",
+   "t": "Δώσε μου ένα κουτάλι.",
+   "en": "Give me a spoon. (to one person you know)",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "mx-u9-7",
+   "unit": "u9",
+   "t": "Η γιαγιά είναι στην κουζίνα.",
+   "en": "Grandma is in the kitchen.",
+   "tags": [
+    "g-place"
+   ]
+  },
+  {
+   "id": "mx-u9-8",
+   "unit": "u9",
+   "t": "Πού είναι το κρεβάτι του μωρού;",
+   "en": "Where's the baby's bed?",
+   "tags": [
+    "g-questions",
+    "g-genitive"
+   ]
+  },
+  {
+   "id": "mx-u10-1",
+   "unit": "u10",
+   "t": "Το μωρό πρέπει να φάει.",
+   "en": "The baby has to eat.",
+   "tags": [
+    "g-can"
+   ],
+   "alt": [
+    "Πρέπει να φάει το μωρό."
+   ]
+  },
+  {
+   "id": "mx-u10-2",
+   "unit": "u10",
+   "t": "Δεν μιλάει ακόμα.",
+   "en": "He doesn't talk yet.",
+   "tags": [
+    "g-still"
+   ]
+  },
+  {
+   "id": "mx-u10-3",
+   "unit": "u10",
+   "t": "Μπορείς να έρθεις αύριο;",
+   "en": "Can you come tomorrow?",
+   "tags": [
+    "g-can"
+   ]
+  },
+  {
+   "id": "mx-u10-4",
+   "unit": "u10",
+   "t": "Πού είναι το μπιμπερό;",
+   "en": "Where's the baby's bottle?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "mx-u10-5",
+   "unit": "u10",
+   "t": "Του αρέσουν τα φρούτα.",
+   "en": "He likes fruit.",
+   "tags": [
+    "g-aresei"
+   ]
+  },
+  {
+   "id": "mx-u10-6",
+   "unit": "u10",
+   "t": "Μην ανησυχείς, κοιμάται ακόμα.",
+   "en": "Don't worry, he's still asleep.",
+   "tags": [
+    "g-still"
+   ]
+  },
+  {
+   "id": "mx-u10-7",
+   "unit": "u10",
+   "t": "Παίζει με τον παππού.",
+   "en": "He's playing with grandpa.",
+   "tags": [
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "mx-u10-8",
+   "unit": "u10",
+   "t": "Το παιχνίδι είναι κάτω από το κρεβάτι.",
+   "en": "The toy is under the bed.",
+   "tags": [
+    "g-place"
+   ]
+  },
+  {
+   "id": "mx-u11-1",
+   "unit": "u11",
+   "t": "Το μωρό δεν είναι καλά.",
+   "en": "The baby isn't well.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u11-2",
+   "unit": "u11",
+   "t": "Έχω πυρετό.",
+   "en": "I have a temperature.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "mx-u11-3",
+   "unit": "u11",
+   "t": "Με πονάει το πόδι μου.",
+   "en": "My foot hurts.",
+   "tags": [
+    "g-hurts"
+   ],
+   "alt": [
+    "Με πονάει το πόδι."
+   ]
+  },
+  {
+   "id": "mx-u11-4",
+   "unit": "u11",
+   "t": "Τον πονάει το αυτί του.",
+   "en": "His ear hurts.",
+   "tags": [
+    "g-hurts"
+   ],
+   "alt": [
+    "Τον πονάει το αυτί."
+   ]
+  },
+  {
+   "id": "mx-u11-5",
+   "unit": "u11",
+   "t": "Νιώθεις καλύτερα;",
+   "en": "Do you feel better?",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "mx-u11-6",
+   "unit": "u11",
+   "t": "Χθες πήγαμε στον γιατρό.",
+   "en": "Yesterday we went to the doctor.",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "mx-u11-7",
+   "unit": "u11",
+   "t": "Η γιαγιά είναι άρρωστη.",
+   "en": "Grandma is ill.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "mx-u11-8",
+   "unit": "u11",
+   "t": "Δεν πήρα φάρμακο.",
+   "en": "I didn't take any medicine.",
+   "tags": [
+    "g-aorist-irr"
+   ]
+  },
+  {
+   "id": "mx-u12-1",
+   "unit": "u12",
+   "t": "Πόσα αυγά χρειαζόμαστε;",
+   "en": "How many eggs do we need?",
+   "tags": [
+    "g-amounts"
+   ]
+  },
+  {
+   "id": "mx-u12-2",
+   "unit": "u12",
+   "t": "Βάλε λίγο αλάτι.",
+   "en": "Put in a little salt. (to one person you know)",
+   "tags": [
+    "g-imperative",
+    "g-amounts"
+   ]
+  },
+  {
+   "id": "mx-u12-3",
+   "unit": "u12",
+   "t": "Δεν μου αρέσει το ψάρι.",
+   "en": "I don't like fish.",
+   "tags": [
+    "g-aresei"
+   ]
+  },
+  {
+   "id": "mx-u12-4",
+   "unit": "u12",
+   "t": "Κόψε το κρεμμύδι.",
+   "en": "Cut the onion. (to one person you know)",
+   "tags": [
+    "g-imperative"
+   ]
+  },
+  {
+   "id": "mx-u12-5",
+   "unit": "u12",
+   "t": "Το κρέας είναι έτοιμο.",
+   "en": "The meat is ready.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "mx-u12-6",
+   "unit": "u12",
+   "t": "Η γιαγιά μαγειρεύει κάθε μέρα.",
+   "en": "Grandma cooks every day.",
+   "tags": [
+    "g-often"
+   ]
+  },
+  {
+   "id": "mx-u12-7",
+   "unit": "u12",
+   "t": "Λείπει το αλάτι.",
+   "en": "The salt is missing.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "mx-u12-8",
+   "unit": "u12",
+   "t": "Το τυρί είναι πολύ αλμυρό.",
+   "en": "The cheese is very salty.",
+   "tags": [
+    "g-gender"
+   ]
+  },
+  {
+   "id": "mx-u13-1",
+   "unit": "u13",
+   "t": "Πόσο κάνει το ψωμί;",
+   "en": "How much is the bread?",
+   "tags": [
+    "g-questions"
+   ],
+   "alt": [
+    "Πόσο κοστίζει το ψωμί;"
+   ]
+  },
+  {
+   "id": "mx-u13-2",
+   "unit": "u13",
+   "t": "Θα ήθελα ένα ποτήρι νερό, παρακαλώ.",
+   "en": "I'd like a glass of water, please.",
+   "tags": [
+    "g-would",
+    "g-amounts"
+   ]
+  },
+  {
+   "id": "mx-u13-3",
+   "unit": "u13",
+   "t": "Πού είναι ο φούρνος;",
+   "en": "Where's the bakery?",
+   "tags": [
+    "g-questions"
+   ]
+  },
+  {
+   "id": "mx-u13-4",
+   "unit": "u13",
+   "t": "Το φαρμακείο είναι δεξιά.",
+   "en": "The chemist's is on the right.",
+   "tags": [
+    "g-directions"
+   ]
+  },
+  {
+   "id": "mx-u13-5",
+   "unit": "u13",
+   "t": "Είναι μακριά;",
+   "en": "Is it far?",
+   "tags": [
+    "g-directions"
+   ]
+  },
+  {
+   "id": "mx-u13-6",
+   "unit": "u13",
+   "t": "Ψάχνω τα κλειδιά μου.",
+   "en": "I'm looking for my keys.",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "mx-u13-7",
+   "unit": "u13",
+   "t": "Θα ήθελα να πληρώσω.",
+   "en": "I'd like to pay.",
+   "tags": [
+    "g-would"
+   ]
+  },
+  {
+   "id": "mx-u13-8",
+   "unit": "u13",
+   "t": "Το μαγαζί είναι στη γωνία.",
+   "en": "The shop is on the corner.",
+   "tags": [
+    "g-directions",
+    "g-place"
+   ]
+  },
+  {
+   "id": "mx-u14-1",
+   "unit": "u14",
+   "t": "Μέναμε στο χωριό.",
+   "en": "We used to live in the village.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "mx-u14-2",
+   "unit": "u14",
+   "t": "Δεν είχαμε αυτοκίνητο.",
+   "en": "We didn't have a car.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "mx-u14-3",
+   "unit": "u14",
+   "t": "Η γιαγιά είχε μεγάλο κήπο.",
+   "en": "Grandma had a big garden.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "mx-u14-4",
+   "unit": "u14",
+   "t": "Πώς ήταν το σχολείο;",
+   "en": "What was school like?",
+   "tags": [
+    "g-past-be"
+   ]
+  },
+  {
+   "id": "mx-u14-5",
+   "unit": "u14",
+   "t": "Έμενες στην Κύπρο;",
+   "en": "Did you use to live in Cyprus?",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "mx-u14-6",
+   "unit": "u14",
+   "t": "Ο θείος δούλευε στο Λονδίνο.",
+   "en": "My uncle used to work in London.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "mx-u14-7",
+   "unit": "u14",
+   "t": "Το καλοκαίρι παίζαμε στον κήπο.",
+   "en": "In the summer we used to play in the garden.",
+   "tags": [
+    "g-imperfect"
+   ]
+  },
+  {
+   "id": "mx-u14-8",
+   "unit": "u14",
+   "t": "Πώς ήταν ο γάμος;",
+   "en": "How was the wedding?",
+   "tags": [
+    "g-past-be"
+   ]
+  },
+  {
+   "id": "mx-u15-1",
+   "unit": "u15",
+   "t": "Νομίζω ότι πεινάει.",
+   "en": "I think he's hungry.",
+   "tags": [
+    "g-that"
+   ]
+  },
+  {
+   "id": "mx-u15-2",
+   "unit": "u15",
+   "t": "Αυτό είναι καλύτερο.",
+   "en": "This one's better.",
+   "tags": [
+    "g-compare"
+   ]
+  },
+  {
+   "id": "mx-u15-3",
+   "unit": "u15",
+   "t": "Το Λονδίνο είναι πιο μεγάλο από το χωριό.",
+   "en": "London is bigger than the village.",
+   "tags": [
+    "g-compare"
+   ]
+  },
+  {
+   "id": "mx-u15-4",
+   "unit": "u15",
+   "t": "Προτιμώ τον καφέ.",
+   "en": "I prefer coffee.",
+   "tags": [
+    "g-accusative"
+   ],
+   "alt": [
+    "Προτιμάω τον καφέ."
+   ]
+  },
+  {
+   "id": "mx-u15-5",
+   "unit": "u15",
+   "t": "Νομίζω ότι το μωρό κοιμάται.",
+   "en": "I think the baby is asleep.",
+   "tags": [
+    "g-that",
+    "g-middle"
+   ]
+  },
+  {
+   "id": "mx-u15-6",
+   "unit": "u15",
+   "t": "Δεν είναι εύκολο.",
+   "en": "It isn't easy.",
+   "tags": [
+    "g-negation"
+   ]
+  },
+  {
+   "id": "mx-u15-7",
+   "unit": "u15",
+   "t": "Ξέρω ότι έχεις δίκιο.",
+   "en": "I know you're right. (to one person you know)",
+   "tags": [
+    "g-that"
+   ]
+  },
+  {
+   "id": "mx-u15-8",
+   "unit": "u15",
+   "t": "Η σούπα είναι καλύτερη από το κρέας.",
+   "en": "The soup is better than the meat.",
+   "tags": [
+    "g-compare"
+   ]
+  },
+  {
+   "id": "mx-u16-1",
+   "unit": "u16",
+   "t": "Το δώρο είναι για τη γιαγιά.",
+   "en": "The present is for grandma.",
+   "tags": [
+    "g-accusative"
+   ]
+  },
+  {
+   "id": "mx-u16-2",
+   "unit": "u16",
+   "t": "Ευχαριστούμε για το φαγητό.",
+   "en": "Thank you for the food. (from us)",
+   "tags": [
+    "g-present"
+   ]
+  },
+  {
+   "id": "mx-u16-3",
+   "unit": "u16",
+   "t": "Σήμερα είναι τα γενέθλια της γιαγιάς.",
+   "en": "Today is grandma's birthday.",
+   "tags": [
+    "g-genitive"
+   ]
+  },
+  {
+   "id": "mx-u16-4",
+   "unit": "u16",
+   "t": "Χρόνια πολλά, γιαγιά!",
+   "en": "Happy birthday, grandma!",
+   "tags": [
+    "g-wishes"
+   ]
+  },
+  {
+   "id": "mx-u16-5",
+   "unit": "u16",
+   "t": "Αν θέλεις, πάμε στη θάλασσα.",
+   "en": "If you want, let's go to the sea.",
+   "tags": [
+    "g-if"
+   ]
+  },
+  {
+   "id": "mx-u16-6",
+   "unit": "u16",
+   "t": "Πρέπει να φύγουμε, είναι αργά.",
+   "en": "We have to leave, it's late.",
+   "tags": [
+    "g-can"
+   ]
+  },
+  {
+   "id": "mx-u16-7",
+   "unit": "u16",
+   "t": "Τα γενέθλια της γιαγιάς είναι αύριο.",
+   "en": "Grandma's birthday is tomorrow.",
+   "tags": [
+    "g-genitive"
+   ]
+  },
+  {
+   "id": "mx-u16-8",
+   "unit": "u16",
+   "t": "Σε αγαπάω πολύ.",
+   "en": "I love you very much.",
+   "tags": [
+    "g-clitic"
+   ],
+   "alt": [
+    "Σ' αγαπάω πολύ.",
+    "Σε αγαπώ πολύ.",
+    "Σ' αγαπώ πολύ."
+   ]
   }
- ]
+ ],
+ "properNouns": [
+  "Αγγλία",
+  "Ανέστη",
+  "Ανδρέα",
+  "Ανδρέας",
+  "Αργεντινή",
+  "Δευτέρα",
+  "Ελένη",
+  "Κυριακή",
+  "Κύπρο",
+  "Κύπρος",
+  "Λάρνακα",
+  "Λεμεσό",
+  "Λεμεσός",
+  "Λονδίνο",
+  "Μαρία",
+  "Μαρίας",
+  "Πάσχα",
+  "Πέμπτη",
+  "Παρασκευή",
+  "Σάββατο",
+  "Σαββατοκύριακο",
+  "Τετάρτη",
+  "Τρίτη",
+  "Χριστούγεννα",
+  "Χριστός"
+ ],
+ "starter": [
+  "a01",
+  "a05",
+  "a06"
+ ],
+ "roles": {
+  "Γειτόνισσα": "the neighbour",
+  "Γιαγιά": "grandma",
+  "Θεία": "the aunt",
+  "Θείος": "the uncle",
+  "Κουνιάδος": "the brother-in-law",
+  "Κυρία": "a passer-by",
+  "Νονός": "the godfather",
+  "Παππούς": "grandpa",
+  "Πεθερά": "the mother-in-law",
+  "Πεθερός": "the father-in-law",
+  "Σερβιτόρος": "the waiter",
+  "Φαρμακοποιός": "the pharmacist"
+ }
 }

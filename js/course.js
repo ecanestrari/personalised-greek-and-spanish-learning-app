@@ -10,7 +10,12 @@ export function indexCourse(c) {
   const mix = (c.mix || []).map(m => ({ ...m, kind: 'mix' }));
   const byId = Object.fromEntries([...c.items, ...mix].map(i => [i.id, i]));
   const grammar = Object.fromEntries(c.grammar.map(g => [g.id, g]));
-  return { ...c, mix, byId, grammarById: grammar };
+  // The right answer is written first in the course file: shuffle, the same way every time.
+  const dialogues = c.dialogues.map((d, n) => ({ ...d, questions: d.questions.map((q, k) => {
+    const options = shuffle(q.options, rng(n * 31 + k * 7 + 11));
+    return { ...q, options, answer: options.indexOf(q.options[q.answer]) };
+  }) }));
+  return { ...c, dialogues, mix, byId, grammarById: grammar };
 }
 
 const cardId = (item, skill) => `${item.id}:${skill}`;
@@ -27,8 +32,28 @@ export function unitProgress(course, p, unitId) {
 }
 
 export function currentUnit(course, p) {
+  // "Study this next": a unit picked out of order goes first until all its phrases have been met.
+  const f = p.settings?.focus && course.units.find(u => u.id === p.settings.focus);
+  if (f && !unitProgress(course, p, f.id).introduced) return f;
   return course.units.find(u => !unitProgress(course, p, u.id).introduced) || course.units[course.units.length - 1];
 }
+
+const wordsOf = s => s.toLowerCase().match(/\p{L}+/gu) || [];
+/** Distinct words the learner can produce: those in phrases whose speaking or writing card is solid. */
+export function usableWords(course, p) {
+  const out = new Set();
+  for (const i of Object.values(course.byId)) if (p.cards[cardId(i, 'prod')]?.s >= 4) wordsOf(i.t).forEach(w => out.add(w));
+  return out.size;
+}
+export const courseWords = course => new Set([...course.items, ...course.mix].flatMap(i => wordsOf(i.t))).size;
+
+/** Units whose aims the learner has shown they can do: unit check passed, or most of it solid. */
+export const canDo = (course, p) => course.units.filter(u => (p.checks?.[u.id]?.best || 0) >= 0.8 || unitProgress(course, p, u.id).mastery >= 0.7);
+
+/** Conversations two people can act out: units fully met, newest first. */
+export const actable = (course, p) => course.dialogues.filter(d => unitProgress(course, p, d.unit).introduced)
+  .sort((a, b) => course.units.findIndex(u => u.id === b.unit) - course.units.findIndex(u => u.id === a.unit)
+    || (p.duos || []).filter(x => x.d === a.id).length - (p.duos || []).filter(x => x.d === b.id).length);
 
 export function weakTags(p, n = 3) {
   return Object.entries(p.tags)
@@ -160,8 +185,7 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
 
   // 1. Due reviews, weakest first. A large backlog pauses new material, so a few missed
   //    days never snowball: you catch up first, then new phrases resume.
-  const dueAll = Object.entries(p.cards)
-    .filter(([id, c]) => c.due <= now && !id.startsWith('drill:') && course.byId[id.split(':')[0]])
+  const dueAll = dueCards(course, p, now)
     .map(([id, c]) => ({ id, r: retrievability(c, now) }))
     .sort((a, b) => a.r - b.r);
   const backlog = dueAll.length;
@@ -188,11 +212,12 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   if (pauseNew) newCount = 0; else if (slowNew) newCount = Math.min(newCount, 2);
   const newItems = fresh.slice(0, newCount);
   const newSteps = [];
+  const order = id => course.units.findIndex(u => u.id === id);
   const lessonsShown = new Set();
   for (const item of newItems) {
     for (const tag of item.tags || []) {
       const g = course.grammarById[tag];
-      if (g && !p.seen[tag] && !lessonsShown.has(tag) && g.unit === item.unit) {
+      if (g && !p.seen[tag] && !lessonsShown.has(tag) && order(g.unit) <= order(item.unit)) {
         newSteps.push({ kind: 'lesson', lesson: tag });
         lessonsShown.add(tag);
       }
@@ -204,6 +229,15 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   // Unit 0: first visit always opens with the sounds lesson.
   const sl = course.soundsLesson;
   if (sl && unit.id === course.units[0].id && !p.seen[sl] && !lessonsShown.has(sl)) newSteps.unshift({ kind: 'lesson', lesson: sl });
+
+  // The very first session opens with three things to say, before any alphabet or theory.
+  if (course.starter && !Object.keys(course.byId).some(id => p.seen[id])) {
+    const first = course.starter.map(id => course.byId[id]);
+    newSteps.unshift(...first.flatMap(i => [{ kind: 'intro', item: i.id }, ...(mode === 'audio' ? [{ kind: 'shadow', item: i.id }] : [])]),
+      ...first.map(i => ({ kind: 'exercise', ex: mode === 'audio' ? sayExercise(i, { id: cardId(i, 'prod'), item: i.id, skill: 'prod', tags: [] })
+        : makeExercise(course, i, 'rec', mode, p, rnd) })));
+    for (const i of first) used.add(i.id);
+  }
 
   // Later in the session: produce what was just introduced.
   const lateSteps = newItems.filter(i => i.kind !== 'read')
@@ -269,10 +303,19 @@ export function buildSession(course, p, { minutes = 15, mode = 'audio', now = Da
   return out;
 }
 
+// Saying a phrase from memory also shows you understand it, so recognition rides along with
+// production, except that every phrase is still heard or read on its own at least monthly.
+const MONTH = 30 * 86400000;
+const dueCards = (course, p, now) => Object.entries(p.cards).filter(([id, c]) => {
+  if (c.due > now || id.startsWith('drill:') || !course.byId[id.split(':')[0]]) return false;
+  const prod = p.cards[id.slice(0, -3) + 'prod'];
+  return !(id.endsWith(':rec') && now - c.last < MONTH && prod?.due <= now && prod.s >= 3);   // while fragile, ask both ways
+});
+
 /** How many reviews are waiting, and whether new material is paused, for the home screen. */
 export function backlogInfo(course, p, minutes = 15, now = Date.now()) {
   const budget = minutes <= 5 ? 10 : minutes <= 15 ? 28 : 52;
-  const n = Object.entries(p.cards).filter(([id, c]) => c.due <= now && !id.startsWith('drill:') && course.byId[id.split(':')[0]]).length;
+  const n = dueCards(course, p, now).length;
   return { due: n, paused: n > budget, limit: budget };
 }
 
@@ -291,6 +334,10 @@ export function recordAnswer(p, ex, grade, now = Date.now()) {
   // Right answers minutes after first seeing a phrase prove little: bring it back tomorrow.
   if (grade > 2 && !p.cards[ex.id] && ex.item && now - (p.seen[ex.item] || 0) < 12 * 3600000) grade = 2;
   p.cards[ex.id] = review(p.cards[ex.id], grade, now);
+  if (grade > 1 && ex.id.endsWith(':prod')) {
+    const rec = p.cards[ex.id.slice(0, -4) + 'rec'], prod = p.cards[ex.id];
+    if (rec && rec.due < prod.due && now - rec.last < MONTH) rec.due = Math.min(prod.due, rec.last + MONTH);
+  }
   for (const t of ex.tags || []) {
     const s = (p.tags[t] ||= { n: 0, wrong: 0 });
     s.n++; if (grade === 1) s.wrong++;
